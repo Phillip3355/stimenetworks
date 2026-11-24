@@ -187,6 +187,43 @@ export const joinConnectionGuide = {
     '• Connection Version: 1.21.1\n\nLaunch your Java Minecraft client, go to [Multiplayer] -> [Add Server], input the server address provided by an admin, and connect.',
 };
 
+export const serverGroupSlots = [
+  {
+    id: 'stime-legacy',
+    index: '01',
+    slug: 'stime-legacy',
+    href: '/stime-legacy',
+    name: 'Stime Legacy',
+    classificationKo: '기존 StimeMC 서버 분류',
+    classificationEn: 'LEGACY SERVER CLASSIFICATION',
+    statusKo: '콘텐츠 슬롯 준비됨',
+    statusEn: 'Slot reserved',
+    sections: [
+      { id: 'overview', labelKo: '서버 소개', labelEn: 'Overview', stateKo: '작성 예정 슬롯', stateEn: 'Content slot pending' },
+      { id: 'rules', labelKo: '운영 규칙', labelEn: 'Rules', stateKo: '개별 경로 분리 슬롯', stateEn: 'Dedicated route slot' },
+      { id: 'connection', labelKo: '접속 방법', labelEn: 'Connection', stateKo: '정보 기입 전 슬롯', stateEn: 'Details not yet published' },
+    ],
+  },
+  {
+    id: 'new-server',
+    index: '02',
+    slug: 'new-server',
+    href: '/new-server',
+    nameKo: '신규 산하 서버',
+    nameEn: 'New Affiliated Server',
+    name: 'New Server',
+    classificationKo: '독립 브랜드 · 독립 운영 체계',
+    classificationEn: 'INDEPENDENT BRAND & OPERATIONS',
+    statusKo: '확정 전 슬롯',
+    statusEn: 'Unannounced slot',
+    sections: [
+      { id: 'overview', labelKo: '브랜드 · 소개', labelEn: 'Brand & Overview', stateKo: '확정 후 공개 슬롯', stateEn: 'To be announced' },
+      { id: 'rules', labelKo: '독립 규칙', labelEn: 'Independent Rules', stateKo: '개별 경로 분리 슬롯', stateEn: 'Dedicated route slot' },
+      { id: 'connection', labelKo: '접속 방법', labelEn: 'Connection', stateKo: '확정 전 미공개', stateEn: 'Details not yet confirmed' },
+    ],
+  },
+];
+
 export const navigationGroups = [
   {
     id: 'servers',
@@ -194,7 +231,9 @@ export const navigationGroups = [
     labelEn: 'Servers',
     href: '/servers',
     links: [
-      { href: '/servers', labelKo: '서버 둘러보기', labelEn: 'All Servers' },
+      { href: '/servers', labelKo: '서버 그룹 전체', labelEn: 'All Servers' },
+      { href: '/stime-legacy', labelKo: 'Stime Legacy', labelEn: 'Stime Legacy' },
+      { href: '/new-server', labelKo: '신규 산하 서버', labelEn: 'New Server' },
       { href: '/servers/the-great-war', labelKo: 'THE GREAT WAR', labelEn: 'THE GREAT WAR' },
       { href: '/servers/survival', labelKo: 'SURVIVAL · 계획 중', labelEn: 'SURVIVAL · Planned' },
     ],

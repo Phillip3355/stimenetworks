@@ -1,28 +1,250 @@
-.archive { margin-top: 24px; scroll-margin-top: calc(var(--nav-height) + 24px); }
-.archiveHeader { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--color-hairline); }
-.archiveHeader h2 { margin: 0; color: var(--color-ink); font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
-.archiveCount, .rowLabel, .eyebrow { color: var(--color-mute); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; letter-spacing: .025em; }
-.archiveBody, .list { min-width: 0; }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) auto max-content; gap: 16px; align-items: center; min-width: 0; padding-block: 22px; border-bottom: 1px solid var(--color-hairline); color: inherit; text-decoration: none; }
-.rowCopy { min-width: 0; }
-.rowLabel { display: block; margin-bottom: 8px; }
-.row h3 { margin: 0; color: var(--color-ink); font-size: 19px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; word-break: keep-all; overflow-wrap: anywhere; }
-.row time { color: var(--color-mute); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; white-space: nowrap; }
-.rowArrow { color: var(--color-mute); font-size: 18px; }
-.row:hover { background: var(--color-surface); }
-.row:hover h3, .row:hover .rowArrow { color: var(--color-brand-green-deep); }
-.row:focus-visible { outline: 2px solid var(--color-brand-green-deep); outline-offset: 3px; border-radius: 4px; }
-.state { display: grid; justify-items: start; gap: 12px; padding: 28px 24px; margin-top: 20px; border: 1px solid var(--color-hairline); border-radius: 12px; background: var(--color-surface); }
-.state h3 { margin: 0; color: var(--color-ink); font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; word-break: keep-all; overflow-wrap: anywhere; }
-.state p { margin: 0; color: var(--color-body); font-size: 16px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
-.refreshButton { display: inline-flex; align-items: center; gap: 20px; min-height: 44px; margin-top: 4px; padding: 10px 16px; border: 1px solid var(--color-primary); border-radius: 8px; background: var(--color-primary); color: var(--color-canvas); font-family: inherit; font-size: 14px; line-height: 1.5; font-weight: 500; cursor: pointer; }
-.refreshButton:hover { background: #303030; }
-.refreshButton:focus-visible { outline: 2px solid var(--color-brand-green-deep); outline-offset: 4px; }
-.journal { margin-top: 40px; padding: 24px; border: 1px solid var(--color-hairline); border-radius: 12px; background: var(--color-surface); scroll-margin-top: calc(var(--nav-height) + 24px); }
-.eyebrow { margin: 0; }
-.journal h2 { margin: 10px 0 14px; color: var(--color-ink); font-size: 24px; line-height: 1.3; font-weight: 600; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
-.journal > p:not(.eyebrow) { margin: 0; color: var(--color-body); font-size: 16px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
-.journal a { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; margin-top: 16px; color: var(--color-ink); font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 4px; }
-.journal a:hover { color: var(--color-brand-green-deep); }
-.journal a:focus-visible { outline: 2px solid var(--color-brand-green-deep); outline-offset: 4px; border-radius: 4px; }
-@media (max-width: 600px) { .row { grid-template-columns: minmax(0, 1fr) max-content; gap: 10px; padding-block: 20px; } .row h3 { font-size: 18px; } .row time { grid-column: 1; grid-row: 2; } .rowArrow { grid-column: 2; grid-row: 1; } .state, .journal { padding: 20px; } .journal h2 { font-size: 22px; } }
+.archive {
+  margin-top: 24px;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.archiveHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.archiveHeader h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.archiveCount,
+.rowLabel,
+.eyebrow {
+  color: var(--color-brand-green-deep);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+
+.archiveBody,
+.list {
+  min-width: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto max-content;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+  padding: 22px 8px;
+  border-bottom: 1px solid var(--color-hairline);
+  color: inherit;
+  text-decoration: none;
+  transition: background 160ms ease, padding-inline 160ms ease;
+}
+
+.rowCopy {
+  min-width: 0;
+}
+
+.rowLabel {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.row h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.row time {
+  color: var(--color-steel);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rowArrow {
+  color: var(--color-steel);
+  font-size: 18px;
+}
+
+.row:hover {
+  background: var(--color-surface);
+  padding-inline: 14px;
+}
+
+.row:hover h3,
+.row:hover .rowArrow {
+  color: var(--color-brand-green-deep);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-brand-green-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.state {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 28px 24px;
+  margin-top: 20px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.state h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.state p {
+  margin: 0;
+  color: var(--color-body);
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.refreshButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 20px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.refreshButton:hover {
+  background: var(--color-brand-green-deep);
+  border-color: var(--color-brand-green-deep);
+}
+
+.refreshButton:focus-visible {
+  outline: 2px solid var(--color-brand-green-deep);
+  outline-offset: 4px;
+}
+
+.journal {
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 14px;
+  background: var(--color-surface);
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.eyebrow {
+  margin: 0;
+}
+
+.journal h2 {
+  margin: 10px 0 14px;
+  color: var(--color-ink);
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.journal > p:not(.eyebrow) {
+  margin: 0;
+  color: var(--color-body);
+  font-size: 15px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.journal a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  margin-top: 16px;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-hairline-strong);
+  text-underline-offset: 4px;
+}
+
+.journal a:hover {
+  color: var(--color-brand-green-deep);
+}
+
+.journal a:focus-visible {
+  outline: 2px solid var(--color-brand-green-deep);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 10px;
+    padding: 20px 0;
+  }
+
+  .row:hover {
+    padding-inline: 0;
+  }
+
+  .row h3 {
+    font-size: 18px;
+  }
+
+  .row time {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .rowArrow {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .state,
+  .journal {
+    padding: 20px;
+  }
+
+  .journal h2 {
+    font-size: 22px;
+  }
+}

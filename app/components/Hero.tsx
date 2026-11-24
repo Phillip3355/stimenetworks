@@ -1,36 +1,69 @@
 'use client';
-import { useRef } from 'react';
-import Image from 'next/image';
+
 import Link from 'next/link';
-import { motion,useScroll,useTransform } from 'framer-motion';
-import useMotionPreference from './useMotionPreference';
-import { brandProfile,getServerGroupPresentation } from '../shared/serverGroup.mjs';
+import AsciiBackground from './ascii/AsciiBackground';
 import { useLanguage } from './LanguageProvider';
 import styles from '../styles/hero.module.css';
 
 export default function Hero() {
   const { t } = useLanguage();
-  const group = getServerGroupPresentation();
-  const scene = useRef<HTMLElement>(null);
-  const reduced = useMotionPreference();
-  const { scrollYProgress } = useScroll({ target: scene, offset: ['start start','end start'] });
-  const scale = useTransform(scrollYProgress,[0,.7],[1.07,1]);
-  const y = useTransform(scrollYProgress,[0,.7],[0,-24]);
-  return <section ref={scene} className={styles.heroSection} aria-labelledby="home-title">
-    <div className={styles.content}>
-      <div className={styles.intro}>
-        <p className={styles.eyebrow}><span aria-hidden="true" />StimeMC / {brandProfile.label}</p>
-        <h1 id="home-title" lang="en">ONE COMMUNITY.<br />MORE WORLDS.</h1>
-        <p className={styles.subtitle}>{t(brandProfile.headingKo,'Many worlds, one Stime.')}</p>
-        <div className={styles.actions}><Link href="/servers" className={styles.action}>{t('서버 살펴보기','Explore servers')} <span aria-hidden="true">↗</span></Link><Link href="/join" className={styles.secondary}>{t('접속 안내','Connection guide')} <span aria-hidden="true">→</span></Link></div>
+
+  return (
+    <section className={styles.heroSection} aria-labelledby="home-title">
+      <AsciiBackground
+        preset="hero"
+        className={styles.asciiLayer}
+      />
+      <div className={styles.readabilityScrim} aria-hidden="true" />
+
+      <div className={styles.frameDecor} aria-hidden="true">
+        <span className={styles.cornerTL} />
+        <span className={styles.cornerTR} />
+        <span className={styles.cornerBL} />
+        <span className={styles.cornerBR} />
+        <span className={styles.tickLeft}>+</span>
+        <span className={styles.tickRight}>+</span>
       </div>
-      <motion.figure className={styles.worldFrame} style={reduced ? undefined : { y }}>
-        <div className={styles.worldWindow}>
-          <motion.div className={styles.world} style={reduced ? undefined : { scale }}><Image src="/image copy 10.png" alt={t('기존 StimeMC 서버 기록: 마을과 농장이 이어지는 Minecraft 풍경','StimeMC archive: a Minecraft landscape of villages and farms')} fill priority sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1344px) calc(100vw - 64px), 1280px" /></motion.div>
-          <div className={styles.imageLabel}><span>STIMEMC ARCHIVE</span><span>{t('배경 · 기존 StimeMC 서버 기록','Background · Previous StimeMC world')}</span></div>
+
+      <div className={styles.content}>
+        <div className={styles.intro}>
+          <p className={styles.eyebrow}>
+            <span className={styles.eyebrowIndex}>001</span>
+            <span className={styles.eyebrowSlash} aria-hidden="true">/</span>
+            <span>STIME NETWORKS · MINECRAFT SERVER GROUP</span>
+          </p>
+          <span className={styles.introRule} aria-hidden="true" />
+          <h1 id="home-title" lang="en">
+            Beyond the blocks.
+          </h1>
+          <p className={styles.subtitle}>
+            {t(
+              '여러 독립된 마인크래프트 세계를 하나의 정체성 아래 운영하는 StimeMC 서버 그룹.',
+              'StimeMC is a Minecraft Server Group operating independent worlds under one network.',
+            )}
+          </p>
+          <div className={styles.actions}>
+            <a href="#servers" className={styles.action}>
+              <span>{t('서버 둘러보기', 'EXPLORE SERVERS')}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <Link href="/join" className={styles.secondary}>
+              <span>{t('접속 안내', 'JOIN GUIDE')}</span>
+            </Link>
+          </div>
         </div>
-        <figcaption className={styles.meta}><div><span>JAVA × BEDROCK</span><p>{group.hasActive ? t('서로 다른 세계, 함께하는 플레이','Different worlds. Play together.') : t('현재의 준비, 다음 세계의 계획','Preparing today. Planning what follows.')}</p></div><a href="#worlds-title" aria-label={t('서버 소개로 이동','Scroll to our servers')}>{t('세계 보기','Discover worlds')} <span aria-hidden="true">↓</span></a></figcaption>
-      </motion.figure>
-    </div>
-  </section>;
+      </div>
+
+      <a
+        href="#servers"
+        className={styles.scrollCue}
+        aria-label={t('산하 서버 섹션으로 스크롤', 'Scroll to Servers section')}
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+          <path d="M6 8L12 14L18 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M6 14L12 20L18 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
+    </section>
+  );
 }

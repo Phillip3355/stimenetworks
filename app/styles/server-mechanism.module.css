@@ -1600,7 +1600,7 @@ dialog.codeNotice::backdrop { background: rgba(0, 0, 0, 0.72); }
 .journalBody li { word-break: keep-all; overflow-wrap: anywhere; }
 .journalBody li::marker { color: var(--color-mute); }
 .implementationTag { padding: 4px 8px; border: 1px solid var(--color-hairline); border-radius: 6px; color: var(--color-mute); background: var(--color-surface); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
-.implementationNote { display: grid; gap: 10px; padding: 20px 24px; border: 1px solid var(--color-hairline); border-left: 3px solid #cbd5e1; border-radius: 0 12px 12px 0; background: var(--color-surface); }
+.implementationNote { display: grid; gap: 10px; padding: 20px 24px; border: 1px solid var(--color-hairline); border-left: 3px solid rgba(92, 232, 207, 0.45); border-radius: 0 12px 12px 0; background: var(--color-surface); }
 .implementationNote p { margin: 0; color: var(--color-body); font-size: 16px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
 .technologyFlow { margin: 28px 0 0; padding: 0; list-style: none; }
 .technologyNode { padding-block: 28px; border-top: 1px solid var(--color-hairline); scroll-margin-top: calc(var(--nav-height) + 24px); }

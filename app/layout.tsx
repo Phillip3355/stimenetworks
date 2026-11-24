@@ -15,17 +15,17 @@ const inter = localFont({ src: '../public/fonts/Inter-Variable.ttf', variable: '
 const geistMono = localFont({ src: '../public/fonts/GeistMono-Variable.ttf', variable: '--font-geist-mono', weight: '100 900', display: 'swap', preload: false });
 export const metadata: Metadata = {
   title: {
-    default: "StimeMC — Minecraft Server Group",
+    default: "Stime Networks / StimeMC — Minecraft Server Group",
     template: "%s | StimeMC",
   },
-  description: group.hasActive ? group.descriptionKo : "여러 세계, 하나의 Stime. Geyser 기반 Java × Bedrock 크로스플레이를 공유하는 서버 그룹. The Great War는 운영 준비 중이며 Survival은 추가 계획 중입니다.",
+  description: group.hasActive ? group.descriptionKo : "여러 독립 마인크래프트 서버를 운영하는 StimeMC 서버 그룹. Stime Legacy와 독립 브랜드 산하 서버를 하나의 네트워크 아래 연결합니다.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ffffff",
+  themeColor: "#06090c",
 };
 
 export default function RootLayout({

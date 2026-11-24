@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import useMotionPreference from './useMotionPreference';
 import { navigationGroups } from '../shared/siteContent.mjs';
@@ -113,45 +113,50 @@ export default function Navbar() {
     <>
       <header ref={headerRef} className={`${styles.header} ${scrolled || pathname !== '/' ? styles.solid : ''}`}>
         <div className={styles.headerInner}>
-          <Link href="/" className={styles.brand} aria-label="StimeMC home">
-            <span className={styles.brandMark} aria-hidden="true" />
-            <span className={styles.brandName}>StimeMC</span>
+          <Link href="/" className={styles.brand} aria-label="Stime Networks / StimeMC home">
+            <svg className={styles.brandStar} viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path
+                d="M10 1.5L11.9 8.1L18.5 10L11.9 11.9L10 18.5L8.1 11.9L1.5 10L8.1 8.1L10 1.5Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span className={styles.brandName}>STIME NETWORKS</span>
           </Link>
+
+          <span className={styles.headerRule} aria-hidden="true" />
 
           <div className={styles.desktopActions}>
             <nav className={styles.desktopLinks} aria-label="Primary navigation">
-              {desktopLinks.map((link) => (
-                <div
-                  key={link.id}
-                  className={styles.desktopGroup}
-                  data-desktop-group={link.id}
-                  data-dismissed={dismissedDesktopGroup === link.id || undefined}
-                  onMouseEnter={() => setDismissedDesktopGroup(null)}
-                  onFocusCapture={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDismissedDesktopGroup(null);
-                  }}
-                >
-                  <Link
-                    href={link.href}
-                    className={pathname === link.href ? styles.activeLink : undefined}
-                    aria-current={pathname === link.href ? 'page' : undefined}
+              {desktopLinks.map((link, index) => (
+                <Fragment key={link.id}>
+                  {index > 0 && <span className={styles.navDivider} aria-hidden="true">/</span>}
+                  <div
+                    className={styles.desktopGroup}
+                    data-desktop-group={link.id}
+                    data-dismissed={dismissedDesktopGroup === link.id || undefined}
+                    onMouseEnter={() => setDismissedDesktopGroup(null)}
+                    onFocusCapture={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDismissedDesktopGroup(null);
+                    }}
                   >
-                    {labelFor(link)}
-                  </Link>
-                  <div className={styles.desktopSubmenu}>
-                    {link.links.map((item) => (
-                      <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
-                        {labelFor(item)}
-                      </Link>
-                    ))}
+                    <Link
+                      href={link.href}
+                      className={pathname === link.href ? styles.activeLink : undefined}
+                      aria-current={pathname === link.href ? 'page' : undefined}
+                    >
+                      {labelFor(link)}
+                    </Link>
+                    <div className={styles.desktopSubmenu}>
+                      {link.links.map((item) => (
+                        <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
+                          {labelFor(item)}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </Fragment>
               ))}
             </nav>
-
-            <Link href="/join" className={styles.joinLink} aria-current={pathname === '/join' ? 'page' : undefined}>
-              {labelFor({ labelKo: '접속', labelEn: 'Join' })}
-            </Link>
 
             <button
               type="button"
@@ -160,8 +165,14 @@ export default function Navbar() {
               aria-label={language === 'ko' ? 'Switch to English' : '한국어로 전환'}
             >
               <span className={language === 'ko' ? styles.localeActive : undefined}>KO</span>
+              <span className={styles.localeSlash} aria-hidden="true">/</span>
               <span className={language === 'en' ? styles.localeActive : undefined}>EN</span>
             </button>
+
+            <Link href="/join" className={styles.joinLink} aria-current={pathname === '/join' ? 'page' : undefined}>
+              <span>{labelFor({ labelKo: '접속', labelEn: 'JOIN' })}</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
 
             <button
               ref={triggerRef}
@@ -199,11 +210,11 @@ export default function Navbar() {
               initial={reduceMotion ? false : 'closed'}
               animate="open"
               exit="closed"
-              variants={{ closed: { y: reduceMotion ? 0 : -48, opacity: reduceMotion ? 1 : 0 }, open: { y: 0, opacity: 1 } }}
-              transition={{ duration: reduceMotion ? 0 : 0.34, ease: [0.22, 1, 0.36, 1] }}
+              variants={{ closed: { y: reduceMotion ? 0 : -32, opacity: reduceMotion ? 1 : 0 }, open: { y: 0, opacity: 1 } }}
+              transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className={styles.menuTopline}>
-                <span>StimeMC</span>
+                <span>STIME NETWORKS</span>
                 <button type="button" onClick={toggleLanguage} className={styles.closeButton} aria-label={language === 'ko' ? 'Switch to English' : '한국어로 전환'}>
                   KO / EN
                 </button>
@@ -214,8 +225,14 @@ export default function Navbar() {
 
               <div className={styles.menuGrid}>
                 {navigationGroups.map((group, groupIndex) => (
-                  <motion.section key={group.id} className={styles.menuGroup}
-                    variants={{ closed: { y: reduceMotion ? 0 : -8, opacity: reduceMotion ? 1 : 0, transition: { duration: reduceMotion ? 0 : 0.12 } }, open: { y: 0, opacity: 1, transition: { duration: reduceMotion ? 0 : 0.22, delay: reduceMotion ? 0 : 0.04 + groupIndex * 0.025 } } }}>
+                  <motion.section
+                    key={group.id}
+                    className={styles.menuGroup}
+                    variants={{
+                      closed: { y: reduceMotion ? 0 : -8, opacity: reduceMotion ? 1 : 0, transition: { duration: reduceMotion ? 0 : 0.12 } },
+                      open: { y: 0, opacity: 1, transition: { duration: reduceMotion ? 0 : 0.22, delay: reduceMotion ? 0 : 0.04 + groupIndex * 0.025 } },
+                    }}
+                  >
                     <p>{String(groupIndex + 1).padStart(2, '0')} · {labelFor(group)}</p>
                     <div>
                       {group.links.map((link) => (

@@ -42,7 +42,7 @@
 .memberAccountHeader button, .memberListHeader button { flex-shrink: 0; }
 .authChoiceButton { width: 100%; }
 .authChoiceButtonSecondary { border-color: var(--color-hairline-strong) !important; background: var(--color-canvas) !important; color: var(--color-ink) !important; }
-.authChoiceButton:hover, .buttonOutline:hover, .modalSubmit:hover, .adminGateButton:hover, .adminConsoleButton:hover { background: #252525 !important; }
+.authChoiceButton:hover, .buttonOutline:hover, .modalSubmit:hover, .adminGateButton:hover, .adminConsoleButton:hover { background: var(--color-brand-green-deep) !important; border-color: var(--color-brand-green-deep) !important; color: var(--color-on-primary) !important; }
 .authChoiceButtonSecondary:hover { background: var(--color-surface) !important; }
 .dashboardGrid { display: grid; min-width: 0; gap: 0; border: 1px solid var(--color-hairline); border-radius: 12px; overflow: hidden; }
 .supportGrid, .taskboardGrid { grid-template-columns: 300px minmax(0,1fr); }
@@ -67,7 +67,7 @@
 .inquiryListItem > div { flex-wrap: wrap; gap: 8px; }
 .statusPending, .statusReplied { display: inline-flex; align-items: center; padding: 3px 7px !important; border: 1px solid var(--color-hairline); border-radius: 4px !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1.5; }
 .statusPending { background: var(--color-surface-raised) !important; color: var(--color-body) !important; }
-.statusReplied { background: #e9fbf6 !important; color: var(--color-accent) !important; border-color: #baeade !important; }
+.statusReplied { background: rgba(92, 232, 207, 0.14) !important; color: var(--color-accent) !important; border-color: rgba(92, 232, 207, 0.35) !important; }
 .chatFeed, .chatMessages { min-width: 0; min-height: 0; background: var(--color-canvas) !important; scrollbar-width: thin; scrollbar-color: var(--color-hairline-strong) var(--color-canvas); }
 .chatMessages { flex-grow: 1; overflow-y: auto; }
 .chatMessageRow { min-width: 0; width: 100%; }
@@ -108,7 +108,7 @@
 .adminLogoutButton { min-height: 44px; padding: 10px 16px !important; border: 1px solid var(--color-hairline-strong) !important; border-radius: 8px !important; color: var(--color-body) !important; font-size: 14px; background: var(--color-canvas) !important; }
 .adminChatHeader { flex: 0 0 auto; gap: 16px; padding: 20px !important; background: var(--color-canvas) !important; }
 .adminChatHeader > div { min-width: 0; }
-.adminChatHeader > button { flex-shrink: 0; background: var(--color-canvas) !important; border: 1px solid #fecaca !important; color: var(--color-danger) !important; border-radius: 8px !important; font-size: 14px !important; }
+.adminChatHeader > button { flex-shrink: 0; background: var(--color-canvas) !important; border: 1px solid rgba(248, 113, 113, 0.38) !important; color: var(--color-danger) !important; border-radius: 8px !important; font-size: 14px !important; }
 .reportGrid { grid-template-columns: minmax(0,1.45fr) minmax(280px,.75fr); gap: 24px; border: 0; border-radius: 0; align-items: start; overflow: visible; }
 .reportSurface { min-width: 0; padding: 24px !important; border: 1px solid var(--color-hairline) !important; border-radius: 12px !important; background: var(--color-canvas) !important; color: var(--color-body); gap: 20px !important; }
 .reportSurface h3 { color: var(--color-ink); font-size: 22px; }
@@ -127,15 +127,15 @@
 .reportViewButton, .reportDeleteButton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px !important; border: 1px solid var(--color-hairline-strong) !important; border-radius: 8px !important; background: var(--color-canvas) !important; color: var(--color-ink) !important; font-size: 14px !important; font-weight: 500 !important; }
 .reportEditButton, .reportCopyButton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; border: 1px solid var(--color-hairline-strong); border-radius: 8px; background: var(--color-canvas); color: var(--color-ink); font-size: 14px; font-weight: 500; }
 .reportEditButton:hover, .reportCopyButton:hover { background: var(--color-surface); }
-.reportDeleteButton { border-color: #fecaca !important; color: var(--color-danger) !important; }
+.reportDeleteButton { border-color: rgba(248, 113, 113, 0.38) !important; color: var(--color-danger) !important; }
 .loadingState { min-height: 140px; display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--color-body); font-size: 16px; }
 .consoleMasthead + div.loadingState { width: min(640px,calc(100% - 48px)); margin: 24px auto; }
 .loadingState p { margin: 0; }
-.spinner { width: 24px; height: 24px; flex-shrink: 0; border: 2px solid var(--color-hairline); border-top-color: var(--color-primary); border-radius: 50%; animation: spin 900ms linear infinite; }
+.spinner { width: 24px; height: 24px; flex-shrink: 0; border: 2px solid var(--color-hairline); border-top-color: var(--color-brand-green-deep); border-radius: 50%; animation: spin 900ms linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.errorNotice { margin: 24px 0 0; padding: 14px 16px; border: 1px solid #fecaca; border-radius: 8px; background: #fef2f2; color: var(--color-danger); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.errorNotice { margin: 24px 0 0; padding: 14px 16px; border: 1px solid rgba(248, 113, 113, 0.38); border-radius: 8px; background: rgba(248, 113, 113, 0.1); color: var(--color-danger); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
 .formFeedback { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-.modalBackdrop { position: fixed; inset: 0; z-index: 110; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgb(17 24 39 / .25); }
+.modalBackdrop { position: fixed; inset: 0; z-index: 110; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgb(3 6 10 / .72); backdrop-filter: blur(8px); }
 .modalCard, .codeNotice { position: fixed; inset: 0; height: fit-content; width: min(640px,calc(100% - 48px)); max-width: none; max-height: calc(100svh - 48px); margin: auto; padding: 0; overflow-y: auto; border: 1px solid var(--color-hairline); border-radius: 12px; background: var(--color-canvas); color: var(--color-ink); scrollbar-width: thin; }
 .modalCard::backdrop, .codeNotice::backdrop { background: transparent; }
 .modalGrip { display: none; }
@@ -156,10 +156,10 @@
 .guestChoice span { color: var(--color-body); font-size: 14px; line-height: 1.5; }
 .guestChoice:hover { background: var(--color-surface); }
 .codeNotice { padding: 28px; }
-.guestInquiryCode { display: block; margin: 20px 0; padding: 16px; border: 1px solid #baeade; border-radius: 8px; background: #e9fbf6; color: var(--color-accent); font: 500 clamp(20px,4vw,28px)/1.5 var(--font-mono), monospace; overflow-wrap: anywhere; }
+.guestInquiryCode { display: block; margin: 20px 0; padding: 16px; border: 1px solid rgba(92, 232, 207, 0.35); border-radius: 8px; background: rgba(92, 232, 207, 0.1); color: var(--color-accent); font: 500 clamp(20px,4vw,28px)/1.5 var(--font-mono), monospace; overflow-wrap: anywhere; }
 .codeNotice .modalSubmit { width: 100%; margin-top: 24px; }
-.main [style*='background: rgb(254, 242, 242)'] { background: #fef2f2 !important; color: var(--color-danger) !important; border-color: #fecaca !important; }
-.main [style*='background: rgb(236, 253, 245)'] { background: #e9fbf6 !important; color: var(--color-accent) !important; }
+.main [style*='background: rgb(254, 242, 242)'] { background: rgba(248, 113, 113, 0.1) !important; color: var(--color-danger) !important; border-color: rgba(248, 113, 113, 0.38) !important; }
+.main [style*='background: rgb(236, 253, 245)'] { background: rgba(92, 232, 207, 0.12) !important; color: var(--color-accent) !important; }
 @container (max-width: 620px) {
   .supportGrid, .taskboardGrid, .reportGrid { grid-template-columns: 1fr; }
   .listPanel, .listPanelBox { border-right: 0; }
