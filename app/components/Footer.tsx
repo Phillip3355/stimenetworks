@@ -26,12 +26,17 @@ export default function Footer() {
         <div className="footerBrand">
           <div className="footerIdentity">
             <p className="footerTitle">
-              STIME NETWORKS<span style={{ color: 'var(--color-brand-green-deep)' }}>.</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <rect x="2" y="2" width="7" height="7" fill="currentColor" />
+                <rect x="11" y="11" width="7" height="7" fill="currentColor" />
+                <rect x="11" y="2" width="7" height="7" fill="var(--m2-cyan)" />
+              </svg>
+              <span>Stime Networks</span>
             </p>
             <p className="footerText">
               {t(
                 'StimeMC는 여러 독립 마인크래프트 서버를 운영하는 서버 그룹입니다. Stime Legacy와 독립 브랜드 산하 서버를 하나의 네트워크 아래 연결합니다.',
-                'StimeMC is a Minecraft Server Group operating multiple independent worlds—connecting Stime Legacy and independent-brand servers under one network.',
+                'StimeMC is a Minecraft server group operating independent worlds under one network, uniting Stime Legacy and affiliated servers.',
               )}
             </p>
             <p className="footerText">{t(brandProfile.crossplayKo, brandProfile.crossplayEn)}</p>
@@ -68,8 +73,8 @@ export default function Footer() {
           })}
         </div>
         <div className="footerBottom">
-          <span>© 2026 STIME NETWORKS / STIMEMC</span>
-          <span>{t('여러 세계, 하나의 Stime.', 'Beyond the blocks.')}</span>
+          <span>© 2026 Stime Networks · StimeMC</span>
+          <span>{t('여러 세계, 하나의 Stime.', 'One community. More worlds.')}</span>
         </div>
       </div>
     </footer>

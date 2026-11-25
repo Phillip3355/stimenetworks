@@ -1,41 +1,43 @@
 .scene {
   position: relative;
-  padding: 96px 0;
-  background: var(--color-canvas);
+  padding: var(--section-py-desktop) 0;
+  background: var(--m2-light-canvas);
+  color: var(--m2-light-ink-secondary);
 }
 
 .stage {
-  width: min(calc(100% - 64px), 1280px);
+  width: min(calc(100% - var(--gutter) * 2), var(--container-wide));
   margin: auto;
 }
 
 .heading {
   display: grid;
   gap: 16px;
-  margin-bottom: 40px;
+  max-width: 640px;
+  margin-bottom: 48px;
 }
 
 .eyebrow {
-  color: var(--color-brand-green-deep);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  color: var(--m2-orange);
+  font-size: var(--type-label);
   font-weight: 500;
-  letter-spacing: 0.12em;
+  line-height: 1.2;
 }
 
 .heading h2 {
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 500;
+  margin: 0;
+  font-size: var(--type-subsection);
+  font-weight: 400;
   line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--color-ink);
+  letter-spacing: -0.015em;
+  color: var(--m2-light-ink-secondary);
   word-break: keep-all;
 }
 
 .heading > p:last-child {
-  font-size: 16px;
-  color: var(--color-body);
-  line-height: 1.6;
+  font-size: var(--type-body-lg);
+  color: var(--m2-light-muted);
+  line-height: 1.7;
 }
 
 .brandRail {
@@ -45,21 +47,19 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 16px 0;
-  border-block: 1px solid var(--color-hairline);
-  margin-bottom: 32px;
+  border-block: 1px solid var(--m2-light-hairline);
+  margin-bottom: 40px;
 }
 
 .brandRail > span:first-child {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
 }
 
 .brandRail > span:last-child {
-  font: 12px/1.5 var(--font-mono);
-  letter-spacing: 0.1em;
-  color: var(--color-steel);
+  font: 12px/1.4 var(--font-mono);
+  color: var(--m2-light-muted);
   white-space: nowrap;
 }
 
@@ -70,47 +70,40 @@
 
 .panel {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
+  grid-template-columns: 1.35fr 1fr;
   min-width: 0;
-  border: 1px solid var(--color-hairline);
-  border-radius: 16px;
+  border: 1px solid var(--m2-light-hairline);
+  border-radius: var(--radius-panel);
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--m2-light-surface);
 }
 
 .visual {
   position: relative;
   min-height: 380px;
-  background: var(--color-surface-soft);
+  background: var(--m2-dark-surface);
   overflow: hidden;
 }
 
 .visual img {
   object-fit: cover;
-  transition: transform 500ms ease;
-}
-
-.panel:hover .visual img {
-  transform: scale(1.025);
 }
 
 .visual figcaption {
   position: absolute;
-  left: 20px;
-  bottom: 20px;
-  max-width: calc(100% - 40px);
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100% - 32px);
   padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--color-hairline);
-  background: rgba(6, 9, 12, 0.82);
-  backdrop-filter: blur(8px);
-  color: var(--color-charcoal);
+  border: 1px solid var(--m2-dark-hairline);
+  background: var(--m2-dark-surface);
+  color: var(--m2-dark-ink);
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .panelCopy {
-  padding: 36px;
+  padding: 40px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -123,10 +116,9 @@
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
-  margin-bottom: 28px;
-  color: var(--color-steel);
+  margin-bottom: 24px;
+  color: var(--m2-light-muted);
   font-size: 13px;
-  line-height: 1.5;
 }
 
 .panelIdentity {
@@ -140,86 +132,91 @@
 .panelNumber {
   font-family: var(--font-mono);
   white-space: nowrap;
-  color: var(--color-brand-green-deep);
+  color: var(--m2-orange);
 }
 
 .status {
   padding: 4px 10px;
-  border: 1px solid var(--color-hairline-strong);
+  border: 1px solid var(--m2-light-hairline-strong);
   border-radius: var(--radius-pill);
-  color: var(--color-body);
+  color: var(--m2-light-ink-secondary);
   font-family: var(--font-mono);
   font-size: 11px;
   white-space: nowrap;
 }
 
 .panel:first-child .status {
-  background: var(--color-brand-green-soft);
-  color: var(--color-brand-green-deep);
-  border-color: rgba(92, 232, 207, 0.35);
+  background: var(--m2-light-surface-cool);
+  color: var(--m2-teal-deep);
+  border-color: rgba(18, 117, 117, 0.3);
 }
 
 .panelCopy h3 {
+  margin: 0;
   font-size: 32px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  color: var(--color-ink);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--m2-light-ink);
 }
 
 .state {
-  margin-top: 12px;
-  color: var(--color-steel);
+  margin-top: 10px;
+  color: var(--m2-light-muted);
   font-size: 13px;
-  line-height: 1.5;
 }
 
 .description {
   margin-top: 20px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--color-body);
+  font-size: var(--type-body);
+  line-height: 1.75;
+  color: var(--m2-light-ink-secondary);
   word-break: keep-all;
 }
 
 .direction {
   margin-top: 12px;
   font-size: 14px;
-  line-height: 1.6;
-  color: var(--color-text-soft);
+  line-height: 1.65;
+  color: var(--m2-light-muted);
   word-break: keep-all;
 }
 
 .badge {
-  margin-top: 24px;
+  margin-top: 20px;
   font: 12px/1.5 var(--font-mono);
-  color: var(--color-steel);
+  color: var(--m2-teal-deep);
 }
 
 .link {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: 44px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
   margin-top: 28px;
-  padding: 10px 22px;
+  padding: 12px 20px;
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-size: 14px;
-  font-weight: 500;
+  background: var(--m2-light-ink);
+  color: #ffffff;
+  font-size: var(--type-nav);
+  font-weight: 400;
+  line-height: 1.2;
   text-decoration: none;
-  transition: background 180ms ease;
+  transition: background var(--motion-hover);
 }
 
 .link:hover {
-  background: var(--color-brand-green-deep);
+  background: var(--m2-light-ink-secondary);
 }
 
 @media (max-width: 1023px) {
   .scene {
-    padding: 64px 0;
+    padding: var(--section-py-tablet) 0;
+  }
+
+  .heading h2 {
+    font-size: 38px;
   }
 
   .panel {
@@ -232,42 +229,38 @@
   }
 
   .panelCopy {
-    padding: 24px;
-  }
-
-  .panelCopy h3 {
-    font-size: 26px;
+    padding: 28px;
   }
 }
 
 @media (max-width: 767px) {
-  .stage {
-    width: calc(100% - 32px);
+  .scene {
+    padding: var(--section-py-mobile) 0;
   }
 
-  .scene {
-    padding: 48px 0;
+  .heading h2 {
+    font-size: 32px;
   }
 
   .panel {
     display: flex;
     flex-direction: column;
     transform: none !important;
-    border-radius: 12px;
+  }
+
+  .panelCopy {
+    padding: 24px 20px;
   }
 
   .link {
     width: 100%;
+    min-height: 44px;
   }
 }
 
 @media (max-width: 479px) {
   .brandFull {
     display: none;
-  }
-
-  .panelCopy {
-    padding: 20px;
   }
 
   .panelTop {
@@ -281,13 +274,5 @@
 @media (prefers-reduced-motion: reduce) {
   .panel {
     transform: none !important;
-  }
-
-  .visual img {
-    transition: none;
-  }
-
-  .panel:hover .visual img {
-    transform: none;
   }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Hero from './components/Hero';
-import HomeServers from './components/HomeServers';
 import HomeTechnology from './components/HomeTechnology';
+import HomeServers from './components/HomeServers';
 import HomeAbout from './components/HomeAbout';
 import HomeNews from './components/HomeNews';
 import { getPublishedReports } from './server/reports';
@@ -25,8 +25,8 @@ export default async function Home() {
   return (
     <main>
       <Hero />
-      <HomeServers />
       <HomeTechnology />
+      <HomeServers />
       <HomeAbout />
       <HomeNews {...news} />
     </main>

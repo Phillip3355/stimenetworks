@@ -1,31 +1,7 @@
-import { computeMorphPhase } from './asciiConfig.mjs';
+import { computeMorphPhase, ROTATION_PERIOD_SECONDS } from './asciiConfig.mjs';
 
-function hash(x, y) {
-  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
-  return n - Math.floor(n);
-}
-
-function valueNoise(x, y) {
-  const ix = Math.floor(x);
-  const iy = Math.floor(y);
-  const fx = x - ix;
-  const fy = y - iy;
-  const ux = fx * fx * (3 - 2 * fx);
-  const uy = fy * fy * (3 - 2 * fy);
-  const a = hash(ix, iy);
-  const b = hash(ix + 1, iy);
-  const c = hash(ix, iy + 1);
-  const d = hash(ix + 1, iy + 1);
-  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-}
-
-function fbm(x, y) {
-  return (
-    valueNoise(x, y) * 0.55 +
-    valueNoise(x * 2.03 + 11.4, y * 2.01 + 7.2) * 0.3 +
-    valueNoise(x * 4.1 + 23.1, y * 4.05 + 15.8) * 0.15
-  );
-}
+const TAU = Math.PI * 2;
+const ROT_SPEED = TAU / ROTATION_PERIOD_SECONDS;
 
 function clamp01(v) {
   return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -36,140 +12,82 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-function evalScene2D(sceneIndex, px, py, t, mx, my) {
-  if (sceneIndex === 1) {
-    let lum = 0;
-    let accent = 0;
-    for (let i = 0; i < 5; i++) {
-      const yBase = 0.36 - i * 0.19;
-      const x = (px + mx * 0.08) * (1.8 + i * 0.25) + t * (0.35 + i * 0.08);
-      const yCurve = yBase + Math.sin(x * 1.6 + i) * 0.12 + (fbm(x * 0.8, t * 0.2 + i) - 0.5) * 0.16;
-      const d = Math.abs(py - yCurve);
-      const ribbon = smoothstep(0.09, 0, d);
-      if (ribbon > lum) {
-        lum = ribbon * (0.55 + 0.45 * (i / 4));
-        accent = ribbon * 0.72;
-      }
-    }
-    return [clamp01(lum), clamp01(accent)];
+function smin(a, b, k) {
+  const h = clamp01(0.5 + (0.5 * (b - a)) / k);
+  return b * (1 - h) + a * h - k * h * (1 - h);
+}
+
+function sdRoundBox(px, py, pz, bx, by, bz, r) {
+  const qx = Math.abs(px) - bx;
+  const qy = Math.abs(py) - by;
+  const qz = Math.abs(pz) - bz;
+  const mx = Math.max(qx, 0);
+  const my = Math.max(qy, 0);
+  const mz = Math.max(qz, 0);
+  return Math.hypot(mx, my, mz) + Math.min(Math.max(qx, Math.max(qy, qz)), 0) - r;
+}
+
+function sdTorus(px, py, pz, tx, ty) {
+  const qx = Math.hypot(px, pz) - tx;
+  return Math.hypot(qx, py) - ty;
+}
+
+function evalSceneSDF2D(idx, px, py, pz, t) {
+  if (idx === 0) {
+    const ripple = Math.sin(px * 3.4 + t * 0.45) * Math.cos(py * 3.1 - t * 0.35) * 0.025;
+    const sphere = Math.hypot(px, py, pz) - 0.62 + ripple;
+    const ca = Math.cos(-0.42);
+    const sa = Math.sin(-0.42);
+    const rx = ca * px - sa * py;
+    const ry0 = sa * px + ca * py;
+    const cb = Math.cos(0.32);
+    const sb = Math.sin(0.32);
+    const ry = cb * ry0 - sb * pz;
+    const rz = sb * ry0 + cb * pz;
+    const ring = sdTorus(rx, ry, rz, 0.96, 0.075);
+    return smin(sphere, ring, 0.07);
   }
-
-  if (sceneIndex === 2) {
-    const qx = px - (0.14 + mx * 0.08);
-    const qy = py - (0.02 + my * 0.06);
-    const r = 0.44;
-    const d2 = qx * qx + qy * qy;
-    let lum = 0;
-    let accent = 0;
-    const cosA = Math.cos(-0.42);
-    const sinA = Math.sin(-0.42);
-    const rx = cosA * qx - sinA * qy;
-    const ry = (sinA * qx + cosA * qy) * 3.0;
-    const ring = smoothstep(0.14, 0.02, Math.abs(Math.hypot(rx, ry) - 0.75)) * 0.7;
-
-    if (ry > 0 && d2 > r * r) {
-      lum = ring;
-      accent = ring * 0.65;
-    }
-    if (d2 <= r * r) {
-      const z = Math.sqrt(Math.max(0, r * r - d2));
-      const nx = qx / r;
-      const ny = qy / r;
-      const nz = z / r;
-      const diff = Math.max(0, nx * 0.62 + ny * 0.42 + nz * 0.66);
-      const rim = Math.pow(1 - Math.max(0, nz), 2.1);
-      const bands = 0.65 + 0.35 * Math.sin(ny * 14 + t * 0.4 + nx * 3);
-      lum = (diff * 0.85 + rim * 0.65) * bands;
-      accent = rim * 0.8;
-    }
-    if (ry <= 0) {
-      lum = Math.max(lum, ring);
-      accent = Math.max(accent, ring * 0.72);
-    }
-    return [clamp01(lum), clamp01(accent)];
+  if (idx === 1) {
+    const c = Math.cos(0.58);
+    const s = Math.sin(0.58);
+    const qy = c * py - s * pz;
+    const qz = s * py + c * pz;
+    const r = Math.hypot(px, qz);
+    const w = Math.sin(px * 3.2 - t * 0.72) * Math.cos(qz * 2.4 + t * 0.42) * 0.22 + Math.sin(r * 5.2 - t * 0.95) * 0.12 * Math.exp(-r * 0.45);
+    return Math.max(Math.abs(qy - w) - 0.068, Math.hypot(px, qy, qz) - 1.05);
   }
-
-  if (sceneIndex === 3 || sceneIndex === 4) {
-    const qx = px - 0.14;
-    const qy = py;
-    const angle = t * 0.25 + mx * 0.4;
-    const rx = Math.cos(angle) * qx - Math.sin(angle) * qy;
-    const ry = Math.sin(angle) * qx + Math.cos(angle) * qy;
-    if (sceneIndex === 3) {
-      const col = Math.floor((qx + 0.55) * 7);
-      const h = -0.1 + 0.48 * hash(col, 3.1) + Math.sin(t * 0.5 + col) * 0.03;
-      const inside = qx > -0.55 && qx < 0.7 && qy < h && qy > -0.55;
-      if (inside) {
-        const edge = Math.abs(Math.sin(qx * 22)) > 0.86 || Math.abs(Math.sin(qy * 22)) > 0.86 ? 0.35 : 0;
-        const shade = clamp01(0.32 + smoothstep(-0.55, 0.4, qy) * 0.45 + edge);
-        return [shade, edge * 1.4];
-      }
-      return [0, 0];
-    }
-    const rad = Math.hypot(rx, ry);
-    const ring1 = smoothstep(0.11, 0.02, Math.abs(rad - 0.48));
-    const core = smoothstep(0.34, 0.05, Math.abs(rx) + Math.abs(ry));
-    const lum = Math.max(ring1 * (0.6 + 0.4 * Math.sin(Math.atan2(ry, rx) * 3 + t)), core * 0.9);
-    return [clamp01(lum), clamp01(ring1 * 0.8)];
+  if (idx === 2) {
+    const a = Math.atan2(pz, px);
+    const r = Math.hypot(px, pz) - 0.68;
+    const ang = a * 1.5 + t * 0.24;
+    const ca = Math.cos(ang);
+    const sa = Math.sin(ang);
+    const cx = ca * r - sa * py;
+    const cy = sa * r + ca * py;
+    const d1 = Math.hypot(cx - 0.18, cy) - 0.14;
+    const d2 = Math.hypot(cx + 0.18, cy) - 0.14;
+    const core = Math.hypot(px, py, pz) - 0.32;
+    return smin(Math.min(d1, d2), core, 0.14);
   }
-
-  let lum = 0;
-  let accent = 0;
-
-  const sx = px - (0.18 + mx * 0.05);
-  const sy = py - (0.25 + my * 0.04);
-  const r = 0.32;
-  const d2 = sx * sx + sy * sy;
-  if (d2 <= r * r) {
-    const z = Math.sqrt(Math.max(0, r * r - d2));
-    const nx = sx / r;
-    const ny = sy / r;
-    const nz = z / r;
-    const diff = Math.max(0, nx * 0.62 + ny * 0.42 + nz * 0.66);
-    const rim = Math.pow(1 - Math.max(0, nz), 2.3);
-    const bands = 0.65 + 0.35 * Math.sin(ny * 15 + t * 0.35);
-    lum = Math.max(lum, (diff * 0.88 + rim * 0.65) * bands);
-    accent = Math.max(accent, rim * 0.72);
-  } else {
-    const rx = Math.cos(-0.34) * sx - Math.sin(-0.34) * sy;
-    const ry = (Math.sin(-0.34) * sx + Math.cos(-0.34) * sy) * 2.8;
-    const ring = smoothstep(0.08, 0.015, Math.abs(Math.hypot(rx, ry) - 0.53)) * 0.45;
-    lum = Math.max(lum, ring);
-    accent = Math.max(accent, ring * 0.55);
+  if (idx === 3) {
+    const base = sdRoundBox(px, py + 0.36, pz, 0.68, 0.12, 0.68, 0.03);
+    const core = sdRoundBox(px, py - 0.02, pz, 0.4, 0.42, 0.4, 0.03);
+    const tA = sdRoundBox(px + 0.34, py - 0.24, pz - 0.26, 0.18, 0.46, 0.18, 0.025);
+    const tB = sdRoundBox(px - 0.36, py - 0.16, pz + 0.26, 0.2, 0.36, 0.2, 0.025);
+    const arch = sdRoundBox(px, py + 0.08, pz, 0.17, 0.25, 0.56, 0);
+    return Math.max(Math.min(Math.min(base, core), Math.min(tA, tB)), -arch);
   }
-
-  const vx = px - (0.86 + mx * 0.08);
-  const vy = py + 0.06;
-  if (vx > -0.52 && vx < 0.75 && vy > -0.62 && vy < 0.5) {
-    const col = Math.floor((vx + 0.52) * 8.5);
-    const h = 0.02 + 0.34 * hash(col, 1.7);
-    if (vy < h) {
-      const fade = smoothstep(-0.52, -0.2, vx);
-      lum = Math.max(lum, (0.32 + smoothstep(-0.4, 0.3, vy) * 0.36) * fade);
-    }
-  }
-
-  for (let i = 0; i < 4; i++) {
-    const depth = (i + 1) / 4;
-    const x = px * (1.25 + i * 0.35) + t * (0.035 + i * 0.015) + mx * (0.04 + depth * 0.08);
-    const ridge = fbm(x * 1.2 + i * 3.7, i * 1.9 + 0.5);
-    const peak = 1 - Math.abs(ridge * 2 - 1);
-    const yLine = -0.14 - i * 0.15 + peak * (0.36 - i * 0.04) + Math.sin(x * 1.7 + i) * 0.05;
-    if (py < yLine) {
-      const below = yLine - py;
-      const rim = Math.exp(-below * (16 + i * 4));
-      const shade = (0.14 + 0.58 * rim) * (0.72 + 0.32 * depth);
-      lum = shade;
-      accent = rim * (0.35 + 0.45 * depth);
-    }
-  }
-
-  return [clamp01(lum), clamp01(accent)];
+  const t1 = sdTorus(px, py, pz, 0.76, 0.095);
+  const c60 = 0.5;
+  const s60 = 0.8660254;
+  const t2 = sdTorus(px, c60 * py - s60 * pz, s60 * py + c60 * pz, 0.76, 0.09);
+  const t3 = sdTorus(c60 * px - s60 * py, s60 * px + c60 * py, pz, 0.76, 0.085);
+  const oct = (Math.abs(px) + Math.abs(py) + Math.abs(pz) - 0.42) * 0.57735;
+  return smin(Math.min(Math.min(t1, t2), t3), oct, 0.06);
 }
 
 /**
- * Pure Canvas 2D renderer used both as an automatic fallback when WebGL is
- * unavailable and for crisp single-frame static rendering under reduced motion.
+ * Pure Canvas 2D raymarched SDF fallback + deterministic static reduced-motion renderer.
  */
 export function renderAsciiFrame2D(
   ctx,
@@ -188,74 +106,128 @@ export function renderAsciiFrame2D(
   const glyphCount = charset.length;
   const cellW = width / grid.cols;
   const cellH = height / grid.rows;
-  const aspect = Math.min(width / Math.max(height, 1), 1.95);
+  const aspect = Math.min(width / Math.max(height, 1), 1.85);
   const morph = computeMorphPhase(elapsedSeconds, config.scene, scrollProgress);
 
-  const fontPx = Math.max(9, Math.round(cellH * 0.92));
+  const fontPx = Math.max(7, Math.round(cellH * 0.94));
   ctx.font = `400 ${fontPx}px "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
+  const rotY = elapsedSeconds * ROT_SPEED + scrollProgress * 0.35 + mouseX * 0.052;
+  const rotX = 0.24 + Math.sin(elapsedSeconds * ROT_SPEED * 0.5) * 0.14 + mouseY * 0.052;
+  const cy = Math.cos(rotY);
+  const sy = Math.sin(rotY);
+  const cx = Math.cos(rotX);
+  const sx = Math.sin(rotX);
+
+  const mapPoint = (x, y, z) => {
+    const rx = cy * x - sy * z;
+    const rz0 = sy * x + cy * z;
+    const ry = cx * y - sx * rz0;
+    const rz = sx * y + cx * rz0;
+    const d0 = evalSceneSDF2D(morph.fromScene, rx, ry, rz, elapsedSeconds);
+    if (morph.blend <= 0.001) return d0;
+    const d1 = evalSceneSDF2D(morph.toScene, rx, ry, rz, elapsedSeconds);
+    return d0 + (d1 - d0) * morph.blend;
+  };
+
   const [br, bg, bb] = config.baseTint;
   const [ar, ag, ab] = config.accentTint;
+  const [ir, ig, ib] = config.indigoTint ?? [0.463, 0.455, 1.0];
+  const [or, og, ob] = config.orangeTint ?? [0.941, 0.471, 0.239];
+  const isLight = config.palette === 'light';
+
+  const shiftX = mouseX * 0.018;
+  const shiftY = mouseY * 0.014;
 
   for (let row = 0; row < grid.rows; row++) {
     const uvY = 1 - (row + 0.5) / grid.rows;
-    const py = (uvY - 0.5) * 2;
+    const py = (uvY - 0.5) * 2 - shiftY;
     const drawY = (row + 0.5) * cellH;
 
     for (let col = 0; col < grid.cols; col++) {
       const uvX = (col + 0.5) / grid.cols;
-      const px = (uvX - 0.5) * 2 * aspect;
+      const px = ((uvX - 0.5) * 2 - shiftX) * aspect;
 
-      const cellRand = hash(col, row);
-      const waveOrder = clamp01(uvX * 0.58 + (1 - uvY) * 0.24 + cellRand * 0.18);
-      const localBlend = smoothstep(waveOrder * 0.52, waveOrder * 0.52 + 0.48, morph.blend);
-      const localDissolve = Math.sin(localBlend * Math.PI) * morph.dissolve;
+      const rdLen = Math.hypot(px, py, -1.78);
+      const rdx = px / rdLen;
+      const rdy = py / rdLen;
+      const rdz = -1.78 / rdLen;
 
-      const driftX = Math.cos(cellRand * 6.283 + elapsedSeconds * 0.8) * localDissolve * 0.16;
-      const driftY = Math.sin(cellRand * 6.283 - elapsedSeconds * 0.6) * localDissolve * 0.16;
+      let dist = 0;
+      let minDist = 10;
+      let hit = false;
+      for (let i = 0; i < 24; i++) {
+        const d = mapPoint(rdx * dist, 0.06 + rdy * dist, 2.85 + rdz * dist);
+        if (d < minDist) minDist = d;
+        if (d < 0.014) {
+          hit = true;
+          break;
+        }
+        if (dist > 5.0) break;
+        dist += d * 0.92;
+      }
 
-      const [lFrom, aFrom] = evalScene2D(morph.fromScene, px + driftX, py + driftY, elapsedSeconds, mouseX, mouseY);
-      const [lTo, aTo] =
-        morph.blend > 0.001
-          ? evalScene2D(morph.toScene, px - driftX, py - driftY, elapsedSeconds, mouseX, mouseY)
-          : [lFrom, aFrom];
+      let lum = 0;
+      let cyanW = 0;
+      let indigoW = 0;
+      let orangeW = 0;
 
-      let lum = lFrom + (lTo - lFrom) * localBlend;
-      let accent = aFrom + (aTo - aFrom) * localBlend;
+      if (hit) {
+        const hx = rdx * dist;
+        const hy = 0.06 + rdy * dist;
+        const hz = 2.85 + rdz * dist;
+        const e = 0.016;
+        let nx = mapPoint(hx + e, hy, hz) - mapPoint(hx - e, hy, hz);
+        let ny = mapPoint(hx, hy + e, hz) - mapPoint(hx, hy - e, hz);
+        let nz = mapPoint(hx, hy, hz + e) - mapPoint(hx, hy, hz - e);
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        nx /= nl;
+        ny /= nl;
+        nz /= nl;
 
-      if (localDissolve > 0.05) {
-        const spark = smoothstep(0.68, 0.95, hash(col + Math.floor(elapsedSeconds * 4), row));
-        lum = Math.max(lum * (1 - localDissolve * 0.25), localDissolve * spark * 0.78);
-        accent = Math.max(accent, localDissolve * spark * 0.8);
+        const diff = Math.max(0, nx * 0.55 + ny * 0.66 + nz * 0.5);
+        const fill = Math.max(0, -nx * 0.72 - ny * 0.25 + nz * 0.45) * 0.34;
+        const viewDot = Math.max(0, -(nx * rdx + ny * rdy + nz * rdz));
+        const fresnel = Math.pow(1 - viewDot, 2.2);
+        lum = (0.16 + diff * 0.72 + fill + fresnel * 0.46) * clamp01(1.18 - dist * 0.19);
+        cyanW = clamp01(fresnel * 0.8 + Math.max(nx, 0) * 0.36);
+        indigoW = clamp01(Math.max(-nx, 0) * 0.58 * (0.4 + fresnel * 0.6));
+        orangeW = clamp01(Math.pow(diff, 4) * 0.65 + Math.max(ny, 0) * fresnel * 0.4);
+      } else {
+        lum = Math.exp(-minDist * 5.2) * 0.22;
+        cyanW = 0.7;
       }
 
       lum *= config.brightness;
-
       if (config.safeZone === 'left') {
-        const mask = smoothstep(0.15, 1.35, Math.hypot((uvX - 0.24) / 0.3, (uvY - 0.54) / 0.34));
-        lum *= 0.24 + 0.76 * mask;
+        const mask = smoothstep(0.15, 1.25, Math.hypot((uvX - 0.24) / 0.34, (uvY - 0.52) / 0.38));
+        lum *= 0.22 + 0.78 * mask;
       } else if (config.safeZone === 'center') {
         const mask = smoothstep(0.15, 1.25, Math.hypot((uvX - 0.5) * 1.4, (uvY - 0.5) * 1.6));
-        lum *= 0.32 + 0.68 * mask;
+        lum *= 0.28 + 0.72 * mask;
       }
 
-      const vignette = smoothstep(1.22, 0.32, Math.hypot((uvX - 0.5) * 1.18, (uvY - 0.5) * 1.32));
-      lum = clamp01(lum * (0.35 + 0.65 * vignette));
+      const clamped = clamp01(lum);
+      if (clamped < 0.05) continue;
 
-      const glyphIdx = Math.floor(lum * (glyphCount - 0.001));
+      const glyphIdx = Math.floor(clamped * (glyphCount - 0.001));
       if (glyphIdx <= 0) continue;
 
-      const char = charset[glyphIdx];
-      const mixA = clamp01(accent * 0.75);
-      const r = Math.round((br + (ar - br) * mixA) * 255);
-      const g = Math.round((bg + (ag - bg) * mixA) * 255);
-      const b = Math.round((bb + (ab - bb) * mixA) * 255);
-      const alpha = clamp01(0.18 + lum * 0.8);
+      let r = br + (ar - br) * (cyanW * 0.68);
+      let g = bg + (ag - bg) * (cyanW * 0.68);
+      let b = bb + (ab - bb) * (cyanW * 0.68);
+      r += (ir - r) * (indigoW * 0.55);
+      g += (ig - g) * (indigoW * 0.55);
+      b += (ib - b) * (indigoW * 0.55);
+      r += (or - r) * (orangeW * 0.72);
+      g += (og - g) * (orangeW * 0.72);
+      b += (ob - b) * (orangeW * 0.72);
 
-      ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
-      ctx.fillText(char, (col + 0.5) * cellW, drawY);
+      const alpha = clamp01((isLight ? 0.35 : 0.28) + clamped * 0.7);
+      ctx.fillStyle = `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},${alpha.toFixed(2)})`;
+      ctx.fillText(charset[glyphIdx], (col + 0.5) * cellW, drawY);
     }
   }
 }

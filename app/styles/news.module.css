@@ -10,26 +10,25 @@
   flex-wrap: wrap;
   gap: 12px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--m2-light-hairline);
 }
 
 .archiveHeader h2 {
   margin: 0;
-  color: var(--color-ink);
-  font-size: 24px;
+  color: var(--m2-light-ink);
+  font-size: 26px;
   line-height: 1.25;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 .archiveCount,
 .rowLabel,
 .eyebrow {
-  color: var(--color-brand-green-deep);
+  color: var(--m2-teal-deep);
   font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: 0.06em;
+  line-height: 1.4;
 }
 
 .archiveBody,
@@ -43,11 +42,11 @@
   gap: 16px;
   align-items: center;
   min-width: 0;
-  padding: 22px 8px;
-  border-bottom: 1px solid var(--color-hairline);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--m2-light-hairline);
   color: inherit;
   text-decoration: none;
-  transition: background 160ms ease, padding-inline 160ms ease;
+  transition: color var(--motion-hover), padding-left var(--motion-hover);
 }
 
 .rowCopy {
@@ -56,65 +55,61 @@
 
 .rowLabel {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .row h3 {
   margin: 0;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font-size: 19px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.4;
-  letter-spacing: -0.015em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .row time {
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
   font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 1.5;
   white-space: nowrap;
 }
 
 .rowArrow {
-  color: var(--color-steel);
-  font-size: 18px;
+  color: var(--m2-light-muted);
+  font-size: 16px;
 }
 
 .row:hover {
-  background: var(--color-surface);
-  padding-inline: 14px;
+  padding-left: 8px;
 }
 
 .row:hover h3,
 .row:hover .rowArrow {
-  color: var(--color-brand-green-deep);
+  color: var(--m2-teal-deep);
 }
 
 .row:focus-visible {
-  outline: 2px solid var(--color-brand-green-deep);
+  outline: 2px solid var(--m2-teal-deep);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 .state {
   display: grid;
   justify-items: start;
   gap: 12px;
-  padding: 28px 24px;
+  padding: 28px;
   margin-top: 20px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 12px;
-  background: var(--color-surface);
+  border: 1px solid var(--m2-light-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--m2-light-surface);
 }
 
 .state h3 {
   margin: 0;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.4;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -122,9 +117,9 @@
 
 .state p {
   margin: 0;
-  color: var(--color-body);
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--m2-light-muted);
+  font-size: var(--type-body);
+  line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -132,37 +127,32 @@
 .refreshButton {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  min-height: 44px;
+  gap: 10px;
+  min-height: 40px;
   margin-top: 4px;
-  padding: 10px 20px;
-  border: 1px solid var(--color-primary);
+  padding: 12px 20px;
+  border: 1px solid var(--m2-light-ink);
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--m2-light-ink);
+  color: #ffffff;
   font-family: inherit;
-  font-size: 14px;
-  line-height: 1.5;
-  font-weight: 500;
+  font-size: var(--type-nav);
+  line-height: 1.2;
+  font-weight: 400;
   cursor: pointer;
 }
 
 .refreshButton:hover {
-  background: var(--color-brand-green-deep);
-  border-color: var(--color-brand-green-deep);
-}
-
-.refreshButton:focus-visible {
-  outline: 2px solid var(--color-brand-green-deep);
-  outline-offset: 4px;
+  background: var(--m2-light-ink-secondary);
+  border-color: var(--m2-light-ink-secondary);
 }
 
 .journal {
   margin-top: 40px;
-  padding: 28px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 14px;
-  background: var(--color-surface);
+  padding: 32px;
+  border: 1px solid var(--m2-light-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--m2-light-surface);
   scroll-margin-top: calc(var(--nav-height) + 24px);
 }
 
@@ -172,20 +162,19 @@
 
 .journal h2 {
   margin: 10px 0 14px;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font-size: 24px;
   line-height: 1.3;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 400;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .journal > p:not(.eyebrow) {
   margin: 0;
-  color: var(--color-body);
-  font-size: 15px;
-  line-height: 1.65;
+  color: var(--m2-light-ink-secondary);
+  font-size: var(--type-body);
+  line-height: 1.75;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -193,25 +182,15 @@
 .journal a {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   min-height: 44px;
   margin-top: 16px;
-  color: var(--color-ink);
+  color: var(--m2-teal-deep);
   font-size: 14px;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: var(--color-hairline-strong);
+  text-decoration-color: rgba(18, 117, 117, 0.35);
   text-underline-offset: 4px;
-}
-
-.journal a:hover {
-  color: var(--color-brand-green-deep);
-}
-
-.journal a:focus-visible {
-  outline: 2px solid var(--color-brand-green-deep);
-  outline-offset: 4px;
-  border-radius: 4px;
 }
 
 @media (max-width: 600px) {
@@ -222,7 +201,7 @@
   }
 
   .row:hover {
-    padding-inline: 0;
+    padding-left: 0;
   }
 
   .row h3 {
@@ -241,10 +220,6 @@
 
   .state,
   .journal {
-    padding: 20px;
-  }
-
-  .journal h2 {
-    font-size: 22px;
+    padding: 24px 20px;
   }
 }

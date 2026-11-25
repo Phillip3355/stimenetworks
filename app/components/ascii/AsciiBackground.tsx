@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import useMotionPreference from '../useMotionPreference';
 import {
+  ASCII_PALETTES,
   ASCII_PRESETS,
   computeAdaptiveGrid,
   computeMorphPhase,
@@ -20,6 +21,7 @@ export type AsciiSceneMode =
   | 'emblem';
 export type AsciiDensity = 'low' | 'medium' | 'high' | 'auto';
 export type AsciiSafeZone = 'left' | 'center' | 'right' | 'none';
+export type AsciiPaletteMode = 'dark' | 'light';
 export type AsciiRendererKind = 'webgl' | 'canvas2d' | 'static';
 
 interface AsciiConfig {
@@ -29,8 +31,11 @@ interface AsciiConfig {
   brightness: number;
   speed: number;
   scene: AsciiSceneMode;
+  palette: AsciiPaletteMode;
   accentTint: readonly [number, number, number];
   baseTint: readonly [number, number, number];
+  indigoTint: readonly [number, number, number];
+  orangeTint: readonly [number, number, number];
   safeZone: AsciiSafeZone;
   interactive: boolean;
   scrollLinked: boolean;
@@ -39,6 +44,7 @@ interface AsciiConfig {
 export interface AsciiBackgroundProps {
   preset?: keyof typeof ASCII_PRESETS;
   scene?: AsciiSceneMode;
+  palette?: AsciiPaletteMode;
   charset?: string;
   density?: AsciiDensity;
   fontSize?: number;
@@ -48,6 +54,8 @@ export interface AsciiBackgroundProps {
   interactive?: boolean;
   scrollLinked?: boolean;
   className?: string;
+  /** Accessible label for meaningful illustrations; omit for purely decorative artwork. */
+  ariaLabel?: string;
   /** Initial static seed time (seconds) for deterministic reduced-motion framing. */
   staticTime?: number;
 }
@@ -71,14 +79,17 @@ interface WebGLState {
     scroll: WebGLUniformLocation | null;
     brightness: WebGLUniformLocation | null;
     safeZone: WebGLUniformLocation | null;
+    lightMode: WebGLUniformLocation | null;
     baseTint: WebGLUniformLocation | null;
     accentTint: WebGLUniformLocation | null;
+    indigoTint: WebGLUniformLocation | null;
+    orangeTint: WebGLUniformLocation | null;
   };
 }
 
 function buildGlyphAtlas(charset: string): HTMLCanvasElement {
-  const tileW = 36;
-  const tileH = 54;
+  const tileW = 48;
+  const tileH = 72;
   const atlas = document.createElement('canvas');
   atlas.width = tileW * charset.length;
   atlas.height = tileH;
@@ -87,7 +98,7 @@ function buildGlyphAtlas(charset: string): HTMLCanvasElement {
 
   ctx.clearRect(0, 0, atlas.width, atlas.height);
   ctx.fillStyle = '#ffffff';
-  ctx.font = '500 38px "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  ctx.font = '600 48px "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
@@ -112,6 +123,7 @@ function compileShader(gl: WebGLRenderingContext, type: number, source: string):
 function initWebGL(canvas: HTMLCanvasElement, charset: string): WebGLState | null {
   const contextOptions: WebGLContextAttributes = {
     alpha: true,
+    premultipliedAlpha: true,
     antialias: false,
     depth: false,
     stencil: false,
@@ -201,8 +213,11 @@ function initWebGL(canvas: HTMLCanvasElement, charset: string): WebGLState | nul
       scroll: gl.getUniformLocation(program, 'u_scroll'),
       brightness: gl.getUniformLocation(program, 'u_brightness'),
       safeZone: gl.getUniformLocation(program, 'u_safeZone'),
+      lightMode: gl.getUniformLocation(program, 'u_lightMode'),
       baseTint: gl.getUniformLocation(program, 'u_baseTint'),
       accentTint: gl.getUniformLocation(program, 'u_accentTint'),
+      indigoTint: gl.getUniformLocation(program, 'u_indigoTint'),
+      orangeTint: gl.getUniformLocation(program, 'u_orangeTint'),
     },
   };
 }
@@ -210,6 +225,7 @@ function initWebGL(canvas: HTMLCanvasElement, charset: string): WebGLState | nul
 export default function AsciiBackground({
   preset = 'hero',
   scene,
+  palette,
   charset,
   density,
   fontSize,
@@ -219,10 +235,13 @@ export default function AsciiBackground({
   interactive,
   scrollLinked,
   className,
-  staticTime = 1.6,
+  ariaLabel,
+  staticTime = 2.4,
 }: AsciiBackgroundProps) {
   const config = useMemo<AsciiConfig>(() => {
     const base = ASCII_PRESETS[preset];
+    const resolvedPalette = (palette ?? base.palette) as AsciiPaletteMode;
+    const pal = ASCII_PALETTES[resolvedPalette];
     return {
       charset: charset ?? base.charset,
       fontSize: fontSize ?? base.fontSize,
@@ -230,13 +249,16 @@ export default function AsciiBackground({
       brightness: brightness ?? base.brightness,
       speed: speed ?? base.speed,
       scene: (scene ?? base.scene) as AsciiSceneMode,
-      accentTint: base.accentTint as unknown as readonly [number, number, number],
-      baseTint: base.baseTint as unknown as readonly [number, number, number],
+      palette: resolvedPalette,
+      accentTint: pal.accentTint as unknown as readonly [number, number, number],
+      baseTint: pal.baseTint as unknown as readonly [number, number, number],
+      indigoTint: pal.indigoTint as unknown as readonly [number, number, number],
+      orangeTint: pal.orangeTint as unknown as readonly [number, number, number],
       safeZone: (safeZone ?? base.safeZone) as AsciiSafeZone,
       interactive: interactive ?? base.interactive,
       scrollLinked: scrollLinked ?? base.scrollLinked,
     };
-  }, [preset, charset, fontSize, density, brightness, speed, scene, safeZone, interactive, scrollLinked]);
+  }, [preset, palette, charset, fontSize, density, brightness, speed, scene, safeZone, interactive, scrollLinked]);
 
   const reduceMotion = useMotionPreference();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -321,8 +343,11 @@ export default function AsciiBackground({
         gl.uniform1f(uniforms.scroll, scrollProgress);
         gl.uniform1f(uniforms.brightness, config.brightness);
         gl.uniform1f(uniforms.safeZone, safeZoneIndex(config.safeZone));
+        gl.uniform1f(uniforms.lightMode, config.palette === 'light' ? 1.0 : 0.0);
         gl.uniform3f(uniforms.baseTint, config.baseTint[0], config.baseTint[1], config.baseTint[2]);
         gl.uniform3f(uniforms.accentTint, config.accentTint[0], config.accentTint[1], config.accentTint[2]);
+        gl.uniform3f(uniforms.indigoTint, config.indigoTint[0], config.indigoTint[1], config.indigoTint[2]);
+        gl.uniform3f(uniforms.orangeTint, config.orangeTint[0], config.orangeTint[1], config.orangeTint[2]);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
         return;
       }
@@ -362,7 +387,6 @@ export default function AsciiBackground({
       const deltaMs = Math.min(64, Math.max(0, now - lastTimestamp));
       lastTimestamp = now;
 
-      // Adaptive performance throttling if frame times lag on lower-end GPUs
       if (deltaMs > 26 && qualityStep < 2) {
         slowFrames += 1;
         if (slowFrames >= 24) {
@@ -374,8 +398,8 @@ export default function AsciiBackground({
       }
 
       elapsed += (deltaMs / 1000) * config.speed;
-      pointer.x += (pointer.targetX - pointer.x) * 0.065;
-      pointer.y += (pointer.targetY - pointer.y) * 0.065;
+      pointer.x += (pointer.targetX - pointer.x) * 0.05;
+      pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
       drawFrame(elapsed);
       rafId = requestAnimationFrame(tick);
@@ -462,7 +486,6 @@ export default function AsciiBackground({
       onScroll();
     }
 
-    // Async non-blocking initialization so initial page paint is never delayed
     initTimer = window.setTimeout(() => {
       if (disposed) return;
 
@@ -514,13 +537,19 @@ export default function AsciiBackground({
     <div
       ref={containerRef}
       className={className}
-      aria-hidden="true"
+      role={ariaLabel ? 'img' : undefined}
+      aria-label={ariaLabel}
+      aria-hidden={ariaLabel ? undefined : 'true'}
       data-ascii-renderer={rendererKind}
       data-ascii-scene={config.scene}
+      style={{ position: 'relative', overflow: 'hidden' }}
     >
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         style={{
+          position: 'absolute',
+          inset: 0,
           display: 'block',
           width: '100%',
           height: '100%',

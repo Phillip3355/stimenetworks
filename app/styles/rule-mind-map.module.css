@@ -4,43 +4,43 @@
 }
 
 .rootNode {
-  padding: 22px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 12px 12px 0 0;
-  background: var(--color-surface);
+  padding: 24px;
+  border: 1px solid var(--m2-light-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--m2-light-surface);
 }
 
 .rootNode strong {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-size: 18px;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .rootNode p {
   margin: 0;
-  color: var(--color-body);
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--m2-light-muted);
+  font-size: var(--type-body);
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
 .mindMap {
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--m2-light-hairline);
   border-top: 0;
-  border-radius: 0 0 12px 12px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
   min-width: 0;
 }
 
 .graph {
   padding: 12px;
-  border-right: 1px solid var(--color-hairline);
-  background: var(--color-canvas);
+  border-right: 1px solid var(--m2-light-hairline);
+  background: var(--m2-light-canvas);
 }
 
 .branchSlot + .branchSlot {
@@ -53,57 +53,57 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 48px;
+  min-height: 46px;
   padding: 10px 12px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
-  color: var(--color-body);
+  color: var(--m2-light-ink-secondary);
   cursor: pointer;
   text-align: left;
-  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background var(--motion-hover), border-color var(--motion-hover), color var(--motion-hover);
 }
 
 .ruleNode:hover {
-  background: var(--color-surface);
+  background: var(--m2-light-surface);
 }
 
 .ruleNode[data-active='true'] {
-  background: var(--color-surface-soft);
-  border-color: rgba(92, 232, 207, 0.35);
-  color: var(--color-ink);
+  background: var(--m2-light-surface-cool);
+  border-color: rgba(18, 117, 117, 0.35);
+  color: var(--m2-light-ink);
 }
 
 .ruleNode > span,
 .detailIndex {
-  font: 12px/1.5 var(--font-mono), monospace;
-  color: var(--color-brand-green-deep);
+  font: 12px/1.4 var(--font-mono), monospace;
+  color: var(--m2-teal-deep);
 }
 
 .ruleNode strong {
   font-family: var(--font-sans), sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
 .ruleNode i {
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
   font-size: 16px;
   font-style: normal;
   text-align: center;
 }
 
 .ruleNode:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--m2-teal-deep);
   outline-offset: 2px;
 }
 
 .desktopDetail {
   position: relative;
   min-width: 0;
-  background: var(--color-surface);
+  background: var(--m2-light-surface);
 }
 
 .detailTransition {
@@ -112,61 +112,61 @@
 }
 
 .detailInner {
-  padding: 28px;
+  padding: 32px;
 }
 
 .detailIndex {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
 .detailInner h3,
 .mobileDetailInner h3 {
   margin: 0;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font-size: 24px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 
 .detailDescription {
   margin: 16px 0 0;
-  color: var(--color-body);
-  font-size: 15px;
-  line-height: 1.65;
+  color: var(--m2-light-ink-secondary);
+  font-size: var(--type-body);
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 
 .exampleBlock {
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--color-hairline);
+  border-top: 1px solid var(--m2-light-hairline);
 }
 
 .exampleBlock > p {
   margin: 0 0 12px;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font-size: 14px;
   font-weight: 500;
 }
 
 .exampleBlock ul {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding-left: 20px;
 }
 
 .exampleBlock li {
-  color: var(--color-body);
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--m2-light-ink-secondary);
+  font-size: 14px;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
 .exampleBlock li::marker {
-  color: var(--color-brand-green-deep);
+  color: var(--m2-teal-deep);
 }
 
 .mobileDetail {
@@ -198,12 +198,12 @@
 
   .mobileDetailInner {
     padding: 20px 16px;
-    border-bottom: 1px solid var(--color-hairline);
-    background: var(--color-surface);
+    border-bottom: 1px solid var(--m2-light-hairline);
+    background: var(--m2-light-surface);
   }
 
   .mobileDetailInner h3 {
-    font-size: 21px;
+    font-size: 20px;
   }
 }
 

@@ -7,34 +7,34 @@ import styles from '../styles/home-sections.module.css';
 
 const pillars = [
   {
-    index: '01',
     tag: 'VIAPROXY + GEYSER',
-    titleKo: 'Java × Bedrock 크로스플레이 브리지',
+    metric: '2 Editions',
+    titleKo: 'Java × Bedrock 동시접속 브리지',
     titleEn: 'Java × Bedrock crossplay bridge',
     descriptionKo:
-      'ViaProxy와 Geyser 기반의 프로토콜 번역 레이어를 통해 PC Java와 모바일·콘솔 Bedrock 플레이어가 하나의 세계에서 자연스럽게 연결되는 환경을 지향합니다.',
+      'ViaProxy와 Geyser 프로토콜 번역 레이어를 통해 PC Java와 모바일·콘솔 Bedrock 플레이어가 하나의 월드에서 연결됩니다.',
     descriptionEn:
-      'A protocol bridge built around ViaProxy and Geyser allows PC Java and mobile or console Bedrock players to connect into a shared world seamlessly.',
+      'A protocol layer built on ViaProxy and Geyser connects PC Java and mobile or console Bedrock players into one shared world.',
   },
   {
-    index: '02',
     tag: 'SERVER-SIDE FABRIC',
-    titleKo: '클라이언트 모드 없는 서버사이드 확장',
+    metric: '0 Client Mods',
+    titleKo: '클라이언트 설치 없는 서버 확장',
     titleEn: 'Server-side expansion without client mods',
     descriptionKo:
-      '별도의 클라이언트 모드 설치를 요구하지 않고 서버 측에서 콘텐츠와 메커니즘을 확장하여, 누구나 진입 장벽 없이 참여할 수 있는 운영 기반을 구축합니다.',
+      '별도의 클라이언트 모드나 런처 없이 서버 측에서 콘텐츠와 메커니즘을 확장하여 진입 장벽을 낮춥니다.',
     descriptionEn:
-      'Gameplay mechanics and content expand on the server side so players can join without installing custom client mods.',
+      'Gameplay systems expand strictly on the server side so every player joins directly from a standard client.',
   },
   {
-    index: '03',
-    tag: 'GROUP INFRASTRUCTURE',
-    titleKo: '독립 서버 그룹과 통합 운영 플랫폼',
-    titleEn: 'Independent worlds on one operational platform',
+    tag: 'UNIFIED PLATFORM',
+    metric: '1 Network',
+    titleKo: '독립 서버와 통합 운영 기반',
+    titleEn: 'Independent worlds on one platform',
     descriptionKo:
-      '각 산하 서버가 고유한 규칙과 정체성을 유지하면서도, 1:1 문의 시스템·공지 보고서 아카이브·인증 체계는 StimeMC 도메인 아래 안정적으로 연동됩니다.',
+      '산하 서버는 각자의 규칙과 정체성을 유지하며, 1:1 문의·공식 보고서 아카이브·인증 체계는 StimeMC 아래 통합됩니다.',
     descriptionEn:
-      'Each affiliated server keeps its own identity and rules while sharing StimeMC’s unified support inquiry system, published report archive, and authentication layer.',
+      'Each server maintains its own identity and rules while sharing StimeMC’s inquiry support, report archive, and authentication layer.',
   },
 ];
 
@@ -42,73 +42,97 @@ export default function HomeTechnology() {
   const { t } = useLanguage();
 
   return (
-    <section id="technology" className={`${styles.section} ${styles.techSection}`} aria-labelledby="home-tech-title">
-      <AsciiBackground
-        preset="section"
-        scene="wave"
-        brightness={0.26}
-        safeZone="center"
-        className={styles.sectionAscii}
-      />
-      <div className={styles.sectionAsciiVeil} aria-hidden="true" />
-
+    <section id="technology" className={styles.darkSection} aria-labelledby="home-tech-title">
       <div className={styles.container}>
-        <header data-scroll-reveal className={styles.sectionTop}>
-          <div className={styles.sectionLeadCol}>
-            <p className={styles.eyebrow}>003 / TECHNOLOGY · SYSTEMS</p>
-            <h2 id="home-tech-title">
-              {t('보이지 않는 곳에서 세계를 잇는 기술.', 'Engineering that connects worlds quietly.')}
-            </h2>
+        {/* Editorial Statement + Live ASCII Wave Sculpture */}
+        <div className={styles.statementSplit}>
+          <div className={styles.statementArt}>
+            <AsciiBackground
+              preset="section"
+              scene="wave"
+              className={styles.inlineAsciiCanvas}
+            />
           </div>
-          <p className={styles.sectionCopy}>
-            {t(
-              'StimeMC는 안정적인 동시접속과 장기 운영을 위해 직접 검증해 온 서버 아키텍처와 웹 연동 시스템을 기반으로 발전합니다.',
-              'StimeMC builds on battle-tested crossplay server architecture and integrated web operations designed for reliable long-term play.',
-            )}
-          </p>
-        </header>
-
-        <div className={styles.techPipeline} data-scroll-reveal aria-label={t('접속 및 운영 구조 요약', 'Connection and infrastructure summary')}>
-          <div className={styles.pipelineNode}>
-            <span>CLIENTS</span>
-            <strong>Java · Bedrock</strong>
-          </div>
-          <span className={styles.pipelineArrow} aria-hidden="true">→</span>
-          <div className={styles.pipelineNodeAccent}>
-            <span>EDGE LAYER</span>
-            <strong>ViaProxy · Geyser</strong>
-          </div>
-          <span className={styles.pipelineArrow} aria-hidden="true">→</span>
-          <div className={styles.pipelineNode}>
-            <span>SERVER GROUP</span>
-            <strong>Stime Legacy · Affiliated Worlds</strong>
+          <div className={styles.statementCopy}>
+            <p className={styles.statementLead}>
+              {t(
+                'StimeMC의 서버 아키텍처는 ',
+                'The ',
+              )}
+              <span>{t('ViaProxy와 Geyser', 'ViaProxy & Geyser')}</span>
+              {t(
+                ' 위에서 Java와 Bedrock의 프로토콜 차이를 흡수하며, 별도 모드 설치 없는 안정적인 공동 월드를 지향합니다.',
+                ' architecture absorbs edition differences in real time, delivering a shared Minecraft world with zero client-mod friction.',
+              )}
+            </p>
+            <Link href="/server-mechanism" className={styles.darkInlineLink}>
+              {t('서버 메커니즘 문서 보기', 'Read server mechanism')} <span aria-hidden="true">›</span>
+            </Link>
           </div>
         </div>
 
-        <ol className={styles.techGrid}>
+        {/* Parallel Crossplay Comparison Band */}
+        <div className={styles.diffBlock}>
+          <header className={styles.twoColHeader}>
+            <h2 id="home-tech-title">
+              {t(
+                '단일 에디션에서 통합 크로스플레이로',
+                'The crossplay difference. From isolated clients to one world',
+              )}
+            </h2>
+            <p className={styles.darkHeaderCopy}>
+              {t(
+                '기존 서버는 에디션과 모드 환경에 따라 플레이어가 분리됩니다. StimeMC는 앞단 프록시와 서버사이드 확장을 결합해 접속 경로를 하나로 정리합니다.',
+                'Conventional servers fragment players by edition and client mods. StimeMC unifies the edge layer and runs extensions server-side.',
+              )}
+            </p>
+          </header>
+
+          <div className={styles.flowTrackGroup} aria-label={t('접속 구조 비교', 'Connection architecture comparison')}>
+            <div className={styles.flowRow}>
+              <div className={styles.flowLabel}>
+                <span>{t('통합 크로스플레이 경로', 'Unified Edge Path')}</span>
+                <strong>StimeMC · ViaProxy + Geyser</strong>
+              </div>
+              <div className={styles.tokenStrip}>
+                <span className={styles.tokenActive}>Java 1.21.1</span>
+                <span className={styles.tokenActive}>Bedrock UDP</span>
+                <span className={styles.tokenActive}>ViaProxy</span>
+                <span className={styles.tokenActive}>Geyser Bridge</span>
+                <span className={styles.tokenActive}>Fabric Server-Side</span>
+                <span className={styles.tokenActive}>Shared World</span>
+              </div>
+              <div className={styles.trackBarActive} aria-hidden="true" />
+            </div>
+
+            <div className={styles.flowRow}>
+              <div className={styles.flowLabel}>
+                <span>{t('기존 단일 클라이언트 방식', 'Fragmented Modded Setup')}</span>
+                <strong>{t('에디션 분리 및 수동 모드 설치', 'Edition-locked · Manual client mods')}</strong>
+              </div>
+              <div className={styles.tokenStrip}>
+                <span className={styles.tokenMuted}>Single Edition</span>
+                <span className={styles.tokenMuted}>Client Modpack</span>
+                <span className={styles.tokenMuted}>Version Lock</span>
+              </div>
+              <div className={styles.trackBarMuted} aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+
+        {/* Three Sharp-Cornered Technical Feature Cards (#041414, 0px radius, 40px padding) */}
+        <ol className={styles.techCardGrid}>
           {pillars.map((pillar) => (
-            <li data-scroll-reveal key={pillar.index} className={styles.techItem}>
-              <div className={styles.techMeta}>
-                <span>{pillar.index}</span>
-                <span>{pillar.tag}</span>
+            <li key={pillar.tag} className={styles.techCard}>
+              <div className={styles.techCardMeta}>
+                <span className={styles.monoTag}>{pillar.tag}</span>
+                <span className={styles.techMetric}>{pillar.metric}</span>
               </div>
               <h3>{t(pillar.titleKo, pillar.titleEn)}</h3>
               <p>{t(pillar.descriptionKo, pillar.descriptionEn)}</p>
             </li>
           ))}
         </ol>
-
-        <div data-scroll-reveal className={styles.sectionFootnote}>
-          <p>
-            {t(
-              '기존 문서화된 ViaProxy · Geyser 접속 구조와 에디션별 기술 안내를 자세히 확인할 수 있습니다.',
-              'Explore the documented ViaProxy and Geyser connection architecture and edition guidance.',
-            )}
-          </p>
-          <Link href="/server-mechanism" className={styles.textLink}>
-            {t('서버 메커니즘 자세히 보기', 'Explore server mechanism')} <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
       </div>
     </section>
   );

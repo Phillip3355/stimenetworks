@@ -6,11 +6,11 @@
 }
 
 .sectionCanvas {
-  padding: 36px 0;
+  padding: 40px 0;
 }
 
 .sectionCanvas + .sectionCanvas {
-  border-top: 1px solid var(--color-hairline);
+  border-top: 1px solid var(--m2-light-hairline);
 }
 
 .sectionContent {
@@ -24,24 +24,23 @@
 
 .eyebrow {
   margin: 0 0 8px;
-  font: 500 12px/1.5 var(--font-mono), monospace;
-  color: var(--color-brand-green-deep);
-  letter-spacing: 0.06em;
+  font: 500 13px/1.3 var(--font-sans), sans-serif;
+  color: var(--m2-teal-deep);
 }
 
 .sectionHeading {
   margin: 0;
-  color: var(--color-ink);
-  font: 500 28px/1.3 var(--font-sans), sans-serif;
-  letter-spacing: -0.025em;
+  color: var(--m2-light-ink);
+  font: 400 28px/1.25 var(--font-sans), sans-serif;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 
 .sectionLead {
   margin: 0 0 24px;
-  color: var(--color-body);
-  font-size: 16px;
-  line-height: 1.65;
+  color: var(--m2-light-muted);
+  font-size: var(--type-body);
+  line-height: 1.75;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -56,25 +55,24 @@
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 6px 24px;
   padding: 24px 0;
-  border-top: 1px solid var(--color-hairline);
+  border-top: 1px solid var(--m2-light-hairline);
   min-width: 0;
 }
 
 .timelineDate {
   grid-column: 1;
   margin: 0;
-  font: 500 12px/1.5 var(--font-mono), monospace;
-  color: var(--color-steel);
-  letter-spacing: 0.04em;
+  font: 400 12px/1.5 var(--font-mono), monospace;
+  color: var(--m2-teal-deep);
 }
 
 .timelineTitle {
   grid-column: 1;
   margin: 0;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   overflow-wrap: anywhere;
 }
 
@@ -83,9 +81,9 @@
   grid-row: 1 / span 2;
   margin: 0;
   white-space: pre-line;
-  font-size: 15px;
-  line-height: 1.68;
-  color: var(--color-body);
+  font-size: var(--type-body);
+  line-height: 1.75;
+  color: var(--m2-light-ink-secondary);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -127,21 +125,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 10px 22px;
-  border: 1px solid var(--color-primary);
+  min-height: 40px;
+  padding: 12px 20px;
+  border: 1px solid var(--m2-light-ink);
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-size: 14px;
-  font-weight: 500;
+  background: var(--m2-light-ink);
+  color: #ffffff;
+  font-size: var(--type-nav);
+  font-weight: 400;
+  line-height: 1.2;
   text-decoration: none;
-  transition: background 180ms ease, border-color 180ms ease;
+  transition: background var(--motion-hover), border-color var(--motion-hover);
 }
 
 .buttonOutline:hover {
-  background: var(--color-brand-green-deep);
-  border-color: var(--color-brand-green-deep);
+  background: var(--m2-light-ink-secondary);
+  border-color: var(--m2-light-ink-secondary);
 }
 
 .container {
@@ -155,41 +154,43 @@
 .sectionIntro h2 {
   margin: 0 0 12px;
   font-size: 28px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-  color: var(--color-ink);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--m2-light-ink);
 }
 
 .sectionIntro > p:last-child {
   margin: 0;
-  color: var(--color-body);
-  font-size: 16px;
-  line-height: 1.6;
+  color: var(--m2-light-muted);
+  font-size: var(--type-body);
+  line-height: 1.75;
 }
 
 .tabs {
   display: flex;
   gap: 24px;
   margin-bottom: 20px;
-  border-bottom: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--m2-light-hairline);
 }
 
 .tabs button {
   padding: 12px 0;
   min-height: 44px;
   border: 0;
+  border-radius: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   cursor: pointer;
 }
 
 .tabs button[aria-selected='true'] {
-  border-bottom-color: var(--color-brand-green-deep);
-  color: var(--color-ink);
+  border-bottom-color: var(--m2-light-ink);
+  color: var(--m2-light-ink);
+  font-weight: 500;
 }
 
 .serverGrid {
@@ -202,10 +203,10 @@
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 16px 24px;
-  padding: 24px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 12px;
-  background: var(--color-surface);
+  padding: 28px;
+  border: 1px solid var(--m2-light-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--m2-light-surface);
   min-width: 0;
 }
 
@@ -214,24 +215,23 @@
   font-size: 20px;
   font-weight: 500;
   line-height: 1.3;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
 }
 
 .serverPanel > p {
   margin: 0;
-  color: var(--color-body);
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--m2-light-ink-secondary);
+  font-size: var(--type-body);
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
 .serverPanel .notice {
   grid-column: 1 / -1;
   padding: 14px 16px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 8px;
-  background: var(--color-surface-soft);
-  color: var(--color-body);
+  border: 1px solid var(--m2-light-hairline);
+  background: var(--m2-light-canvas);
+  color: var(--m2-light-muted);
   font-size: 14px;
 }
 
@@ -245,14 +245,13 @@
   gap: 12px;
   margin-top: 8px;
   padding: 16px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 10px;
-  background: var(--color-surface-soft);
+  border: 1px solid var(--m2-light-hairline);
+  background: var(--m2-light-canvas);
 }
 
 .copyValue code {
   min-width: 0;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font: 14px/1.5 var(--font-mono), monospace;
   overflow-wrap: anywhere;
 }
@@ -260,22 +259,22 @@
 .copyValue > button {
   width: fit-content;
   min-width: 44px;
-  min-height: 44px;
-  padding: 10px 18px;
-  border: 1px solid var(--color-primary);
+  min-height: 40px;
+  padding: 12px 20px;
+  border: 1px solid var(--m2-light-ink);
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
+  background: var(--m2-light-ink);
+  color: #ffffff;
+  font-size: var(--type-nav);
+  font-weight: 400;
+  line-height: 1.2;
   cursor: pointer;
 }
 
 .copyValue label {
   display: grid;
-  gap: 12px;
-  color: var(--color-body);
+  gap: 10px;
+  color: var(--m2-light-ink-secondary);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -286,10 +285,10 @@
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid var(--color-hairline-strong);
-  border-radius: 8px;
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  border: 1px solid var(--m2-light-hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--m2-light-canvas);
+  color: var(--m2-light-ink);
   font: 16px/1.5 var(--font-sans), sans-serif;
 }
 
@@ -299,17 +298,17 @@
   gap: 16px;
   align-items: center;
   margin-top: 24px;
-  padding: 20px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 12px;
-  background: var(--color-surface);
+  padding: 24px;
+  border: 1px solid var(--m2-light-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--m2-light-surface);
 }
 
 .scope label {
   margin: 0;
   font-family: var(--font-sans), sans-serif;
   font-size: 14px;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font-weight: 500;
 }
 
@@ -320,9 +319,9 @@
 
 .scope p {
   margin: 0;
-  color: var(--color-body);
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--m2-light-ink-secondary);
+  font-size: var(--type-body);
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
@@ -331,7 +330,7 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  color: var(--color-brand-green-deep);
+  color: var(--m2-teal-deep);
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -340,13 +339,13 @@
 .container :is(button, input):focus-visible,
 .scope :is(select, a):focus-visible,
 .buttonOutline:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--m2-teal-deep);
   outline-offset: 3px;
 }
 
 @media (max-width: 760px) {
   .sectionCanvas {
-    padding: 24px 0;
+    padding: 28px 0;
   }
 
   .sectionHeading,
@@ -378,16 +377,12 @@
 
   .scope {
     grid-template-columns: 1fr;
-    padding: 16px;
+    padding: 18px;
     gap: 12px;
   }
 
   .scope > div,
   .scope > a {
     grid-column: 1;
-  }
-
-  .scope select {
-    max-width: none;
   }
 }

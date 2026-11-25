@@ -1,11 +1,12 @@
 .layout {
-  width: min(calc(100% - 64px), 1280px);
+  width: min(calc(100% - var(--gutter) * 2), var(--container-wide));
   min-height: 75svh;
   margin: auto;
   display: grid;
   grid-template-columns: 224px minmax(0, 720px) 168px;
-  gap: 44px;
-  padding: calc(var(--nav-height) + 44px + env(safe-area-inset-top)) 0 88px;
+  gap: 48px;
+  padding: calc(var(--nav-height) + 48px + env(safe-area-inset-top)) 0 96px;
+  background: var(--m2-light-canvas);
 }
 
 .sidebar,
@@ -20,23 +21,23 @@
 
 .sidebar {
   padding-right: 20px;
-  border-right: 1px solid var(--color-hairline);
+  border-right: 1px solid var(--m2-light-hairline);
 }
 
 .search {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--color-hairline);
-  background: var(--color-surface);
-  border-radius: 10px;
+  border: 1px solid var(--m2-light-hairline-strong);
+  background: var(--m2-light-surface);
+  border-radius: var(--radius-sm);
   padding: 0 12px;
   margin-bottom: 28px;
 }
 
 .search > span {
-  font-size: 20px;
-  color: var(--color-mute);
+  font-size: 18px;
+  color: var(--m2-light-muted);
 }
 
 .search input {
@@ -45,17 +46,17 @@
   min-height: 40px;
   border: 0;
   background: transparent;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   outline-offset: 0;
   font-size: 14px;
 }
 
 .search input::placeholder {
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
 }
 
 .search:focus-within {
-  border-color: var(--color-brand-green-deep);
+  border-color: var(--m2-teal-deep);
 }
 
 .navGroup + .navGroup {
@@ -63,12 +64,10 @@
 }
 
 .navGroup > p {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--color-steel);
-  padding: 8px 12px;
+  color: var(--m2-light-muted);
+  padding: 6px 12px;
 }
 
 .navGroup a {
@@ -77,68 +76,65 @@
   align-items: center;
   min-width: 0;
   min-height: 36px;
-  padding: 8px 12px;
+  padding: 7px 12px;
   margin: 2px 0;
-  border-radius: 8px;
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.45;
   text-decoration: none;
   overflow-wrap: anywhere;
-  transition: background 150ms ease, color 150ms ease;
+  transition: background var(--motion-hover), color var(--motion-hover);
 }
 
 .navGroup a:hover {
-  color: var(--color-ink);
-  background: var(--color-surface-soft);
+  color: var(--m2-light-ink);
+  background: var(--m2-light-surface);
 }
 
 .navGroup .active {
-  color: var(--color-ink);
-  background: var(--color-surface-soft);
+  color: var(--m2-light-ink);
+  background: var(--m2-light-surface);
   font-weight: 500;
 }
 
 .navGroup .active::before {
   content: '';
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
+  width: 2px;
+  height: 16px;
   position: absolute;
-  left: 2px;
-  background: var(--color-brand-green-deep);
+  left: 0;
+  background: var(--m2-teal-deep);
 }
 
 .noMatch {
   padding: 12px;
   font-size: 13px;
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
 }
 
 .sidebarNote {
   display: grid;
-  gap: 10px;
-  margin-top: 36px;
+  gap: 8px;
+  margin-top: 32px;
   padding: 20px 12px 0;
-  border-top: 1px solid var(--color-hairline);
-  color: var(--color-ink);
+  border-top: 1px solid var(--m2-light-hairline);
+  color: var(--m2-light-ink);
   text-decoration: none;
 }
 
 .sidebarNote span:first-child {
-  font: 11px/1.5 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--color-brand-green-deep);
+  font: 11px/1.4 var(--font-mono);
+  color: var(--m2-teal-deep);
 }
 
 .sidebarNote strong {
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .sidebarNote span:last-child {
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
   font-size: 12px;
 }
 
@@ -148,17 +144,14 @@
 
 .toc {
   padding-left: 16px;
-  border-left: 1px solid var(--color-hairline);
+  border-left: 1px solid var(--m2-light-hairline);
 }
 
 .toc > p {
-  color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--m2-light-ink);
+  font-size: 12px;
   font-weight: 500;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .toc nav {
@@ -171,16 +164,16 @@
   align-items: center;
   min-width: 0;
   min-height: 32px;
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.45;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 .toc a:hover,
 .toc .tocActive {
-  color: var(--color-brand-green-deep);
+  color: var(--m2-teal-deep);
 }
 
 .mobileNav,
@@ -200,15 +193,14 @@
   .layout {
     grid-template-columns: 200px minmax(0, 1fr) 144px;
     gap: 24px;
-    width: calc(100% - 48px);
   }
 }
 
 @media (max-width: 1023px) {
   .layout {
     display: block;
-    width: min(calc(100% - 48px), 760px);
-    padding-top: calc(var(--nav-height) + 28px + env(safe-area-inset-top));
+    width: min(calc(100% - var(--gutter) * 2), 760px);
+    padding-top: calc(var(--nav-height) + 32px + env(safe-area-inset-top));
   }
 
   .sidebar,
@@ -219,18 +211,14 @@
   .mobileNav,
   .mobileToc {
     display: block;
-    border: 1px solid var(--color-hairline);
-    border-radius: 10px;
-    background: var(--color-surface);
-    margin-bottom: 24px;
+    border: 1px solid var(--m2-light-hairline);
+    border-radius: var(--radius-panel);
+    background: var(--m2-light-surface);
+    margin-bottom: 20px;
   }
 
   .mobileNav {
     margin-bottom: 12px;
-  }
-
-  .mobileToc {
-    margin-top: 0;
   }
 
   .mobileNav summary,
@@ -244,7 +232,7 @@
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
-    color: var(--color-ink);
+    color: var(--m2-light-ink);
   }
 
   .mobileNav summary::-webkit-details-marker,
@@ -255,7 +243,7 @@
   .mobileNav nav,
   .mobileToc nav {
     padding: 8px 16px 16px;
-    border-top: 1px solid var(--color-hairline);
+    border-top: 1px solid var(--m2-light-hairline);
   }
 
   .navGroup a,
@@ -268,13 +256,12 @@
     align-items: center;
     font-size: 14px;
     text-decoration: none;
-    color: var(--color-steel);
+    color: var(--m2-light-muted);
   }
 }
 
 @media (max-width: 600px) {
   .layout {
-    width: calc(100% - 32px);
-    padding-bottom: 48px;
+    padding-bottom: 56px;
   }
 }

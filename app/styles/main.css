@@ -1,52 +1,128 @@
 :root {
-  --color-canvas: #06090c;
-  --color-canvas-dark: #040608;
-  --color-surface: #0b1016;
-  --color-surface-soft: #101720;
-  --color-surface-raised: #151e29;
-  --color-surface-code: #080d12;
-  --color-ink: #f3f6f8;
-  --color-charcoal: #dce4eb;
-  --color-text-soft: #9aa7b4;
-  --color-body: #b0bcc8;
-  --color-steel: #7f8e9d;
-  --color-mute: #7f8e9d;
-  --color-muted: #687786;
-  --color-hairline: rgba(255, 255, 255, 0.09);
-  --color-hairline-soft: rgba(255, 255, 255, 0.055);
-  --color-hairline-strong: rgba(255, 255, 255, 0.19);
-  --color-brand-green: #2ee6c5;
-  --color-brand-green-deep: #5ce8cf;
-  --color-brand-green-soft: rgba(46, 230, 197, 0.11);
-  --color-accent: #5ce8cf;
-  --color-accent-blue: #60a5fa;
-  --color-war: #94a3b8;
-  --color-success: #5ce8cf;
-  --color-warning: #f0b254;
-  --color-danger: #f87171;
-  --color-primary: #eef4f7;
-  --color-primary-dark: #d7e2e8;
-  --color-on-primary: #06090c;
-  --color-on-dark: #f3f6f8;
-  --color-on-dark-muted: #a6b6c4;
-  --color-testimonial-orange: #ff714b;
-  --color-hero-sky-from: #06090c;
-  --color-hero-sky-to: #0b1219;
-  --color-hero-dark-from: #070d12;
-  --color-hero-dark-to: #0e1a20;
-  --container-wide: 1280px;
+  /* ─── Mercury 2 Era Authoritative Palette ─── */
+  --m2-light-canvas: #faf8f0;
+  --m2-light-surface: #f5f3eb;
+  --m2-light-surface-cool: #eff9f9;
+  --m2-light-ink: #000000;
+  --m2-light-ink-secondary: #2b2a29;
+  --m2-light-muted: #575551;
+  --m2-light-hairline: rgba(0, 0, 0, 0.1);
+  --m2-light-hairline-soft: rgba(0, 0, 0, 0.06);
+  --m2-light-hairline-strong: rgba(0, 0, 0, 0.2);
+
+  --m2-dark-canvas: #000000;
+  --m2-dark-surface: #041414;
+  --m2-dark-surface-elevated: #081e1e;
+  --m2-dark-warm: #1a1918;
+  --m2-dark-ink: #faf8f0;
+  --m2-dark-white: #ffffff;
+  --m2-dark-muted: rgba(250, 248, 240, 0.68);
+  --m2-dark-subtle: rgba(250, 248, 240, 0.48);
+  --m2-dark-hairline: rgba(255, 255, 255, 0.1);
+  --m2-dark-hairline-soft: rgba(255, 255, 255, 0.06);
+  --m2-dark-hairline-strong: rgba(255, 255, 255, 0.22);
+
+  /* ─── Mercury 2 Accents ─── */
+  --m2-cyan: #18c4c3;
+  --m2-cyan-muted: #159999;
+  --m2-teal-alt: #17c4c4;
+  --m2-teal-deep: #127575;
+  --m2-indigo: #7674ff;
+  --m2-orange: #f0783d;
+  --m2-gold: #f3c719;
+
+  /* ─── Semantic Defaults (Warm Paper Light Editorial) ─── */
+  --color-canvas: var(--m2-light-canvas);
+  --color-canvas-dark: var(--m2-dark-canvas);
+  --color-surface: var(--m2-light-surface);
+  --color-surface-soft: #f0eee5;
+  --color-surface-raised: var(--m2-light-surface-cool);
+  --color-surface-code: var(--m2-dark-surface);
+  --color-ink: var(--m2-light-ink);
+  --color-charcoal: var(--m2-light-ink-secondary);
+  --color-text-soft: var(--m2-light-muted);
+  --color-body: var(--m2-light-ink-secondary);
+  --color-steel: var(--m2-light-muted);
+  --color-mute: var(--m2-light-muted);
+  --color-muted: #76736d;
+  --color-hairline: var(--m2-light-hairline);
+  --color-hairline-soft: var(--m2-light-hairline-soft);
+  --color-hairline-strong: var(--m2-light-hairline-strong);
+  --color-brand-green: var(--m2-cyan);
+  --color-brand-green-deep: var(--m2-teal-deep);
+  --color-brand-green-soft: var(--m2-light-surface-cool);
+  --color-accent: var(--m2-teal-deep);
+  --color-accent-blue: var(--m2-indigo);
+  --color-war: var(--m2-light-muted);
+  --color-success: var(--m2-teal-deep);
+  --color-warning: #b35a1d;
+  --color-danger: #c63547;
+  --color-primary: var(--m2-light-ink);
+  --color-primary-dark: #2b2a29;
+  --color-on-primary: #ffffff;
+  --color-on-dark: var(--m2-dark-ink);
+  --color-on-dark-muted: var(--m2-dark-muted);
+  --color-testimonial-orange: var(--m2-orange);
+  --color-hero-sky-from: var(--m2-light-canvas);
+  --color-hero-sky-to: var(--m2-light-surface);
+  --color-hero-dark-from: var(--m2-dark-surface);
+  --color-hero-dark-to: var(--m2-dark-canvas);
+
+  /* ─── 2px Base Spacing & Layout Tokens ─── */
+  --space-unit: 2px;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-4: 8px;
+  --space-6: 12px;
+  --space-8: 16px;
+  --space-10: 20px;
+  --space-12: 24px;
+  --space-16: 32px;
+  --space-20: 40px;
+  --space-24: 48px;
+  --space-28: 56px;
+  --space-32: 64px;
+
+  --gutter-desktop: 56px;
+  --gutter-tablet: 32px;
+  --gutter-mobile: 20px;
+  --gutter: var(--gutter-desktop);
+
+  --section-py-desktop: 160px;
+  --section-py-tablet: 96px;
+  --section-py-mobile: 64px;
+
+  --container-max: 1440px;
+  --container-wide: 1328px;
   --container-reading: 720px;
-  --nav-height: 72px;
-  --radius-sm: 10px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
+  --nav-height: 64px;
+
+  /* ─── Shape & Radius Tokens ─── */
+  --radius-panel: 0px;
+  --radius-sm: 4px;
+  --radius-lg: 0px;
+  --radius-pill: 60px;
+
+  /* ─── Typography Scale ─── */
   --font-display: var(--font-sans);
+  --type-hero: 64px;
+  --type-section: 56px;
+  --type-subsection: 48px;
+  --type-feature: 28px;
+  --type-body-lg: 17px;
+  --type-body: 15px;
+  --type-label: 13px;
+  --type-nav: 12px;
+  --type-metric: 28px;
+
+  /* ─── Motion Tokens ─── */
+  --motion-hover: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
-  background: var(--color-canvas);
+  background: var(--m2-light-canvas);
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 [id] {
@@ -55,11 +131,13 @@ html {
 
 body {
   min-height: 100%;
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  background: var(--m2-light-canvas);
+  color: var(--m2-light-ink-secondary);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.75;
+  overflow-x: clip;
 }
 
 button,
@@ -80,9 +158,12 @@ button {
 
 input,
 textarea,
-select,
-button {
+select {
   border-radius: var(--radius-sm);
+}
+
+button {
+  border-radius: var(--radius-pill);
 }
 
 input:not([type='checkbox']):not([type='radio']),
@@ -91,18 +172,18 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand-green-deep);
+  outline: 2px solid var(--m2-cyan-muted);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(92, 232, 207, 0.24);
-  color: var(--color-ink);
+  background: rgba(24, 196, 195, 0.24);
+  color: inherit;
 }
 
 .siteContent {
   min-height: 60svh;
-  background: var(--color-canvas);
+  background: var(--m2-light-canvas);
 }
 
 .skipLink {
@@ -110,12 +191,14 @@ select {
   top: max(8px, env(safe-area-inset-top));
   left: 16px;
   z-index: 1200;
-  padding: 12px 16px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 500;
+  padding: 12px 20px;
+  background: var(--m2-light-ink);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
   transform: translateY(-220%);
 }
 
@@ -125,62 +208,24 @@ select {
 
 .mainContainer {
   width: 100%;
-  background: var(--color-canvas);
+  background: var(--m2-light-canvas);
 }
 
 .sectionCanvas {
-  padding: 104px 0;
-  background: var(--color-canvas);
+  padding: var(--section-py-desktop) 0;
+  background: var(--m2-light-canvas);
 }
 
 .sectionContent {
-  width: min(calc(100% - 64px), var(--container-wide));
+  width: min(calc(100% - var(--gutter) * 2), var(--container-wide));
   margin: auto;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-steel);
-  margin-bottom: 16px;
-}
-
-.sectionHeading,
-.sectionTitle {
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  word-break: keep-all;
-  text-wrap: balance;
-  color: var(--color-ink);
-}
-
-.sectionHeading {
-  font-size: clamp(28px, 4vw, 48px);
-  margin-bottom: 20px;
-}
-
-.sectionTitle {
-  font-size: 36px;
-}
-
-.sectionLead {
-  max-width: 65ch;
-  color: var(--color-body);
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.sectionHeader {
-  margin-bottom: 36px;
-}
-
+/* ─── Restrained Mercury 2 Pill Actions ─── */
 .homeActionRow {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
 }
 
@@ -189,57 +234,59 @@ select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  min-height: 44px;
-  padding: 10px 22px;
-  border: 1px solid var(--color-hairline-strong);
+  gap: 10px;
+  min-height: 40px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.3;
+  font-size: var(--type-nav);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
   text-decoration: none;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background var(--motion-hover), color var(--motion-hover), border-color var(--motion-hover);
 }
 
 .homeActionPrimary {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--m2-light-ink);
+  border-color: var(--m2-light-ink);
+  color: #ffffff;
 }
 
 .homeActionPrimary:hover {
-  background: var(--color-brand-green-deep);
-  border-color: var(--color-brand-green-deep);
-  color: #04100e;
+  background: var(--m2-light-ink-secondary);
+  border-color: var(--m2-light-ink-secondary);
 }
 
 .homeActionSecondary {
-  border-color: var(--color-hairline-strong);
-  color: var(--color-ink);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--m2-light-surface);
+  border-color: var(--m2-light-hairline-strong);
+  color: var(--m2-light-ink);
 }
 
 .homeActionSecondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.28);
+  background: #ebe8dc;
+  border-color: rgba(0, 0, 0, 0.32);
 }
 
+/* ─── Mercury 2 Dark Technical Footer ─── */
 .footer {
-  border-top: 1px solid var(--color-hairline);
-  background: #05070a;
+  background: var(--m2-dark-canvas);
+  color: var(--m2-dark-ink);
+  border-top: 1px solid var(--m2-dark-hairline);
 }
 
 .footerInner {
-  width: min(calc(100% - 64px), var(--container-wide));
+  width: min(calc(100% - var(--gutter) * 2), var(--container-wide));
   margin: auto;
-  padding: 80px 0 32px;
+  padding: 96px 0 40px;
 }
 
 .footerBrand {
   display: grid;
   grid-template-columns: 1.8fr repeat(5, minmax(0, 1fr));
-  gap: 36px;
-  padding-bottom: 56px;
+  gap: 40px 32px;
+  padding-bottom: 64px;
 }
 
 .footerIdentity {
@@ -248,44 +295,47 @@ select {
 }
 
 .footerIdentity .footerTitle {
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--m2-dark-white);
+  margin-bottom: 20px;
 }
 
 .footerTitle {
-  color: var(--color-ink);
-  font-size: 12px;
-  font-family: var(--font-mono);
+  color: var(--m2-dark-white);
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.5;
-  margin-bottom: 14px;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin-bottom: 16px;
 }
 
 .footerText {
-  color: var(--color-steel);
+  color: var(--m2-dark-muted);
   font-size: 13px;
-  line-height: 1.65;
+  line-height: 1.7;
   word-break: keep-all;
 }
 
 .footerText + .footerText {
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .footerGroup summary {
   list-style: none;
   cursor: default;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-ink);
+  letter-spacing: 0;
+  color: var(--m2-dark-white);
   margin-bottom: 12px;
 }
 
@@ -302,26 +352,29 @@ select {
   align-items: center;
   min-height: 34px;
   font-size: 13px;
+  font-weight: 400;
   line-height: 1.5;
-  color: var(--color-steel);
+  color: var(--m2-dark-muted);
   text-decoration: none;
-  transition: color 160ms ease;
+  transition: color var(--motion-hover);
 }
 
 .footerLink:hover {
-  color: var(--color-ink);
+  color: var(--m2-dark-white);
 }
 
 .footerBottom {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
-  border-top: 1px solid var(--color-hairline);
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  border-top: 1px solid var(--m2-dark-hairline);
   padding-top: 24px;
-  color: var(--color-steel);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  color: var(--m2-dark-subtle);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 ::-webkit-scrollbar {
@@ -330,24 +383,34 @@ select {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-canvas);
+  background: var(--m2-light-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232f3d;
-  border: 2px solid var(--color-canvas);
+  background: rgba(43, 42, 41, 0.25);
+  border: 2px solid var(--m2-light-canvas);
   border-radius: 999px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: var(--gutter-tablet);
+  }
+
+  .sectionCanvas {
+    padding: var(--section-py-tablet) 0;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1100px) {
   .footerBrand {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 28px 24px;
+    gap: 32px 24px;
   }
 
   .footerIdentity {
     grid-column: 1 / -1;
-    max-width: 600px;
+    max-width: 560px;
   }
 
   .footerGroup {
@@ -361,20 +424,16 @@ select {
 
 @media (max-width: 767px) {
   :root {
+    --gutter: var(--gutter-mobile);
     --nav-height: 64px;
   }
 
   .sectionCanvas {
-    padding: 68px 0;
-  }
-
-  .sectionContent,
-  .footerInner {
-    width: calc(100% - 32px);
+    padding: var(--section-py-mobile) 0;
   }
 
   .footerInner {
-    padding-top: 48px;
+    padding: 56px 0 32px;
   }
 
   .footerBrand {
@@ -384,10 +443,11 @@ select {
 
   .footerIdentity {
     margin-bottom: 32px;
+    padding-right: 0;
   }
 
   .footerGroup {
-    border-top: 1px solid var(--color-hairline);
+    border-top: 1px solid var(--m2-dark-hairline);
   }
 
   .footerGroup summary {
@@ -402,7 +462,7 @@ select {
 
   .footerGroup summary span {
     display: block;
-    color: var(--color-steel);
+    color: var(--m2-dark-muted);
   }
 
   .footerGroup nav {
@@ -416,7 +476,8 @@ select {
 
   .footerBottom {
     flex-direction: column;
-    gap: 12px;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .homeActionPrimary,
@@ -429,7 +490,7 @@ select {
 }
 
 [data-animated-disclosure] summary > span:last-child {
-  transition: transform 180ms ease;
+  transition: transform var(--motion-hover);
 }
 
 [data-animated-disclosure][open] summary > span:last-child {

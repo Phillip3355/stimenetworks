@@ -5,8 +5,8 @@
   flex-wrap: wrap;
   gap: 12px;
   padding-block: 16px;
-  border-bottom: 1px solid var(--color-hairline);
-  color: var(--color-steel);
+  border-bottom: 1px solid var(--m2-light-hairline);
+  color: var(--m2-light-muted);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -14,7 +14,7 @@
 .historyIndex > span:last-child {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--color-brand-green-deep);
+  color: var(--m2-teal-deep);
 }
 
 .chapters {
@@ -22,8 +22,8 @@
 }
 
 .chapter {
-  padding-block: 36px;
-  border-bottom: 1px solid var(--color-hairline);
+  padding-block: 40px;
+  border-bottom: 1px solid var(--m2-light-hairline);
   scroll-margin-top: calc(var(--nav-height) + 24px);
 }
 
@@ -31,40 +31,39 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 14px;
-  color: var(--color-steel);
+  color: var(--m2-light-muted);
   font-size: 13px;
-  line-height: 1.5;
 }
 
 .chapterMeta time {
   padding: 4px 10px;
-  border: 1px solid var(--color-hairline-strong);
+  border: 1px solid var(--m2-light-hairline-strong);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-brand-green-deep);
+  background: var(--m2-light-surface);
+  color: var(--m2-teal-deep);
   font-family: var(--font-mono);
   font-size: 12px;
 }
 
 .chapter h2 {
   margin: 0 0 16px;
-  color: var(--color-ink);
+  color: var(--m2-light-ink);
   font-family: var(--font-sans);
-  font-size: clamp(24px, 2.7vw, 32px);
-  line-height: 1.25;
-  font-weight: 500;
-  letter-spacing: -0.025em;
+  font-size: clamp(24px, 2.8vw, 32px);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .chapter > p {
   margin: 0;
-  color: var(--color-body);
-  font-size: 16px;
-  line-height: 1.65;
+  color: var(--m2-light-ink-secondary);
+  font-size: var(--type-body);
+  line-height: 1.85;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -74,49 +73,47 @@
   gap: 8px;
   margin: 20px 0 0;
   padding-left: 20px;
-  color: var(--color-text-soft);
+  color: var(--m2-light-muted);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .facts li::marker {
-  color: var(--color-brand-green-deep);
+  color: var(--m2-teal-deep);
 }
 
 .direction {
-  margin-top: 36px;
-  padding: 28px;
-  border: 1px solid var(--color-hairline);
-  border-radius: 14px;
-  background: var(--color-surface);
+  margin-top: 40px;
+  padding: 32px;
+  border: 1px solid var(--m2-light-hairline);
+  border-radius: var(--radius-panel);
+  background: var(--m2-light-surface);
   scroll-margin-top: calc(var(--nav-height) + 24px);
 }
 
 .eyebrow {
   margin: 0;
-  color: var(--color-brand-green-deep);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
+  color: var(--m2-teal-deep);
+  font-size: var(--type-label);
+  font-weight: 500;
 }
 
 .direction h2 {
   margin: 10px 0 16px;
-  color: var(--color-ink);
-  font-size: 25px;
-  font-weight: 500;
+  color: var(--m2-light-ink);
+  font-size: 26px;
+  font-weight: 400;
   line-height: 1.25;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .direction > p:not(.eyebrow) {
   margin: 0;
-  color: var(--color-body);
-  font-size: 15px;
-  line-height: 1.65;
+  color: var(--m2-light-ink-secondary);
+  font-size: var(--type-body);
+  line-height: 1.75;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -124,27 +121,27 @@
 .direction a {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  min-height: 44px;
+  gap: 10px;
+  min-height: 40px;
   margin-top: 22px;
-  padding: 10px 22px;
-  border: 1px solid var(--color-primary);
+  padding: 12px 20px;
+  border: 1px solid var(--m2-light-ink);
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
+  background: var(--m2-light-ink);
+  color: #ffffff;
+  font-size: var(--type-nav);
+  font-weight: 400;
+  line-height: 1.2;
   text-decoration: none;
 }
 
 .direction a:hover {
-  background: var(--color-brand-green-deep);
-  border-color: var(--color-brand-green-deep);
+  background: var(--m2-light-ink-secondary);
+  border-color: var(--m2-light-ink-secondary);
 }
 
 .direction a:focus-visible {
-  outline: 2px solid var(--color-brand-green-deep);
+  outline: 2px solid var(--m2-teal-deep);
   outline-offset: 4px;
 }
 
@@ -154,14 +151,14 @@
   }
 
   .chapter h2 {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   .direction {
-    padding: 20px;
+    padding: 24px 20px;
   }
 
   .direction h2 {
-    font-size: 23px;
+    font-size: 22px;
   }
 }

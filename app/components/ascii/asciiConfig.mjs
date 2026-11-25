@@ -1,48 +1,113 @@
 export const ASCII_CHARSETS = {
-  /** Sculptural density ramp balancing fine stipple, slashes, and structural symbols. */
-  sculptural: ' .,:;-~=/+*#%@',
-  /** Lighter atmospheric ramp for background accents behind body content. */
-  minimal: ' ·.:-=+*#',
-  /** Crisp architectural ramp emphasizing geometric contours. */
-  architectural: ' .,:;|/+*#%@',
+  /** Authoritative Mercury 2 density-ordered ramp (Section 9.2). */
+  sculptural: ' .,:;i!lI+*?xX#%&@',
+  /** Lighter editorial ramp for subtle secondary illustrations. */
+  minimal: ' .,:;i!+*?xX#%',
+  /** Crisp structural ramp for architectural & voxel forms. */
+  architectural: ' .,:;i!lI+*?xX#%&@',
+};
+
+/**
+ * Palette triples (normalized RGB 0..1) aligned to Mercury 2 tokens:
+ * - primaryInk: main glyph ink (warm paper white on dark, deep charcoal on light)
+ * - cyanAccent: #18C4C3 / #159999
+ * - indigoAccent: #7674FF
+ * - orangeAccent: #F0783D
+ */
+export const ASCII_PALETTES = {
+  dark: {
+    baseTint: [0.98, 0.973, 0.941], // #FAF8F0
+    accentTint: [0.094, 0.769, 0.765], // #18C4C3
+    indigoTint: [0.463, 0.455, 1.0], // #7674FF
+    orangeTint: [0.941, 0.471, 0.239], // #F0783D
+    mode: 'dark',
+  },
+  light: {
+    baseTint: [0.169, 0.165, 0.161], // #2B2A29
+    accentTint: [0.082, 0.6, 0.6], // #159999
+    indigoTint: [0.463, 0.455, 1.0], // #7674FF
+    orangeTint: [0.941, 0.471, 0.239], // #F0783D
+    mode: 'light',
+  },
 };
 
 export const ASCII_PRESETS = {
   hero: {
     charset: ASCII_CHARSETS.sculptural,
-    fontSize: 13,
+    fontSize: 9,
     density: 'auto',
     brightness: 1.0,
     speed: 1.0,
     scene: 'hero-morph',
-    accentTint: [0.46, 0.92, 0.84],
-    baseTint: [0.92, 0.95, 0.98],
-    safeZone: 'left',
+    palette: 'dark',
+    accentTint: ASCII_PALETTES.dark.accentTint,
+    baseTint: ASCII_PALETTES.dark.baseTint,
+    indigoTint: ASCII_PALETTES.dark.indigoTint,
+    orangeTint: ASCII_PALETTES.dark.orangeTint,
+    safeZone: 'none',
     interactive: true,
     scrollLinked: true,
   },
   section: {
-    charset: ASCII_CHARSETS.minimal,
-    fontSize: 15,
-    density: 'low',
-    brightness: 0.3,
-    speed: 0.65,
+    charset: ASCII_CHARSETS.sculptural,
+    fontSize: 8.5,
+    density: 'medium',
+    brightness: 0.92,
+    speed: 0.85,
     scene: 'wave',
-    accentTint: [0.34, 0.84, 0.75],
-    baseTint: [0.76, 0.83, 0.89],
-    safeZone: 'center',
+    palette: 'dark',
+    accentTint: ASCII_PALETTES.dark.accentTint,
+    baseTint: ASCII_PALETTES.dark.baseTint,
+    indigoTint: ASCII_PALETTES.dark.indigoTint,
+    orangeTint: ASCII_PALETTES.dark.orangeTint,
+    safeZone: 'none',
     interactive: false,
     scrollLinked: false,
   },
   ambient: {
     charset: ASCII_CHARSETS.architectural,
-    fontSize: 14,
+    fontSize: 9,
     density: 'low',
-    brightness: 0.24,
-    speed: 0.55,
+    brightness: 0.82,
+    speed: 0.75,
     scene: 'voxel',
-    accentTint: [0.34, 0.84, 0.75],
-    baseTint: [0.72, 0.8, 0.86],
+    palette: 'dark',
+    accentTint: ASCII_PALETTES.dark.accentTint,
+    baseTint: ASCII_PALETTES.dark.baseTint,
+    indigoTint: ASCII_PALETTES.dark.indigoTint,
+    orangeTint: ASCII_PALETTES.dark.orangeTint,
+    safeZone: 'left',
+    interactive: false,
+    scrollLinked: false,
+  },
+  editorialLight: {
+    charset: ASCII_CHARSETS.sculptural,
+    fontSize: 8.5,
+    density: 'medium',
+    brightness: 0.96,
+    speed: 0.8,
+    scene: 'voxel',
+    palette: 'light',
+    accentTint: ASCII_PALETTES.light.accentTint,
+    baseTint: ASCII_PALETTES.light.baseTint,
+    indigoTint: ASCII_PALETTES.light.indigoTint,
+    orangeTint: ASCII_PALETTES.light.orangeTint,
+    safeZone: 'none',
+    interactive: false,
+    scrollLinked: false,
+  },
+  closingDark: {
+    charset: ASCII_CHARSETS.sculptural,
+    fontSize: 8.5,
+    density: 'medium',
+    brightness: 0.94,
+    speed: 0.75,
+    scene: 'emblem',
+    palette: 'dark',
+    accentTint: ASCII_PALETTES.dark.accentTint,
+    baseTint: ASCII_PALETTES.dark.baseTint,
+    indigoTint: ASCII_PALETTES.dark.indigoTint,
+    orangeTint: ASCII_PALETTES.dark.orangeTint,
     safeZone: 'none',
     interactive: false,
     scrollLinked: false,
@@ -52,8 +117,13 @@ export const ASCII_PRESETS = {
 export const SCENE_COUNT = 5;
 
 /**
- * Computes an aspect-correct monospace ASCII grid and clamped DPR that targets
- * smooth 60FPS across desktop, tablet, mobile, and lower-power devices.
+ * Full spatial rotation period in seconds (Section 10.2: ~40s).
+ */
+export const ROTATION_PERIOD_SECONDS = 40.0;
+
+/**
+ * Computes an aspect-correct monospace ASCII grid (cellW ≈ 0.6 * fontSize,
+ * cellH ≈ 1.05 * fontSize) with DPR capped at 1.5 (1.25 on mobile/low-power).
  */
 export function computeAdaptiveGrid(hints, options) {
   const width = Math.max(1, Math.round(hints.width));
@@ -66,25 +136,30 @@ export function computeAdaptiveGrid(hints, options) {
   const step = Math.max(0, Math.min(2, hints.qualityStep ?? 0));
 
   let densityScale = 1;
-  if (options.density === 'low') densityScale = 1.28;
-  else if (options.density === 'medium') densityScale = 1.05;
-  else if (options.density === 'high') densityScale = 0.88;
+  if (options.density === 'low') densityScale = 1.24;
+  else if (options.density === 'medium') densityScale = 1.06;
+  else if (options.density === 'high') densityScale = 0.92;
   else {
-    densityScale = isMobile ? 1.18 : isTablet ? 1.06 : 1.0;
+    densityScale = isMobile ? 1.12 : isTablet ? 1.04 : 1.0;
     if (lowPower) densityScale *= 1.18;
   }
 
-  const stepScale = step === 0 ? 1 : step === 1 ? 1.2 : 1.42;
-  const cellHeight = Math.max(9, Math.min(26, Math.round(options.fontSize * densityScale * stepScale)));
-  const cellWidth = Math.max(6, Math.round(cellHeight * 0.62));
+  const baseFont = isMobile
+    ? Math.max(6, Math.min(7.5, (options.fontSize ?? 9) * 0.78))
+    : Math.max(7.5, Math.min(11, options.fontSize ?? 9));
 
-  const maxCols = isMobile ? 76 : isTablet ? 120 : 176;
-  const maxRows = isMobile ? 48 : isTablet ? 64 : 88;
+  const stepScale = step === 0 ? 1 : step === 1 ? 1.2 : 1.44;
+  const effectiveFont = baseFont * densityScale * stepScale;
+  const cellHeight = Math.max(7, Math.min(22, Math.round(effectiveFont * 1.05)));
+  const cellWidth = Math.max(4, Math.round(effectiveFont * 0.6));
+
+  const maxCols = isMobile ? 84 : isTablet ? 132 : 188;
+  const maxRows = isMobile ? 54 : isTablet ? 82 : 112;
   const cols = Math.max(24, Math.min(maxCols, Math.ceil(width / cellWidth)));
   const rows = Math.max(16, Math.min(maxRows, Math.ceil(height / cellHeight)));
 
   const rawDpr = hints.devicePixelRatio ?? 1;
-  const maxDpr = isMobile || lowPower || step >= 2 ? 1.25 : step === 1 ? 1.5 : 2;
+  const maxDpr = isMobile || lowPower || step >= 1 ? 1.25 : 1.5;
   const dpr = Math.max(1, Math.min(maxDpr, rawDpr));
 
   return {
@@ -116,9 +191,10 @@ export function getSceneIndex(scene) {
 }
 
 /**
- * Computes continuous morphing and particle-dissolve state over time and scroll.
- * Holds each sculpted form calmly before dissolving into drifting characters and
- * condensing smoothly into the next form.
+ * Continuous morphing schedule (Section 10.2 & 10.3):
+ * - Hold duration: ~8.8s (within 10% of 8s target)
+ * - Smooth geometric morph duration: ~4.2s (within 5% of 4s target)
+ * - Cycle total: 13.0s, quintic smoothstep (continuous 1st & 2nd derivatives)
  */
 export function computeMorphPhase(elapsedSeconds, scene, scrollProgress = 0) {
   const fixed = getSceneIndex(scene);
@@ -126,21 +202,23 @@ export function computeMorphPhase(elapsedSeconds, scene, scrollProgress = 0) {
     return { fromScene: fixed, toScene: fixed, blend: 0, dissolve: 0 };
   }
 
-  const cycleDuration = 13.5;
-  const scrollAdvance = Math.max(0, Math.min(2.2, scrollProgress * 1.65));
+  const cycleDuration = 13.0;
+  const holdDuration = 8.8;
+  const morphStart = holdDuration / cycleDuration;
+  const scrollAdvance = Math.max(0, Math.min(1.6, scrollProgress * 1.1));
   const rawPhase = elapsedSeconds / cycleDuration + scrollAdvance;
   const wrapped = ((rawPhase % SCENE_COUNT) + SCENE_COUNT) % SCENE_COUNT;
   const fromScene = Math.floor(wrapped);
   const toScene = (fromScene + 1) % SCENE_COUNT;
   const local = wrapped - fromScene;
 
-  const morphStart = 0.62;
   if (local <= morphStart) {
     return { fromScene, toScene, blend: 0, dissolve: 0 };
   }
 
   const t = (local - morphStart) / (1 - morphStart);
-  const blend = t * t * (3 - 2 * t);
+  // Quintic smoothstep: C2 continuous, calm acceleration & settling
+  const blend = t * t * t * (t * (t * 6 - 15) + 10);
   const dissolve = Math.sin(blend * Math.PI);
   return { fromScene, toScene, blend, dissolve };
 }
