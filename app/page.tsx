@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: 'Stime Networks / StimeMC — Minecraft Server Group',
   description: group.hasActive
     ? group.descriptionKo
-    : '여러 독립 마인크래프트 서버를 운영하는 StimeMC 서버 그룹. Stime Legacy와 신규 산하 서버, 기술, 역사, 소식을 확인하세요.',
+    : 'Rust 기반 서버 코어와 자체 크로스플레이 프로토콜을 지향하는 StimeMC. Stime Legacy와 운영 전 신규 서버(???), 아키텍처와 소식을 확인하세요.',
 };
 
 export default async function Home() {

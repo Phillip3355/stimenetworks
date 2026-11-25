@@ -425,6 +425,14 @@
   border: 1px solid var(--m2-light-hairline);
 }
 
+.slotCardSummary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--m2-light-muted);
+  word-break: keep-all;
+}
+
 .slotDetailList {
   display: grid;
   margin: 0;

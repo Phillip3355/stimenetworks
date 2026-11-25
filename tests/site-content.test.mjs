@@ -23,30 +23,31 @@ test('server profile exposes the player-facing crossplay mod experience', () => 
   assert.ok(serverProfile.playerPromiseEn.includes('without installing client mods'));
 });
 
-test('server mechanism flow explains ViaProxy and Geyser as the connection bridge', () => {
+test('server mechanism flow explains Rust core and in-house crossplay without Geyser', () => {
   assert.deepEqual(
     serverMechanismFlow.nodes.map(({ id }) => id),
-    ['java', 'bedrock', 'viaproxy', 'geyser', 'notes'],
+    ['java', 'bedrock', 'protocol', 'rust-core', 'notes'],
   );
-  assert.match(serverMechanismFlow.root.descriptionKo, /ViaProxy/);
-  assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'geyser').descriptionKo, /번역/);
-  assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'notes').descriptionKo, /UDP/);
+  assert.match(serverMechanismFlow.root.descriptionKo, /Rust/);
+  assert.match(serverMechanismFlow.root.descriptionKo, /자체 프로토콜/);
+  assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'bedrock').descriptionKo, /Geyser 없이|외부 번역 서버를 거치지 않고/);
+  assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'rust-core').descriptionKo, /GC/);
 });
 
-test('join connection guide points Java players to version 1.21.1 and a server address', () => {
-  assert.match(joinConnectionGuide.javaKo, /접속 버전: 1\.21\.1 버전/);
-  assert.match(joinConnectionGuide.javaKo, /서버 주소/);
+test('join connection guide honestly indicates no public server is open', () => {
+  assert.match(joinConnectionGuide.javaKo, /공개 접속 가능한 서버가 없습니다/);
+  assert.match(joinConnectionGuide.javaKo, /\?\?\?/);
   assert.doesNotMatch(joinConnectionGuide.javaKo, /부여받은 서버 정보/);
 });
 
 test('navigation preserves every documented public and operational route', () => {
-  assert.deepEqual(navigationGroups.map(({ labelEn }) => labelEn), ['Servers', 'News', 'Guide', 'About', 'Join']);
+  assert.deepEqual(navigationGroups.map(({ labelEn }) => labelEn), ['Servers', 'News', 'Guide', 'Architecture', 'Join']);
   assert.equal(navigationGroups.flatMap((group) => group.links).some(({ href }) => href === '/taskboard'), false);
   assert.deepEqual(requiredNavigationPaths, [
     '/',
     '/servers',
-    '/servers/the-great-war',
-    '/servers/survival',
+    '/stime-legacy',
+    '/new-server',
     '/join',
     '/support',
     '/server-mechanism',

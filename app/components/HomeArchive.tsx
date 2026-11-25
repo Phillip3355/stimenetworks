@@ -22,7 +22,7 @@ export default function HomeArchive() {
         <header data-scroll-reveal className={styles.header}>
           <p className={styles.eyebrow}>STIMEMC ARCHIVE</p>
           <h2 id="archive-title">{t('함께 쌓아온 장면들.', 'Scenes we built together.')}</h2>
-          <p>{t('기존 StimeMC 서버의 실제 기록입니다. The Great War와 Survival의 화면이 아닙니다.', 'Real records from previous StimeMC servers. These are not screenshots of The Great War or Survival.')}</p>
+          <p>{t('기존 StimeMC 서버의 실제 기록입니다. 운영 전 신규 서버의 화면이 아닙니다.', 'Real records from previous StimeMC servers. These are not screenshots of the upcoming New Server.')}</p>
         </header>
         <p className={styles.archiveHint}>{t('옆으로 넘겨 더 보기', 'Scroll sideways to see more')} <span aria-hidden="true">→</span></p>
         <div className={styles.archiveGrid} role="region" aria-labelledby="archive-title" tabIndex={0}>

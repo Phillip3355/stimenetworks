@@ -41,7 +41,7 @@ test('ASCII morph schedule holds forms calmly and dissolves smoothly between sce
   assert.equal(hold.blend, 0);
   assert.equal(hold.dissolve, 0);
 
-  const midMorph = computeMorphPhase(13.5 * 0.81, 'hero-morph', 0);
+  const midMorph = computeMorphPhase(7.5 * 0.82, 'hero-morph', 0);
   assert.equal(midMorph.fromScene, 0);
   assert.equal(midMorph.toScene, 1);
   assert.ok(midMorph.blend > 0.3 && midMorph.blend < 0.7);
@@ -52,11 +52,13 @@ test('ASCII morph schedule holds forms calmly and dissolves smoothly between sce
 
   const locked = computeMorphPhase(22.0, 'voxel', 1.0);
   assert.deepEqual(locked, { fromScene: getSceneIndex('voxel'), toScene: getSceneIndex('voxel'), blend: 0, dissolve: 0 });
+  assert.equal(SCENE_COUNT, 6);
+  assert.equal(getSceneIndex('blocks'), 5);
   assert.equal(safeZoneIndex('left'), 1);
   assert.ok(ASCII_CHARSETS.sculptural.length >= 10);
 });
 
-test('homepage Servers section defines exactly two unpopulated skeleton slots with dedicated routes', async () => {
+test('homepage Servers section defines exactly two slots (Legacy + New Server ???) with dedicated routes', async () => {
   assert.equal(serverGroupSlots.length, 2);
   assert.deepEqual(
     serverGroupSlots.map((slot) => ({ id: slot.id, href: slot.href })),
@@ -65,6 +67,13 @@ test('homepage Servers section defines exactly two unpopulated skeleton slots wi
       { id: 'new-server', href: '/new-server' },
     ],
   );
+  const newServerSlot = serverGroupSlots.find((slot) => slot.id === 'new-server');
+  assert.equal(newServerSlot.summaryKo, '???');
+  assert.equal(newServerSlot.summaryEn, '???');
+  for (const section of newServerSlot.sections) {
+    assert.equal(section.stateKo, '???');
+    assert.equal(section.stateEn, '???');
+  }
   for (const slot of serverGroupSlots) {
     assert.deepEqual(
       slot.sections.map((section) => section.id),

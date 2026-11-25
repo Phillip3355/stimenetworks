@@ -27,7 +27,7 @@ export default function JoinServerPage() {
             <h2 className={styles.sectionHeading}>{t('기존 서버 접속 안내', 'Existing server connection guide')}</h2>
           </div>
 
-          <p className={styles.sectionLead}>{t('아래 1.21.1 버전과 커뮤니티 안내는 기존 공개 가이드입니다. The Great War 또는 Survival의 확정 접속 버전이나 주소가 아닙니다.', 'The 1.21.1 version and community instructions below are the previously published guide. They are not confirmed connection versions or addresses for The Great War or Survival.')}</p>
+          <p className={styles.sectionLead}>{t('현재 공개 접속 가능한 서버는 없으며, 아래 내용은 기존 공개 안내 형식의 참고용 가이드입니다. 신규 서버의 확정 접속 버전이나 주소가 아닙니다.', 'No public server is currently open. The instructions below are preserved as reference only and are not confirmed versions or addresses for the upcoming New Server.')}</p>
           <div className={styles.timelineGrid}>
             {/* Java 에디션 가이드 */}
             <article className={styles.timelineCard}>

@@ -13,18 +13,18 @@ export default function ServerMechanism() {
   const { nodes } = serverMechanismFlow;
 
   return (
-    <DocsLayout toc={[{ id: 'crossplay-title', labelKo: 'Java × Bedrock', labelEn: 'Java × Bedrock' }, { id: 'connection-flow-title', labelKo: '기존 서버의 접속 구조', labelEn: 'Existing connection flow' }, ...nodes.map((node) => ({ id: `connection-${node.id}`, labelKo: node.eyebrowKo, labelEn: node.eyebrowEn }))]}>
-      <GuideHeader eyebrow="STIMEMC / TECHNOLOGY" titleKo="두 에디션, 함께하는 플레이" titleEn="Two editions. Shared play." descriptionKo="모든 StimeMC 서버는 Geyser를 통한 Java × Bedrock 동시 접속을 공유하는 방향입니다. Survival은 추가 계획 중입니다." descriptionEn="Every StimeMC server shares Geyser-powered Java × Bedrock crossplay as its direction. Survival is planned for later." />
+    <DocsLayout toc={[{ id: 'crossplay-title', labelKo: 'Java × Bedrock', labelEn: 'Java × Bedrock' }, { id: 'connection-flow-title', labelKo: 'Rust 아키텍처 흐름', labelEn: 'Rust architecture flow' }, ...nodes.map((node) => ({ id: `connection-${node.id}`, labelKo: node.eyebrowKo, labelEn: node.eyebrowEn }))]}>
+      <GuideHeader eyebrow="STIMEMC / ARCHITECTURE" titleKo="Geyser 없는 자체 프로토콜, Rust 서버 코어" titleEn="Native Rust core. In-house crossplay." descriptionKo="StimeMC는 ViaProxy·Geyser 같은 외부 브리지 없이 Rust로 구현된 서버 코어와 자체 프로토콜로 Java × Bedrock 크로스플레이를 처리합니다." descriptionEn="StimeMC handles Java × Bedrock crossplay directly inside a Rust server core using an in-house protocol—without external ViaProxy or Geyser bridges." />
       <CrossplayBridge compact />
       <section className={styles.technologySection} aria-labelledby="connection-flow-title">
           <header data-scroll-reveal className={styles.technologyIntro}>
-            <div><p className={styles.editorialLabel}>{t('기존 공개 구현', 'DOCUMENTED IMPLEMENTATION')}</p>
-            <h2 id="connection-flow-title" className={styles.editorialHeading}>{t('기존 서버의 접속 구조', 'The existing server’s connection flow')}</h2></div>
-            <span className={styles.implementationTag}>VIAPROXY + GEYSER</span>
+            <div><p className={styles.editorialLabel}>{t('아키텍처 설계', 'CORE ARCHITECTURE')}</p>
+            <h2 id="connection-flow-title" className={styles.editorialHeading}>{t('Rust 서버 코어와 자체 프로토콜 흐름', 'Rust core & custom protocol flow')}</h2></div>
+            <span className={styles.implementationTag}>RUST CORE + CUSTOM PROTOCOL</span>
           </header>
-          <div className={styles.implementationNote}><span className={styles.editorialLabel}>ARCHIVE / JAVA 1.21.1</span><p>{t('아래는 기존에 문서화된 ViaProxy · Geyser · Java 1.21.1 구현입니다. 새 서버 그룹의 프록시 라우팅 구조나 각 서버의 확정 버전으로 해석하지 마세요.', 'The following is the documented existing ViaProxy · Geyser · Java 1.21.1 implementation. It does not confirm proxy routing for the new server group or versions for its servers.')}</p></div>
+          <div className={styles.implementationNote}><span className={styles.editorialLabel}>BENCHMARK STATUS / UNPUBLISHED</span><p>{t('본 문서는 외부 브리지 제거와 GC 없는 네이티브 실행을 지향하는 아키텍처 방향을 설명합니다. 실측 벤치마크 수치와 신규 서버의 지원 버전은 정식 가동 전까지 임의로 기재하지 않습니다.', 'This document describes the architecture direction toward zero external bridges and GC-free native execution. Measured benchmarks and confirmed game versions remain unpublished until launch.')}</p></div>
 
-          <ol className={styles.technologyFlow} aria-label={t('StimeMC 접속 흐름', 'StimeMC connection flow')}>
+          <ol className={styles.technologyFlow} aria-label={t('StimeMC 아키텍처 흐름', 'StimeMC architecture flow')}>
             {nodes.map((node) => (
               <li data-scroll-reveal className={styles.technologyNode} key={node.id} id={`connection-${node.id}`}>
                 <article className={styles.technologyBody}>
@@ -35,7 +35,6 @@ export default function ServerMechanism() {
                   </div>
                   <ul className={styles.technologyPoints}>
                     {(isKorean ? node.pointsKo : node.pointsEn).map((point) => <li key={point}>{point}</li>)}
-                    {node.href ? <li><a href={node.href} target="_blank" rel="noreferrer">{t('Geyser 공식 제한 사항 보기 ↗', 'Read official Geyser limitations ↗')}</a></li> : null}
                   </ul>
                 </article>
               </li>

@@ -25,11 +25,14 @@ export interface ServerSlotConfig {
   classificationEn: string;
   statusKo: string;
   statusEn: string;
+  summaryKo?: string;
+  summaryEn?: string;
   sections: readonly SlotSectionItem[];
 }
 
 export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
   const { language, t } = useLanguage();
+  const isLegacy = slot.id === 'stime-legacy';
   const displayName =
     slot.id === 'new-server'
       ? language === 'ko'
@@ -42,7 +45,7 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
       <header className={styles.slotHero}>
         <AsciiBackground
           preset="ambient"
-          scene={slot.id === 'stime-legacy' ? 'voxel' : 'planet'}
+          scene={isLegacy ? 'voxel' : 'blocks'}
           brightness={0.28}
           safeZone="left"
           className={styles.slotHeroAscii}
@@ -51,7 +54,7 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
         <div className={styles.container}>
           <nav className={styles.breadcrumbs} aria-label={t('현재 위치', 'Breadcrumb')}>
             <Link href="/">StimeMC</Link>
-            <Link href="/servers">{t('서버 그룹', 'Servers')}</Link>
+            <Link href="/servers">{t('서버 구성', 'Servers')}</Link>
             <span aria-current="page">{displayName}</span>
           </nav>
 
@@ -61,15 +64,12 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
           <h1>{displayName}</h1>
           <p className={styles.state}>{t(slot.statusKo, slot.statusEn)}</p>
           <p className={styles.lead}>
-            {slot.id === 'stime-legacy'
+            {isLegacy
               ? t(
-                  '기존 StimeMC 서버를 Stime Legacy로 분류하여 관리하는 개별 서버 페이지 슬롯입니다. 확정된 소개, 규칙, 접속 방법은 아래 영역에 순차적으로 채워집니다.',
-                  'Dedicated server route classifying the original StimeMC server as Stime Legacy. Confirmed overview, rules, and connection guidance will be populated in the slots below.',
+                  '기존 StimeMC 월드의 맥락과 커뮤니티 기록을 차분히 보존하는 레거시 공간입니다. 신규 공개 참여나 가입을 유도하지 않는 비공개 지향 운영 방향을 유지합니다.',
+                  'A legacy space quietly preserving the continuity and community records of earlier StimeMC worlds, operated closer to a private community without open recruitment.',
                 )
-              : t(
-                  '독립적인 브랜드와 운영 체계를 갖춘 신규 산하 서버의 개별 페이지 슬롯입니다. 확정되지 않은 정보는 임의로 작성하지 않으며, 공식 확정 후 순차 공개됩니다.',
-                  'Dedicated server route reserved for StimeMC’s new affiliated server with an independent brand and operating structure. Unconfirmed details are intentionally left blank until officially announced.',
-                )}
+              : t('???', '???')}
           </p>
           <p className={styles.badge}>ROUTE / {slot.href}</p>
         </div>
@@ -84,7 +84,7 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
                 {t(section.labelKo, section.labelEn)}
               </a>
             ))}
-            <Link href="/servers">{t('서버 그룹 전체', 'All servers')} ↗</Link>
+            <Link href="/servers">{t('서버 현황 전체', 'All servers')} ↗</Link>
           </nav>
 
           <div>
@@ -106,10 +106,15 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
                     <span />
                   </div>
                   <p className={styles.slotPlaceholderHint}>
-                    {t(
-                      '이 섹션은 개별 서버 전용 콘텐츠를 배치하기 위한 구조 슬롯입니다. 실제 내용 확정 시 본 영역이 업데이트됩니다.',
-                      'This section is a structural placeholder reserved for this server’s dedicated content once finalized.',
-                    )}
+                    {isLegacy
+                      ? t(
+                          '비공개 지향 운영 성격상 공개 접속 정보나 별도 모집 안내는 제공하지 않습니다.',
+                          'Due to its private-leaning nature, public access instructions or open recruitment notices are not published here.',
+                        )
+                      : t(
+                          '??? — 운영 전 단계이므로 확정된 정보가 공개되기 전까지 비워 둡니다.',
+                          '??? — Pre-launch: details remain blank until officially confirmed.',
+                        )}
                   </p>
                 </div>
               </section>

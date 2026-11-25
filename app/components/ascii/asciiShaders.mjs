@@ -33,8 +33,8 @@ uniform vec3 u_indigoTint;
 uniform vec3 u_orangeTint;
 
 const float TAU = 6.28318530718;
-// 40-second full rotation period (Section 10.2)
-const float ROT_SPEED = 6.28318530718 / 40.0;
+// 22-second full rotation period for responsive yet calm spatial motion
+const float ROT_SPEED = 6.28318530718 / 22.0;
 
 mat2 rot2(float a) {
   float c = cos(a);
@@ -69,18 +69,41 @@ float sdOctahedron(vec3 p, float s) {
 
 // Smooth procedural surface displacement (low-amplitude breathing)
 float surfaceRipple(vec3 p, float t) {
-  return sin(p.x * 3.4 + t * 0.45) * cos(p.y * 3.1 - t * 0.35) * sin(p.z * 3.3 + t * 0.25) * 0.028;
+  return sin(p.x * 3.4 + t * 0.72) * cos(p.y * 3.1 - t * 0.56) * sin(p.z * 3.3 + t * 0.42) * 0.028;
 }
 
-// Scene 0: Sculpted World Sphere + Tilted Orbital Toroid
+// Orbiting & gently bobbing beveled voxel cubes (Minecraft computational motif)
+float sdfFloatingBlocks(vec3 p, float t, float radiusScale) {
+  vec3 c1 = p - vec3(0.74 * radiusScale, 0.34 + sin(t * 1.15) * 0.08, 0.28 * radiusScale);
+  c1.xz = rot2(t * 0.45) * c1.xz;
+  c1.xy = rot2(0.35 + t * 0.25) * c1.xy;
+  float b1 = sdRoundBox(c1, vec3(0.115), 0.018);
+
+  vec3 c2 = p - vec3(-0.76 * radiusScale, -0.22 + cos(t * 0.95) * 0.09, -0.32 * radiusScale);
+  c2.yz = rot2(t * 0.38) * c2.yz;
+  float b2 = sdRoundBox(c2, vec3(0.095), 0.015);
+
+  vec3 c3 = p - vec3(-0.42 * radiusScale, 0.62 + sin(t * 1.05 + 1.7) * 0.07, 0.56 * radiusScale);
+  c3.xz = rot2(-t * 0.52) * c3.xz;
+  float b3 = sdRoundBox(c3, vec3(0.082), 0.014);
+
+  vec3 c4 = p - vec3(0.46 * radiusScale, -0.56 + cos(t * 1.2 + 0.9) * 0.07, -0.52 * radiusScale);
+  c4.xy = rot2(t * 0.42) * c4.xy;
+  float b4 = sdRoundBox(c4, vec3(0.088), 0.014);
+
+  return min(min(b1, b2), min(b3, b4));
+}
+
+// Scene 0: Sculpted World Sphere + Tilted Orbital Toroid + Floating Voxel Satellites
 float sdfSphereOrbit(vec3 p, float t) {
-  float sphere = length(p) - 0.62 + surfaceRipple(p, t);
+  float sphere = length(p) - 0.58 + surfaceRipple(p, t);
   vec3 rp = p;
   rp.xy = rot2(-0.42) * rp.xy;
-  rp.yz = rot2(0.32 + sin(t * 0.16) * 0.08) * rp.yz;
-  float ring = sdTorus(rp, vec2(0.96, 0.075));
-  float innerRing = sdTorus(rp, vec2(0.79, 0.032));
-  return smin(sphere, min(ring, innerRing), 0.07);
+  rp.yz = rot2(0.32 + sin(t * 0.32) * 0.1) * rp.yz;
+  float ring = sdTorus(rp, vec2(0.94, 0.072));
+  float innerRing = sdTorus(rp, vec2(0.77, 0.032));
+  float cubes = sdfFloatingBlocks(p, t, 1.05);
+  return min(smin(sphere, min(ring, innerRing), 0.07), cubes);
 }
 
 // Scene 1: Continuous 3D Parametric Wave Manifold
@@ -88,8 +111,8 @@ float sdfWaveManifold(vec3 p, float t) {
   vec3 q = p;
   q.yz = rot2(0.58) * q.yz;
   float r = length(q.xz);
-  float w1 = sin(q.x * 3.2 - t * 0.72) * cos(q.z * 2.4 + t * 0.42) * 0.22;
-  float w2 = sin(r * 5.2 - t * 0.95) * 0.12 * exp(-r * 0.45);
+  float w1 = sin(q.x * 3.2 - t * 1.15) * cos(q.z * 2.4 + t * 0.72) * 0.22;
+  float w2 = sin(r * 5.2 - t * 1.45) * 0.12 * exp(-r * 0.45);
   float sheet = abs(q.y - (w1 + w2)) - 0.065;
   float bound = length(q) - 1.05;
   return max(sheet, bound);
@@ -100,7 +123,7 @@ float sdfTwistedToroid(vec3 p, float t) {
   vec3 q = p;
   float a = atan(q.z, q.x);
   vec2 cp = vec2(length(q.xz) - 0.68, q.y);
-  cp = rot2(a * 1.5 + t * 0.24) * cp;
+  cp = rot2(a * 1.5 + t * 0.45) * cp;
   vec2 lobe1 = cp - vec2(0.18, 0.0);
   vec2 lobe2 = cp + vec2(0.18, 0.0);
   float d1 = length(lobe1) - 0.14;
@@ -109,23 +132,21 @@ float sdfTwistedToroid(vec3 p, float t) {
   return smin(min(d1, d2), core, 0.14);
 }
 
-// Scene 3: Architectural Terraced Voxel Monolith (Stime world abstraction)
+// Scene 3: Stepped Voxel Terrain & Floating Block Cluster
 float sdfVoxelMonolith(vec3 p, float t) {
-  float base = sdRoundBox(p - vec3(0.0, -0.36, 0.0), vec3(0.68, 0.12, 0.68), 0.03);
-  float core = sdRoundBox(p - vec3(0.0, 0.02, 0.0), vec3(0.40, 0.42, 0.40), 0.03);
-  float towerA = sdRoundBox(p - vec3(-0.34, 0.24, 0.26), vec3(0.18, 0.46, 0.18), 0.025);
-  float towerB = sdRoundBox(p - vec3(0.36, 0.16, -0.26), vec3(0.20, 0.36, 0.20), 0.025);
-  float satA = sdRoundBox(p - vec3(0.50, 0.48 + sin(t * 0.65) * 0.04, 0.36), vec3(0.11, 0.11, 0.11), 0.02);
-  float satB = sdRoundBox(p - vec3(-0.54, 0.38 + cos(t * 0.58) * 0.04, -0.34), vec3(0.10, 0.10, 0.10), 0.02);
-  float arch = sdBox(p - vec3(0.0, -0.08, 0.0), vec3(0.17, 0.25, 0.56));
-  float d = min(base, core);
-  d = min(d, min(towerA, towerB));
-  d = max(d, -arch);
-  d = min(d, min(satA, satB));
-  return d;
+  float terrace0 = sdRoundBox(p - vec3(0.0, -0.44, 0.0), vec3(0.74, 0.10, 0.74), 0.022);
+  float terrace1 = sdRoundBox(p - vec3(-0.08, -0.22, 0.06), vec3(0.54, 0.14, 0.54), 0.022);
+  float terrace2 = sdRoundBox(p - vec3(0.12, 0.04, -0.08), vec3(0.36, 0.18, 0.36), 0.02);
+  float towerA = sdRoundBox(p - vec3(-0.34, 0.20, 0.24), vec3(0.16, 0.34, 0.16), 0.02);
+  float towerB = sdRoundBox(p - vec3(0.34, 0.14, -0.26), vec3(0.18, 0.28, 0.18), 0.02);
+  float arch = sdBox(p - vec3(0.0, -0.10, 0.0), vec3(0.16, 0.22, 0.58));
+  float terrain = min(min(terrace0, terrace1), min(terrace2, min(towerA, towerB)));
+  terrain = max(terrain, -arch);
+  float floating = sdfFloatingBlocks(p, t, 0.96);
+  return min(terrain, floating);
 }
 
-// Scene 4: Interlocking Convergence Rings (Java x Bedrock x Fabric)
+// Scene 4: Interlocking Convergence Rings (Java x Bedrock x Rust Core)
 float sdfConvergenceRings(vec3 p, float t) {
   float t1 = sdTorus(p, vec2(0.76, 0.095));
   vec3 p2 = p;
@@ -134,8 +155,28 @@ float sdfConvergenceRings(vec3 p, float t) {
   vec3 p3 = p;
   p3.xy = rot2(1.0472) * p3.xy;
   float t3 = sdTorus(p3, vec2(0.76, 0.085));
-  float core = sdOctahedron(p, 0.42 + sin(t * 0.5) * 0.02);
+  float core = sdOctahedron(p, 0.42 + sin(t * 0.9) * 0.025);
   return smin(min(min(t1, t2), t3), core, 0.06);
+}
+
+// Scene 5: Iconic Minecraft Block Totem (Creeper-inspired recessed cube + floating blocks)
+float sdfMinecraftTotem(vec3 p, float t) {
+  vec3 tp = p - vec3(0.0, 0.06 + sin(t * 0.85) * 0.04, 0.0);
+  float head = sdRoundBox(tp, vec3(0.42, 0.42, 0.42), 0.028);
+  // Iconic recessed eyes and mouth in front face (+Z) for crisp ASCII negative space
+  float eyeL = sdBox(tp - vec3(-0.16, 0.11, 0.39), vec3(0.09, 0.09, 0.12));
+  float eyeR = sdBox(tp - vec3(0.16, 0.11, 0.39), vec3(0.09, 0.09, 0.12));
+  float mouthTop = sdBox(tp - vec3(0.0, -0.05, 0.39), vec3(0.095, 0.085, 0.12));
+  float mouthL = sdBox(tp - vec3(-0.105, -0.17, 0.39), vec3(0.052, 0.095, 0.12));
+  float mouthR = sdBox(tp - vec3(0.105, -0.17, 0.39), vec3(0.052, 0.095, 0.12));
+  float cutouts = min(min(eyeL, eyeR), min(mouthTop, min(mouthL, mouthR)));
+  float totem = max(head, -cutouts);
+
+  // Stepped pixel-terrain plinth beneath
+  float plinth1 = sdRoundBox(p - vec3(0.0, -0.52, 0.0), vec3(0.58, 0.08, 0.58), 0.02);
+  float plinth2 = sdRoundBox(p - vec3(0.0, -0.66, 0.0), vec3(0.76, 0.07, 0.76), 0.02);
+  float floating = sdfFloatingBlocks(p, t + 1.2, 1.02);
+  return min(min(totem, min(plinth1, plinth2)), floating);
 }
 
 float evalSceneSDF(float idx, vec3 p, float t) {
@@ -143,7 +184,8 @@ float evalSceneSDF(float idx, vec3 p, float t) {
   if (idx < 1.5) return sdfWaveManifold(p, t);
   if (idx < 2.5) return sdfTwistedToroid(p, t);
   if (idx < 3.5) return sdfVoxelMonolith(p, t);
-  return sdfConvergenceRings(p, t);
+  if (idx < 4.5) return sdfConvergenceRings(p, t);
+  return sdfMinecraftTotem(p, t);
 }
 
 // True geometric SDF morphing with calm 40s rotation + <=3deg pointer offset

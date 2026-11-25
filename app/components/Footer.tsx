@@ -35,8 +35,8 @@ export default function Footer() {
             </p>
             <p className="footerText">
               {t(
-                'StimeMC는 여러 독립 마인크래프트 서버를 운영하는 서버 그룹입니다. Stime Legacy와 독립 브랜드 산하 서버를 하나의 네트워크 아래 연결합니다.',
-                'StimeMC is a Minecraft server group operating independent worlds under one network, uniting Stime Legacy and affiliated servers.',
+                'StimeMC는 비공개 지향의 Stime Legacy와 운영 전 단계의 신규 서버로 구성된 마인크래프트 네트워크입니다.',
+                'StimeMC is a Minecraft network organized around the private-leaning Stime Legacy and a pre-launch New Server.',
               )}
             </p>
             <p className="footerText">{t(brandProfile.crossplayKo, brandProfile.crossplayEn)}</p>

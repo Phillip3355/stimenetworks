@@ -32,20 +32,60 @@ function sdTorus(px, py, pz, tx, ty) {
   return Math.hypot(qx, py) - ty;
 }
 
+function sdFloatingBlocks2D(px, py, pz, t, scale) {
+  const b1 = sdRoundBox(
+    px - 0.74 * scale,
+    py - (0.34 + Math.sin(t * 1.15) * 0.08),
+    pz - 0.28 * scale,
+    0.115,
+    0.115,
+    0.115,
+    0.018,
+  );
+  const b2 = sdRoundBox(
+    px + 0.76 * scale,
+    py - (-0.22 + Math.cos(t * 0.95) * 0.09),
+    pz + 0.32 * scale,
+    0.095,
+    0.095,
+    0.095,
+    0.015,
+  );
+  const b3 = sdRoundBox(
+    px + 0.42 * scale,
+    py - (0.62 + Math.sin(t * 1.05 + 1.7) * 0.07),
+    pz - 0.56 * scale,
+    0.082,
+    0.082,
+    0.082,
+    0.014,
+  );
+  const b4 = sdRoundBox(
+    px - 0.46 * scale,
+    py - (-0.56 + Math.cos(t * 1.2 + 0.9) * 0.07),
+    pz + 0.52 * scale,
+    0.088,
+    0.088,
+    0.088,
+    0.014,
+  );
+  return Math.min(Math.min(b1, b2), Math.min(b3, b4));
+}
+
 function evalSceneSDF2D(idx, px, py, pz, t) {
   if (idx === 0) {
-    const ripple = Math.sin(px * 3.4 + t * 0.45) * Math.cos(py * 3.1 - t * 0.35) * 0.025;
-    const sphere = Math.hypot(px, py, pz) - 0.62 + ripple;
+    const ripple = Math.sin(px * 3.4 + t * 0.72) * Math.cos(py * 3.1 - t * 0.56) * 0.025;
+    const sphere = Math.hypot(px, py, pz) - 0.58 + ripple;
     const ca = Math.cos(-0.42);
     const sa = Math.sin(-0.42);
     const rx = ca * px - sa * py;
     const ry0 = sa * px + ca * py;
-    const cb = Math.cos(0.32);
-    const sb = Math.sin(0.32);
+    const cb = Math.cos(0.32 + Math.sin(t * 0.32) * 0.1);
+    const sb = Math.sin(0.32 + Math.sin(t * 0.32) * 0.1);
     const ry = cb * ry0 - sb * pz;
     const rz = sb * ry0 + cb * pz;
-    const ring = sdTorus(rx, ry, rz, 0.96, 0.075);
-    return smin(sphere, ring, 0.07);
+    const ring = sdTorus(rx, ry, rz, 0.94, 0.072);
+    return Math.min(smin(sphere, ring, 0.07), sdFloatingBlocks2D(px, py, pz, t, 1.05));
   }
   if (idx === 1) {
     const c = Math.cos(0.58);
@@ -53,13 +93,13 @@ function evalSceneSDF2D(idx, px, py, pz, t) {
     const qy = c * py - s * pz;
     const qz = s * py + c * pz;
     const r = Math.hypot(px, qz);
-    const w = Math.sin(px * 3.2 - t * 0.72) * Math.cos(qz * 2.4 + t * 0.42) * 0.22 + Math.sin(r * 5.2 - t * 0.95) * 0.12 * Math.exp(-r * 0.45);
+    const w = Math.sin(px * 3.2 - t * 1.15) * Math.cos(qz * 2.4 + t * 0.72) * 0.22 + Math.sin(r * 5.2 - t * 1.45) * 0.12 * Math.exp(-r * 0.45);
     return Math.max(Math.abs(qy - w) - 0.068, Math.hypot(px, qy, qz) - 1.05);
   }
   if (idx === 2) {
     const a = Math.atan2(pz, px);
     const r = Math.hypot(px, pz) - 0.68;
-    const ang = a * 1.5 + t * 0.24;
+    const ang = a * 1.5 + t * 0.45;
     const ca = Math.cos(ang);
     const sa = Math.sin(ang);
     const cx = ca * r - sa * py;
@@ -70,20 +110,36 @@ function evalSceneSDF2D(idx, px, py, pz, t) {
     return smin(Math.min(d1, d2), core, 0.14);
   }
   if (idx === 3) {
-    const base = sdRoundBox(px, py + 0.36, pz, 0.68, 0.12, 0.68, 0.03);
-    const core = sdRoundBox(px, py - 0.02, pz, 0.4, 0.42, 0.4, 0.03);
-    const tA = sdRoundBox(px + 0.34, py - 0.24, pz - 0.26, 0.18, 0.46, 0.18, 0.025);
-    const tB = sdRoundBox(px - 0.36, py - 0.16, pz + 0.26, 0.2, 0.36, 0.2, 0.025);
-    const arch = sdRoundBox(px, py + 0.08, pz, 0.17, 0.25, 0.56, 0);
-    return Math.max(Math.min(Math.min(base, core), Math.min(tA, tB)), -arch);
+    const t0 = sdRoundBox(px, py + 0.44, pz, 0.74, 0.1, 0.74, 0.022);
+    const t1 = sdRoundBox(px + 0.08, py + 0.22, pz - 0.06, 0.54, 0.14, 0.54, 0.022);
+    const t2 = sdRoundBox(px - 0.12, py - 0.04, pz + 0.08, 0.36, 0.18, 0.36, 0.02);
+    const tA = sdRoundBox(px + 0.34, py - 0.2, pz - 0.24, 0.16, 0.34, 0.16, 0.02);
+    const tB = sdRoundBox(px - 0.34, py - 0.14, pz + 0.26, 0.18, 0.28, 0.18, 0.02);
+    const arch = sdRoundBox(px, py + 0.1, pz, 0.16, 0.22, 0.58, 0);
+    const terrain = Math.max(Math.min(Math.min(t0, t1), Math.min(t2, Math.min(tA, tB))), -arch);
+    return Math.min(terrain, sdFloatingBlocks2D(px, py, pz, t, 0.96));
   }
-  const t1 = sdTorus(px, py, pz, 0.76, 0.095);
-  const c60 = 0.5;
-  const s60 = 0.8660254;
-  const t2 = sdTorus(px, c60 * py - s60 * pz, s60 * py + c60 * pz, 0.76, 0.09);
-  const t3 = sdTorus(c60 * px - s60 * py, s60 * px + c60 * py, pz, 0.76, 0.085);
-  const oct = (Math.abs(px) + Math.abs(py) + Math.abs(pz) - 0.42) * 0.57735;
-  return smin(Math.min(Math.min(t1, t2), t3), oct, 0.06);
+  if (idx === 4) {
+    const t1 = sdTorus(px, py, pz, 0.76, 0.095);
+    const c60 = 0.5;
+    const s60 = 0.8660254;
+    const t2 = sdTorus(px, c60 * py - s60 * pz, s60 * py + c60 * pz, 0.76, 0.09);
+    const t3 = sdTorus(c60 * px - s60 * py, s60 * px + c60 * py, pz, 0.76, 0.085);
+    const oct = (Math.abs(px) + Math.abs(py) + Math.abs(pz) - (0.42 + Math.sin(t * 0.9) * 0.025)) * 0.57735;
+    return smin(Math.min(Math.min(t1, t2), t3), oct, 0.06);
+  }
+  const ty = py - (0.06 + Math.sin(t * 0.85) * 0.04);
+  const head = sdRoundBox(px, ty, pz, 0.42, 0.42, 0.42, 0.028);
+  const eyeL = sdRoundBox(px + 0.16, ty - 0.11, pz - 0.39, 0.09, 0.09, 0.12, 0);
+  const eyeR = sdRoundBox(px - 0.16, ty - 0.11, pz - 0.39, 0.09, 0.09, 0.12, 0);
+  const mouthTop = sdRoundBox(px, ty + 0.05, pz - 0.39, 0.095, 0.085, 0.12, 0);
+  const mouthL = sdRoundBox(px + 0.105, ty + 0.17, pz - 0.39, 0.052, 0.095, 0.12, 0);
+  const mouthR = sdRoundBox(px - 0.105, ty + 0.17, pz - 0.39, 0.052, 0.095, 0.12, 0);
+  const cutouts = Math.min(Math.min(eyeL, eyeR), Math.min(mouthTop, Math.min(mouthL, mouthR)));
+  const totem = Math.max(head, -cutouts);
+  const plinth1 = sdRoundBox(px, py + 0.52, pz, 0.58, 0.08, 0.58, 0.02);
+  const plinth2 = sdRoundBox(px, py + 0.66, pz, 0.76, 0.07, 0.76, 0.02);
+  return Math.min(Math.min(totem, Math.min(plinth1, plinth2)), sdFloatingBlocks2D(px, py, pz, t + 1.2, 1.02));
 }
 
 /**

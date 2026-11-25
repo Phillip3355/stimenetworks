@@ -37,7 +37,7 @@ export const ASCII_PRESETS = {
     fontSize: 9,
     density: 'auto',
     brightness: 1.0,
-    speed: 1.0,
+    speed: 1.35,
     scene: 'hero-morph',
     palette: 'dark',
     accentTint: ASCII_PALETTES.dark.accentTint,
@@ -53,7 +53,7 @@ export const ASCII_PRESETS = {
     fontSize: 8.5,
     density: 'medium',
     brightness: 0.92,
-    speed: 0.85,
+    speed: 1.2,
     scene: 'wave',
     palette: 'dark',
     accentTint: ASCII_PALETTES.dark.accentTint,
@@ -69,7 +69,7 @@ export const ASCII_PRESETS = {
     fontSize: 9,
     density: 'low',
     brightness: 0.82,
-    speed: 0.75,
+    speed: 1.05,
     scene: 'voxel',
     palette: 'dark',
     accentTint: ASCII_PALETTES.dark.accentTint,
@@ -85,7 +85,7 @@ export const ASCII_PRESETS = {
     fontSize: 8.5,
     density: 'medium',
     brightness: 0.96,
-    speed: 0.8,
+    speed: 1.15,
     scene: 'voxel',
     palette: 'light',
     accentTint: ASCII_PALETTES.light.accentTint,
@@ -101,7 +101,7 @@ export const ASCII_PRESETS = {
     fontSize: 8.5,
     density: 'medium',
     brightness: 0.94,
-    speed: 0.75,
+    speed: 1.1,
     scene: 'emblem',
     palette: 'dark',
     accentTint: ASCII_PALETTES.dark.accentTint,
@@ -114,12 +114,12 @@ export const ASCII_PRESETS = {
   },
 };
 
-export const SCENE_COUNT = 5;
+export const SCENE_COUNT = 6;
 
 /**
- * Full spatial rotation period in seconds (Section 10.2: ~40s).
+ * Full spatial rotation period in seconds (balanced calm motion without sluggishness).
  */
-export const ROTATION_PERIOD_SECONDS = 40.0;
+export const ROTATION_PERIOD_SECONDS = 22.0;
 
 /**
  * Computes an aspect-correct monospace ASCII grid (cellW ≈ 0.6 * fontSize,
@@ -184,6 +184,8 @@ export function getSceneIndex(scene) {
       return 3;
     case 'emblem':
       return 4;
+    case 'blocks':
+      return 5;
     case 'hero-morph':
     default:
       return -1;
@@ -191,10 +193,10 @@ export function getSceneIndex(scene) {
 }
 
 /**
- * Continuous morphing schedule (Section 10.2 & 10.3):
- * - Hold duration: ~8.8s (within 10% of 8s target)
- * - Smooth geometric morph duration: ~4.2s (within 5% of 4s target)
- * - Cycle total: 13.0s, quintic smoothstep (continuous 1st & 2nd derivatives)
+ * Continuous morphing schedule:
+ * - Hold duration: 4.8s
+ * - Smooth geometric morph duration: 2.7s
+ * - Cycle total: 7.5s, quintic smoothstep (continuous 1st & 2nd derivatives)
  */
 export function computeMorphPhase(elapsedSeconds, scene, scrollProgress = 0) {
   const fixed = getSceneIndex(scene);
@@ -202,8 +204,8 @@ export function computeMorphPhase(elapsedSeconds, scene, scrollProgress = 0) {
     return { fromScene: fixed, toScene: fixed, blend: 0, dissolve: 0 };
   }
 
-  const cycleDuration = 13.0;
-  const holdDuration = 8.8;
+  const cycleDuration = 7.5;
+  const holdDuration = 4.8;
   const morphStart = holdDuration / cycleDuration;
   const scrollAdvance = Math.max(0, Math.min(1.6, scrollProgress * 1.1));
   const rawPhase = elapsedSeconds / cycleDuration + scrollAdvance;

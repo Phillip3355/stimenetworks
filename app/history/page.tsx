@@ -12,24 +12,27 @@ export default function HistoryPage() {
   const isKorean = language === 'ko';
 
   return (
-    <DocsLayout toc={[...historyEntries.map((entry) => ({ id: `history-${entry.year.replace('.', '-')}`, labelKo: `${entry.year} · ${entry.labelKo}`, labelEn: `${entry.year} · ${entry.labelEn}` })), { id: 'history-today', labelKo: '지금의 StimeMC', labelEn: 'StimeMC today' }]}>
-      <GuideHeader eyebrow="STIMEMC / HISTORY" titleKo="우리가 여기까지 온 시간" titleEn="The time that brought us here" descriptionKo="작은 Bedrock 서버에서 시작한 기존 기록을 그대로 보존합니다. 여러 서버를 잇는 오늘의 방향은 아래 기록과 별도로 안내합니다." descriptionEn="The original record, beginning with a small Bedrock server, is preserved here. Today’s direction across multiple servers is presented separately from these entries." />
-      <div className={styles.historyIndex}><span>{t('서버가 자라온 방식', 'How the server grew')}</span><span>2023.04 — 2026.08</span></div>
+    <DocsLayout toc={[...historyEntries.map((entry) => ({ id: `history-${entry.year.replace(/[^0-9a-zA-Z]+/g, '-')}`, labelKo: `${entry.year} · ${entry.labelKo}`, labelEn: `${entry.year} · ${entry.labelEn}` })), { id: 'history-today', labelKo: '지금의 방향', labelEn: 'Current direction' }]}>
+      <GuideHeader eyebrow="STIMEMC / ARCHIVE" titleKo="간략한 운영 기록" titleEn="Brief operational record" descriptionKo="초기 자체 호스팅에서 오늘의 Rust 기반 서버 아키텍처로 전환하기까지의 핵심 배경만 간략히 남깁니다." descriptionEn="A concise record of the shift from early self-hosting to today’s Rust-based server architecture." />
+      <div className={styles.historyIndex}><span>{t('핵심 전환 요약', 'Key transitions')}</span><span>2023 — 2026</span></div>
       <div className={styles.chapters}>
-        {historyEntries.map((entry) => (
-          <section data-scroll-reveal key={entry.year} id={`history-${entry.year.replace('.', '-')}`} className={styles.chapter} aria-labelledby={`title-${entry.year.replace('.', '-')}`}>
-            <div className={styles.chapterMeta}><time dateTime={entry.year.replace('.', '-')}>{entry.year}</time><span>{isKorean ? entry.labelKo : entry.labelEn}</span></div>
-            <h2 id={`title-${entry.year.replace('.', '-')}`}>{isKorean ? entry.titleKo : entry.titleEn}</h2>
+        {historyEntries.map((entry) => {
+          const slug = entry.year.replace(/[^0-9a-zA-Z]+/g, '-');
+          return (
+          <section data-scroll-reveal key={entry.year} id={`history-${slug}`} className={styles.chapter} aria-labelledby={`title-${slug}`}>
+            <div className={styles.chapterMeta}><time dateTime={slug}>{entry.year}</time><span>{isKorean ? entry.labelKo : entry.labelEn}</span></div>
+            <h2 id={`title-${slug}`}>{isKorean ? entry.titleKo : entry.titleEn}</h2>
             <p>{isKorean ? entry.descriptionKo : entry.descriptionEn}</p>
             <ul className={styles.facts}>{(isKorean ? entry.pointsKo : entry.pointsEn).map((point) => <li key={point}>{point}</li>)}</ul>
           </section>
-        ))}
+          );
+        })}
       </div>
       <section data-scroll-reveal id="history-today" className={styles.direction} aria-labelledby="today-title">
-        <p className={styles.eyebrow}>TODAY / STIMEMC</p>
-        <h2 id="today-title">{t('여러 세계, 하나의 Stime.', 'ONE COMMUNITY. MORE WORLDS.')}</h2>
-        <p>{t('The Great War는 운영 준비 중이며, Survival은 추가 계획 중입니다. 아래 연혁에 새로운 날짜나 사건을 덧붙이지 않고 서버 그룹의 방향을 별도로 소개합니다.', 'The Great War is preparing to operate, and Survival is planned for later. This server-group direction is presented separately without adding dates or events to the original timeline.')}</p>
-        <Link href="/servers">{t('지금의 서버 그룹 보기', 'Explore the server group')} <span aria-hidden="true">→</span></Link>
+        <p className={styles.eyebrow}>TODAY / ARCHITECTURE</p>
+        <h2 id="today-title">{t('퍼포먼스와 자체 프로토콜 중심의 재정비', 'Refocused around performance and an in-house protocol')}</h2>
+        <p>{t('현재 공개 운영 중인 서버는 없으며, 기존 커뮤니티 보존 성격의 Stime Legacy와 운영 전 단계의 신규 서버(???) 두 공간으로 단순화했습니다. 기술 구현은 Rust 서버 코어와 자체 크로스플레이 프로토콜에 집중하고 있습니다.', 'No public server is currently live. Spaces are simplified into the private-leaning Stime Legacy and the pre-launch New Server (???), while engineering focuses on the Rust core and custom crossplay protocol.')}</p>
+        <Link href="/server-mechanism">{t('Rust 아키텍처 살펴보기', 'Explore Rust architecture')} <span aria-hidden="true">→</span></Link>
       </section>
     </DocsLayout>
   );

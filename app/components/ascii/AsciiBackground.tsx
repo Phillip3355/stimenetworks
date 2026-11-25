@@ -18,7 +18,8 @@ export type AsciiSceneMode =
   | 'wave'
   | 'planet'
   | 'voxel'
-  | 'emblem';
+  | 'emblem'
+  | 'blocks';
 export type AsciiDensity = 'low' | 'medium' | 'high' | 'auto';
 export type AsciiSafeZone = 'left' | 'center' | 'right' | 'none';
 export type AsciiPaletteMode = 'dark' | 'light';

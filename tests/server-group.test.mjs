@@ -57,26 +57,28 @@ test('unknown lifecycle and operation states cannot publish connection data', ()
   }
 });
 
-test('server selection resolves only the two documented slugs', () => {
+test('server selection resolves both current spaces and archived slugs', () => {
   assert.equal(typeof serverGroup.getServerBySlug, 'function');
+  assert.equal(serverGroup.getServerBySlug('stime-legacy')?.href, '/stime-legacy');
+  assert.equal(serverGroup.getServerBySlug('new-server')?.href, '/new-server');
   assert.equal(serverGroup.getServerBySlug('the-great-war')?.href, '/servers/the-great-war');
   assert.equal(serverGroup.getServerBySlug('survival')?.href, '/servers/survival');
   assert.equal(serverGroup.getServerBySlug('unknown'), undefined);
 });
 
-test('the published registry keeps both current and planned connection actions unavailable', () => {
+test('the published registry keeps both legacy and pre-launch connection actions unavailable', () => {
   assert.ok(Array.isArray(serverGroup.servers));
   assert.equal(serverGroup.servers.length, 2);
   for (const server of serverGroup.servers) {
     assert.deepEqual(server.editions, ['Java', 'Bedrock']);
-    assert.equal(server.crossplay, 'Geyser');
+    assert.equal(server.crossplay, 'Rust Protocol');
     assert.equal(server.clientModRequired, false);
     assert.equal(server.connection, null);
     assert.equal(server.release, null);
     assert.equal(server.version, null);
     for (const edition of server.editions) {
       assert.deepEqual(present(server, edition), {
-        state: server.slug === 'survival' ? 'planned' : 'preparing',
+        state: server.slug === 'new-server' ? 'planned' : 'unpublished',
         address: null, port: null, canCopy: false,
       });
     }

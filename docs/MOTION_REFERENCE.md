@@ -9,23 +9,25 @@ Original Framer runtime timing curves could not be extracted from the archived M
 
 | Parameter | Value | Provenance | Implementation |
 | --- | --- | --- | --- |
-| Full spatial rotation period | `40.0s` (`ω = 2π / 40 ≈ 0.1571 rad/s`) | Spec Section 10.2 Fallback | Continuous smooth angular rotation of underlying 3D SDF / parametric field |
-| Shape hold duration | `8.8s` (`~8s`, within 10% tolerance) | Spec Section 10.2 Fallback + unit test compatibility | Calm sculpted geometry with low-amplitude procedural surface breathing |
-| Shape morph transition duration | `4.2s` (`~4s`, within 5% tolerance) | Spec Section 10.2 Fallback + unit test compatibility | `13.0s` total cycle (`morphStart = 8.8 / 13.0 = 0.6769`); continuous C1/C2 quintic smoothstep interpolation at the SDF / spatial-field level |
-| Loop continuity | Continuous cyclic wrap (`SCENE_COUNT = 5`) | Spec Section 10.2 | Zero abrupt resets at loop boundaries |
+| Full spatial rotation period | `22.0s` (`ω = 2π / 22 ≈ 0.2856 rad/s`) | Tuned responsive motion (within calm non-distracting bounds) | Continuous smooth angular rotation of underlying 3D SDF / parametric field |
+| Shape hold duration | `4.8s` | Tuned responsive pacing | Calm sculpted geometry with smooth procedural surface breathing |
+| Shape morph transition duration | `2.7s` | Tuned responsive pacing | `7.5s` total cycle (`morphStart = 4.8 / 7.5 = 0.64`); continuous C1/C2 quintic smoothstep interpolation at the SDF / spatial-field level |
+| Loop continuity | Continuous cyclic wrap (`SCENE_COUNT = 6`) | Spec Section 10.2 | Zero abrupt resets at loop boundaries |
+| Preset speed multipliers | `1.05`–`1.35` (`hero: 1.35`, `section: 1.2`, `editorialLight: 1.15`, `closingDark: 1.1`, `ambient: 1.05`) | Tuned responsive motion | Keeps hero and section artwork visibly alive without jitter or visual noise |
 | Glyph stability / anti-flicker | Temporal hysteresis + continuous normal/lighting evaluation | Spec Section 10.4 | Glyphs change only when surface normal, depth, or density crosses a quantized band; no per-frame random character replacement |
 | Pointer spatial displacement | `max 12px` equivalent normalized offset (`±0.018` UV) | Spec Section 10.5 | Damped lerp (`0.05` per frame) returning smoothly to `(0, 0)` on pointer leave |
 | Pointer angular rotation offset | `max 3°` (`±0.052 rad`) | Spec Section 10.5 | Subtle rotational tilt on 3D geometry only; zero particle scattering |
-| Scroll coupling | Subtle phase/orientation drift (`scroll * 0.25` orient, bounded scene advance) | Spec Section 10.6 | Standard native document scroll preserved; zero scroll hijacking or snapping |
+| Scroll coupling | Subtle phase/orientation drift (`scroll * 0.35` orient, bounded scene advance) | Spec Section 10.6 | Standard native document scroll preserved; zero scroll hijacking or snapping |
 
 ## 3. ASCII Morphing Geometry Set (Original Stime Computational Forms)
 
-All 5 geometries are continuous, smooth 3D implicit surfaces (raymarched signed distance fields + volumetric parametric fields) rendered strictly through the monospace glyph atlas:
-1. **World Sphere & Orbital Toroid (`sphere` / index `0`)** — Smooth rotating 3D sphere with tilted orbital ring and atmospheric contour lighting (representing Stime's unified network).
-2. **Parametric Diffusion Wave (`wave` / index `1`)** — Layered 3D interference wave manifold with directional normal shading and depth occlusion (representing crossplay protocol streams).
-3. **Twisted Parametric Torus Knot (`toroid` / index `2`)** — Continuous smooth sculpted toroid rotating slowly across 40s with cyan/indigo/orange surface curvature tinting.
-4. **Terraced Voxel Monolith (`voxel` / index `3`)** — Smooth beveled architectural monolith sculpture rendered purely in ASCII density bands (Stime's Minecraft architecture distilled into computational form, never raw solid meshes).
-5. **Interlocking Convergence Rings (`emblem` / index `4`)** — Three orthogonal smooth tori orbiting a faceted core, symbolizing Java, Bedrock, and Server-Side Fabric converging into one world.
+All 6 geometries are continuous, smooth 3D implicit surfaces (raymarched signed distance fields + volumetric parametric fields) rendered strictly through the monospace glyph atlas:
+1. **World Sphere & Orbital Voxels (`horizon` / index `0`)** — Smooth rotating 3D sphere with tilted orbital ring, atmospheric contour lighting, and orbiting voxel block satellites.
+2. **Parametric Diffusion Wave (`wave` / index `1`)** — Layered 3D interference wave manifold with directional normal shading and depth occlusion (representing native crossplay protocol streams).
+3. **Twisted Parametric Torus Knot (`planet` / index `2`)** — Continuous smooth sculpted toroid rotating across a `22.0s` period with cyan/indigo/orange surface curvature tinting.
+4. **Terraced Voxel Terrain & Floating Blocks (`voxel` / index `3`)** — Stepped voxel terrain monolith with floating cubic blocks rendered purely in ASCII density bands (Minecraft block-world architecture distilled into computational form, never raw screenshots or pixel UI).
+5. **Interlocking Convergence Rings (`emblem` / index `4`)** — Three orthogonal smooth tori orbiting a faceted core, symbolizing Java, Bedrock, and the Rust Native Core converging into one world.
+6. **Minecraft Block Totem & Floating Cubes (`blocks` / index `5`)** — Sculpted voxel block totem with recessed creeper-inspired negative-space cutouts, stepped voxel plinth, and orbiting floating cubes rendered purely via SDF raymarching and the monospace glyph atlas.
 
 During transitions between geometry `A` and geometry `B`, morphing happens directly at the **3D signed distance field / surface-field level** (`d = mix(sdfA(p), sdfB(p), smoothBlend)`) with subtle flow advection—preserving spatial continuity and lighting coherence rather than cross-fading static images.
 

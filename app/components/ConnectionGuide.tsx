@@ -30,7 +30,7 @@ export default function ConnectionGuide() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const group = getServerGroupPresentation();
   return <section id="connection-status" className={styles.container}>
-    <div className={styles.sectionIntro}><p className={styles.eyebrow}>01 / SERVER STATUS</p><h2>{t(group.hasActive ? '먼저 서버 현황을 확인하세요' : '먼저 서버 준비 현황을 확인하세요', 'Start with server status')}</h2><p>{t('Java × Bedrock · Geyser는 모든 StimeMC 서버가 공유하는 접속 방향입니다.', 'Java × Bedrock · Geyser is the shared connection direction across StimeMC servers.')}</p></div>
+    <div className={styles.sectionIntro}><p className={styles.eyebrow}>01 / SERVER STATUS</p><h2>{t(group.hasActive ? '먼저 서버 현황을 확인하세요' : '현재 공개 서버 운영 상태', 'Current server status')}</h2><p>{t('Java × Bedrock · Rust 자체 프로토콜은 외부 브리지 없이 서버 코어에서 직접 처리되는 크로스플레이 방향입니다.', 'Java × Bedrock · In-house Rust protocol is the native crossplay direction handled directly inside the server core without external bridges.')}</p></div>
     <div className={styles.tabs} role="tablist" aria-label={t('Minecraft 에디션', 'Minecraft edition')}>
       {(['Java', 'Bedrock'] as Edition[]).map((value, index) => <button key={value} ref={element => { tabs.current[index] = element; }} id={`edition-${value}`} type="button" role="tab" aria-selected={edition === value} aria-controls="edition-panel" tabIndex={edition === value ? 0 : -1} onClick={() => setEdition(value)} onKeyDown={event => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
@@ -43,9 +43,11 @@ export default function ConnectionGuide() {
       <motion.div key={edition} className={styles.serverGrid} initial={reduceMotion ? false : { opacity: 0.65, y: -4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}>
       {servers.map(server => {
         const presentation = getConnectionPresentation(server, edition);
+        const serverPresentation = getServerPresentation(server);
+        const displayName = server.nameKo || server.nameEn ? t(server.nameKo ?? server.name, server.nameEn ?? server.name) : server.name;
         return <article className={styles.serverPanel} key={server.id}>
-          <div className={styles.serverIdentity}><p className={styles.eyebrow}>{getServerPresentation(server).label}</p><h3>{server.name}</h3></div><p>{t(server.descriptionKo, server.descriptionEn)}</p>
-          {presentation.canCopy ? <div className={styles.connectionValues} key={`${server.id}-${edition}`}><CopyValue presentation={presentation} field="address" /><CopyValue presentation={presentation} field="port" /></div> : <p className={styles.notice}>{presentation.state === 'planned' ? t('추가 계획 중 · 출시 일정과 버전 미정. 접속 정보는 아직 공개되지 않았습니다.', 'Planned for later · Release date and version undecided. Connection details have not been published.') : presentation.state === 'preparing' ? t('운영 준비 중 · 접속 주소와 버전은 아직 공개되지 않았습니다.', 'Preparing to operate · The address and version have not been published.') : t('이 에디션의 접속 정보는 아직 공개되지 않았습니다.', 'Connection details for this edition have not been published.')}</p>}
+          <div className={styles.serverIdentity}><p className={styles.eyebrow}>{serverPresentation.label}</p><h3>{displayName}</h3></div><p>{t(server.descriptionKo, server.descriptionEn)}</p>
+          {presentation.canCopy ? <div className={styles.connectionValues} key={`${server.id}-${edition}`}><CopyValue presentation={presentation} field="address" /><CopyValue presentation={presentation} field="port" /></div> : <p className={styles.notice}>{presentation.state === 'planned' ? t('??? — 운영 전 단계로, 접속 정보와 일정은 확정 전까지 공개되지 않습니다.', '??? — Pre-launch: connection details and schedules remain unpublished.') : serverPresentation.legacy ? t('비공개 지향 레거시 공간으로 공개 접속 정보를 제공하지 않습니다.', 'Private-leaning legacy space; public connection details are not advertised.') : presentation.state === 'preparing' ? t('운영 준비 중 · 접속 주소와 버전은 아직 공개되지 않았습니다.', 'Preparing to operate · The address and version have not been published.') : t('이 에디션의 접속 정보는 아직 공개되지 않았습니다.', 'Connection details for this edition have not been published.')}</p>}
         </article>;
       })}
       </motion.div>

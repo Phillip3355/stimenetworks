@@ -1,8 +1,8 @@
 export const requiredNavigationPaths = [
   '/',
   '/servers',
-  '/servers/the-great-war',
-  '/servers/survival',
+  '/stime-legacy',
+  '/new-server',
   '/join',
   '/support',
   '/server-mechanism',
@@ -15,69 +15,30 @@ export const requiredNavigationPaths = [
 
 export const historyEntries = [
   {
-    year: '2023.04',
-    labelKo: '첫 번째 서버',
-    labelEn: 'The first server',
-    titleKo: '작은 Bedrock 서버로 시작했습니다',
-    titleEn: 'It began as a small Bedrock server',
+    year: '2023—2024',
+    labelKo: '초기 호스팅 기반',
+    labelEn: 'Early hosting foundation',
+    titleKo: '소규모 자체 호스팅에서 Stime 161까지',
+    titleEn: 'From small self-hosting to Stime 161',
     descriptionKo:
-      'Synology DS718+에서 네 명이 처음으로 함께한 소규모 Bedrock 서버였습니다. 연말에 서버는 사실상 문을 닫았지만, 직접 호스팅하고 운영하며 쌓은 경험은 다음 서버를 만들 출발점이 되었습니다.',
+      '지인 중심의 소규모 자체 호스팅 서버로 시작해 하드웨어와 서버 운영 경험을 축적했고, 이 흐름은 오늘날 Stime Legacy의 기반이 되었습니다.',
     descriptionEn:
-      'Four players shared a small Bedrock server running on a Synology DS718+. The server effectively closed at the end of the year, but the hands-on hosting experience became the foundation for everything that followed.',
-    pointsKo: ['Synology DS718+', '4명의 초기 멤버', '서버 호스팅을 배우기 시작한 시기'],
-    pointsEn: ['Synology DS718+', 'Four founding players', 'The beginning of our hosting experience'],
+      'Beginning with small self-hosted worlds among friends, the project built hands-on infrastructure experience that later became Stime Legacy.',
+    pointsKo: ['자체 호스팅 운영 경험 축적', 'Stime Legacy 커뮤니티 형성'],
+    pointsEn: ['Hands-on self-hosting foundation', 'Formation of the Stime Legacy community'],
   },
   {
-    year: '2024.03',
-    labelKo: '새로운 시작',
-    labelEn: 'A new beginning',
-    titleKo: 'Java 서버로 다음 장을 열었습니다',
-    titleEn: 'The next chapter opened with Java',
+    year: '2026',
+    labelKo: '아키텍처 전환',
+    labelEn: 'Architecture shift',
+    titleKo: '프록시 번역에서 Rust 자체 코어로',
+    titleEn: 'Moving from proxy translation to a Rust core',
     descriptionKo:
-      '새로운 다섯 명과 Java 서버를 시작했습니다. 이때의 멤버들이 훗날 Stime 161에 합류했고, 초기에는 지인만 초대하는 폐쇄적인 운영 방식을 택했습니다.',
+      '기존 외부 프록시·번역 레이어 운용 과정에서 드러난 지연과 유지보수 한계를 바탕으로, Geyser 없는 자체 프로토콜과 Rust 기반 서버 코어 설계로 방향을 전환했습니다.',
     descriptionEn:
-      'A new Java server started with five players. Many of those early members later joined Stime 161, while the server itself remained deliberately closed to friends and invited guests.',
-    pointsKo: ['새로운 5인 구성', '초기 멤버 다수 합류', '지인 중심의 폐쇄적 운영'],
-    pointsEn: ['A new group of five', 'Many early members joined later', 'A private, invite-only community'],
-  },
-  {
-    year: '2024.08',
-    labelKo: 'Stime 161',
-    labelEn: 'Stime 161',
-    titleKo: '첫 번째 이름을 얻었습니다',
-    titleEn: 'The project found its first name',
-    descriptionKo:
-      '당시 운영하던 스튜디오 이름 Stime과 2023년 서버 IP의 일부였던 161을 합쳐 Stime 161이 출범했습니다. Fabric과 DS718+를 유지한 Java 전용 서버였고, 처음으로 면접을 통해 새로운 플레이어를 받기 시작했습니다.',
-    descriptionEn:
-      'Stime 161 combined the name of the studio we were running with “161”, part of the 2024 server address. It remained a Java-only Fabric server on the DS718+, but introduced interviews for new players.',
-    pointsKo: ['Stime + IP 일부 161', 'Fabric 기반 Java 서버', '면접을 통한 멤버 합류'],
-    pointsEn: ['Stime + “161” from the old address', 'Fabric-based Java server', 'Interviews for new members'],
-  },
-  {
-    year: '2026.03',
-    labelKo: 'Stime Networks',
-    labelEn: 'Stime Networks',
-    titleKo: '닫힌 서버에서 열린 네트워크로',
-    titleEn: 'From a closed server to an open network',
-    descriptionKo:
-      '더 개방적인 운영을 위해 Stime Networks로 이름을 바꾸고, Paper 서버에 Geyser를 더해 Bedrock 동시접속을 처음 지원했습니다. DS718+에서 HP i7 시스템으로 이전해 성능도 높였지만, 초기 Geyser 연결은 자주 끊겨 안정성이라는 과제를 남겼습니다.',
-    descriptionEn:
-      'The name became Stime Networks to mark a more open way of operating. Paper and Geyser enabled our first Java–Bedrock crossplay, while a move from the DS718+ to an HP i7 system improved performance. Early Geyser connections, however, still challenged stability.',
-    pointsKo: ['Paper + Geyser 도입', '최초의 Java·Bedrock 동시접속', 'HP i7 시스템으로 이전'],
-    pointsEn: ['Paper + Geyser introduced', 'First Java–Bedrock crossplay', 'Upgraded to an HP i7 system'],
-  },
-  {
-    year: '2026.08',
-    labelKo: 'StimeMC',
-    labelEn: 'StimeMC',
-    titleKo: '더 오래, 더 많은 플레이를 위해',
-    titleEn: 'Built for longer, richer play',
-    descriptionKo:
-      '오리지널 Stime과 Minecraft의 MC를 합쳐 StimeMC가 출범했습니다. Fabric 서버에 ViaProxy를 연결하고 다양한 서버사이드 모드를 도입해 콘텐츠가 쉽게 고갈되지 않도록 했습니다. ViaProxy 전환으로 Java·Bedrock 동시접속의 안정성을 높이고, 더 개방적인 커뮤니티를 만들어가고 있습니다.',
-    descriptionEn:
-      'StimeMC combines the original Stime identity with Minecraft’s “MC”. ViaProxy now fronts a Fabric server filled with server-side mods, creating a world with more room to keep discovering. The new connection layer brings a much more stable crossplay experience as the community opens further.',
-    pointsKo: ['Fabric + ViaProxy 구조', '확장되는 서버사이드 콘텐츠', '안정적인 Java·Bedrock 접속'],
-    pointsEn: ['Fabric + ViaProxy architecture', 'Growing server-side content', 'Stable Java–Bedrock access'],
+      'Learning from the latency and maintenance limits of external proxy translation stacks, StimeMC shifted toward a Rust server core with an in-house crossplay protocol.',
+    pointsKo: ['외부 브리지 의존 제거 방향', 'Rust 기반 서버 코어 전환'],
+    pointsEn: ['Removing external bridge dependency', 'Transitioning to a Rust server core'],
   },
 ];
 
@@ -86,24 +47,24 @@ export const serverProfile = {
   modScope: 'server-side',
   clientModRequired: false,
   accessModel: 'open',
-  kickerKo: 'Java · Bedrock · 클라이언트 모드 불필요',
-  kickerEn: 'Java · Bedrock · No client mods required',
+  kickerKo: 'Java · Bedrock · Rust 자체 프로토콜',
+  kickerEn: 'Java · Bedrock · Native Rust Protocol',
   playerPromiseKo:
-    '별도 모드 설치 없이 Java와 Bedrock이 함께하는 서버 그룹을 준비합니다. The Great War는 운영 준비 중이며 Survival은 추가 계획 중입니다.',
+    '별도 모드 설치 없이 Java와 Bedrock을 하나의 Rust 서버 코어로 연결하는 구조를 지향합니다. 현재 공개 운영 서버는 없으며 Stime Legacy(비공개 지향)와 신규 서버(운영 전)로 구성됩니다.',
   playerPromiseEn:
-    'A server group for Java and Bedrock without installing client mods. The Great War is preparing; Survival is planned for later.',
+    'Engineered around a native Rust server core that connects Java and Bedrock without installing client mods. No public server is currently live; the group comprises Stime Legacy and the pre-launch New Server.',
 };
 
 export const serverMechanismFlow = {
   root: {
-    eyebrowKo: 'VIAPROXY + GEYSER',
-    eyebrowEn: 'VIAPROXY + GEYSER',
-    titleKo: '한 번의 접속, 하나의 월드',
-    titleEn: 'One connection, one shared world',
+    eyebrowKo: 'RUST CORE + CUSTOM PROTOCOL',
+    eyebrowEn: 'RUST CORE + CUSTOM PROTOCOL',
+    titleKo: '외부 브리지 없는 네이티브 통합 코어',
+    titleEn: 'One native Rust core, without external bridges',
     descriptionKo:
-      'StimeMC는 ViaProxy 위에서 Geyser를 실행해 Java와 Bedrock 접속을 하나의 Java 서버로 이어줍니다.',
+      'StimeMC는 ViaProxy·Geyser 같은 중간 번역 프록시 대신 Rust 서버 코어 내부의 자체 프로토콜 구현으로 Java와 Bedrock을 직접 처리합니다.',
     descriptionEn:
-      'StimeMC runs Geyser on ViaProxy to connect Java and Bedrock players to one Java server.',
+      'Instead of external translation proxies like ViaProxy and Geyser, StimeMC handles Java and Bedrock packets directly inside a Rust server core via an in-house protocol.',
   },
   nodes: [
     {
@@ -111,80 +72,79 @@ export const serverMechanismFlow = {
       index: '01',
       eyebrowKo: 'JAVA EDITION',
       eyebrowEn: 'JAVA EDITION',
-      titleKo: 'Java 플레이어는 평소처럼 접속합니다',
-      titleEn: 'Java players connect as usual',
+      titleKo: 'Java 클라이언트가 코어로 직접 진입합니다',
+      titleEn: 'Java clients connect directly to the core',
       descriptionKo:
-        'PC Java 클라이언트의 연결은 ViaProxy를 거쳐 StimeMC의 Java 1.21.1 서버로 전달됩니다.',
+        'PC Java 클라이언트의 TCP 연결은 별도 중계 프록시를 거치지 않고 Rust 서버 코어의 프로토콜 수신기로 바로 전달됩니다.',
       descriptionEn:
-        'A PC Java client passes through ViaProxy and reaches StimeMC’s Java 1.21.1 server.',
-      pointsKo: ['PC 멀티플레이에서 서버 추가', '접속 버전 1.21.1', '관리자에게 받은 서버 주소 사용'],
-      pointsEn: ['Add a server from PC Multiplayer', 'Use version 1.21.1', 'Use the server address provided by an admin'],
+        'PC Java TCP connections enter the Rust core’s protocol listener directly without passing through a separate relay proxy.',
+      pointsKo: ['표준 Java 클라이언트 그대로 사용', '중간 프록시 홉 제거', '클라이언트 모드 설치 불필요'],
+      pointsEn: ['Standard Java client supported', 'No intermediate proxy hop', 'Zero client mods required'],
     },
     {
       id: 'bedrock',
       index: '02',
       eyebrowKo: 'BEDROCK EDITION',
       eyebrowEn: 'BEDROCK EDITION',
-      titleKo: 'Bedrock 접속은 Geyser로 들어옵니다',
-      titleEn: 'Bedrock connections enter through Geyser',
+      titleKo: 'Bedrock 연결도 Geyser 없이 직접 처리합니다',
+      titleEn: 'Bedrock enters directly without Geyser',
       descriptionKo:
-        '모바일·Windows·콘솔의 Bedrock 연결은 UDP로 ViaProxy에 도착하고, Geyser가 Java 서버가 이해할 수 있는 흐름으로 바꿉니다.',
+        '모바일·Windows·콘솔의 Bedrock UDP 연결은 Geyser 같은 외부 번역 서버를 거치지 않고 자체 구현된 프로토콜 계층에서 바로 해석됩니다.',
       descriptionEn:
-        'Bedrock connections from mobile, Windows, or consoles arrive at ViaProxy over UDP, then Geyser translates the flow for the Java server.',
-      pointsKo: ['Bedrock 서버 추가 화면에서 주소와 포트 입력', '클라이언트에 별도 모드 설치 불필요', 'Java 플레이어와 같은 월드에서 플레이'],
-      pointsEn: ['Enter the address and port in Add Server', 'No client-side mod installation', 'Play in the same world as Java players'],
+        'Bedrock UDP streams from mobile, Windows, or consoles are decoded directly by StimeMC’s in-house protocol layer—no external Geyser bridge needed.',
+      pointsKo: ['외부 Geyser 브리지 미사용', 'UDP 패킷을 코어 내부에서 직접 파싱', '별도 런처나 애드온 설치 불필요'],
+      pointsEn: ['No external Geyser bridge', 'UDP packets parsed inside the core', 'No extra launcher or add-ons'],
     },
     {
-      id: 'viaproxy',
+      id: 'protocol',
       index: '03',
-      eyebrowKo: 'THE PROXY LAYER',
-      eyebrowEn: 'THE PROXY LAYER',
-      titleKo: 'ViaProxy가 앞단에서 연결을 정리합니다',
-      titleEn: 'ViaProxy organizes the connection at the edge',
+      eyebrowKo: 'CUSTOM PROTOCOL',
+      eyebrowEn: 'CUSTOM PROTOCOL',
+      titleKo: '자체 프로토콜로 두 에디션을 단일 상태로 동기화합니다',
+      titleEn: 'An in-house protocol synchronizes both editions',
       descriptionKo:
-        'ViaProxy는 플레이어와 실제 서버 사이에 서서 서로 다른 연결 버전을 중계합니다. 덕분에 StimeMC의 서버사이드 모드와 Java 1.21.1 월드는 그대로 유지됩니다.',
+        '프록시 계층에서 패킷을 이중으로 직렬화·번역하지 않고 서버 내부의 공통 월드 상태와 직접 연결해, 구조적으로 지연과 오버헤드가 줄어들도록 설계했습니다.',
       descriptionEn:
-        'ViaProxy sits between players and the backend to relay different connection versions, while StimeMC keeps its server-side mods and Java 1.21.1 world intact.',
-      pointsKo: ['플레이어 → ViaProxy → Java 서버', '서버사이드 모드는 서버에서만 작동', '접속 경로를 한 곳에서 관리'],
-      pointsEn: ['Player → ViaProxy → Java server', 'Server-side mods run on the server', 'One managed connection path'],
+        'By removing double serialization across an external proxy layer and binding both editions to one internal world state, the architecture is structured to reduce relay latency and overhead.',
+      pointsKo: ['패킷 변환 계층 단축', '이동·블록·엔티티 상태의 직접 동기화', '프록시 장애 및 병목 지점 축소'],
+      pointsEn: ['Shorter packet translation path', 'Direct sync of movement, blocks, and entities', 'Fewer proxy failure points'],
     },
     {
-      id: 'geyser',
+      id: 'rust-core',
       index: '04',
-      eyebrowKo: 'THE TRANSLATOR',
-      eyebrowEn: 'THE TRANSLATOR',
-      titleKo: 'Geyser가 두 언어를 실시간으로 번역합니다',
-      titleEn: 'Geyser translates both game languages in real time',
+      eyebrowKo: 'RUST SERVER CORE',
+      eyebrowEn: 'RUST SERVER CORE',
+      titleKo: 'Rust 네이티브 실행으로 예측 가능한 틱 유지를 지향합니다',
+      titleEn: 'Native Rust execution aims for steady tick pacing',
       descriptionKo:
-        'Geyser는 Bedrock의 데이터를 Java 서버가 이해하는 형식으로 번역하고, 서버에서 돌아오는 데이터를 다시 Bedrock에 맞춰 전달하는 브리지입니다.',
+        '서버 코어를 Rust로 구현해 JVM 가비지 컬렉션(GC)에 의한 멈춤 현상이 없으며, 메모리 사용량과 동시성 제어를 컴파일 타임에 관리합니다. 실측 벤치마크 수치는 정식 환경 검증 후 공개될 예정입니다.',
       descriptionEn:
-        'Geyser is the bridge that translates Bedrock data into a format the Java server understands, then sends the server response back to Bedrock.',
-      pointsKo: ['이동·블록·엔티티 데이터를 양방향 변환', 'Java 서버 기능을 Bedrock 플레이어에게 전달', '두 에디션의 연결 차이를 흡수'],
-      pointsEn: ['Translate movement, blocks, and entities both ways', 'Deliver Java server features to Bedrock players', 'Absorb protocol differences between editions'],
+        'Implemented in Rust, the core avoids JVM garbage-collection pauses and manages memory ownership at compile time. Measured benchmark numbers will be published once live-environment profiling is complete.',
+      pointsKo: ['GC 오버헤드 없는 네이티브 실행', '안정적 틱(TPS) 유지를 목표로 한 동시성 설계', '실측 벤치마크 수치 공개 전'],
+      pointsEn: ['Native execution free of GC pauses', 'Concurrency aimed at steady tick pacing', 'Benchmarks pending live validation'],
     },
     {
       id: 'notes',
       index: '05',
-      eyebrowKo: 'KEEP IN MIND',
-      eyebrowEn: 'KEEP IN MIND',
-      titleKo: '같아도, 아주 조금 다를 수 있습니다',
-      titleEn: 'The world is shared, but a few details can differ',
+      eyebrowKo: 'HONEST DISCLOSURE',
+      eyebrowEn: 'HONEST DISCLOSURE',
+      titleKo: '미공개 항목과 에디션 차이를 투명하게 안내합니다',
+      titleEn: 'Transparent status and edition notes',
       descriptionKo:
-        '전투·레드스톤·리소스팩처럼 에디션 고유 동작은 다르게 보일 수 있습니다. Bedrock 접속은 UDP 포트를 사용하므로 안내받은 포트 정보를 정확히 입력해 주세요.',
+        '신규 서버의 세부 버전, 출시 일정, 실측 성능 수치는 확정 전까지 임의로 작성하지 않습니다. 에디션 간 고유 동작 차이는 자체 프로토콜 계층에서 지속적으로 정합성을 맞춰 나갑니다.',
       descriptionEn:
-        'Edition-specific behavior such as combat, redstone, and resource packs can look different. Bedrock uses a UDP port, so enter the port supplied with your connection details.',
-      pointsKo: ['문제가 보이면 먼저 공식 제한 사항 확인', 'Bedrock 주소와 포트는 한 쌍으로 입력', '필요할 때 관리자에게 문의'],
-      pointsEn: ['Check the official limitations first', 'Enter the Bedrock address and port together', 'Contact an admin when you still need help'],
-      href: 'https://geysermc.org/wiki/geyser/current-limitations/',
+        'Unconfirmed server versions, launch dates, and benchmark figures are never fabricated. Edition-specific gameplay differences continue to be refined within our protocol layer.',
+      pointsKo: ['확정 전 버전·일정·벤치마크 미공개 원칙', '자체 프로토콜 호환성 지속 검증', '문의 사항은 1:1 지원 채널로 접수'],
+      pointsEn: ['Unconfirmed versions, dates, and metrics stay unpublished', 'Ongoing protocol compatibility checks', 'Questions handled via 1:1 support'],
     },
   ],
 };
 
 export const joinConnectionGuide = {
   javaKo:
-    '• 접속 버전: 1.21.1 버전\n\nPC 마인크래프트를 실행한 뒤 [멀티플레이] -> [서버 추가] 메뉴로 이동하여 부여받은 서버 주소를 등록하고 접속해 주세요.',
+    '• 현재 공개 접속 가능한 서버가 없습니다.\n\nStime Legacy는 비공개 지향 커뮤니티 서버이며, 신규 서버는 운영 전(???) 상태입니다. 추후 공개 서버가 가동되면 확정 버전과 접속 주소가 이 영역에 표시됩니다.',
   javaEn:
-    '• Connection Version: 1.21.1\n\nLaunch your Java Minecraft client, go to [Multiplayer] -> [Add Server], input the server address provided by an admin, and connect.',
+    '• No public server is currently open.\n\nStime Legacy is a private-leaning community space, and the New Server is pre-launch (???). Confirmed versions and addresses will be listed here when a public server opens.',
 };
 
 export const serverGroupSlots = [
@@ -194,14 +154,16 @@ export const serverGroupSlots = [
     slug: 'stime-legacy',
     href: '/stime-legacy',
     name: 'Stime Legacy',
-    classificationKo: '기존 StimeMC 서버 분류',
-    classificationEn: 'LEGACY SERVER CLASSIFICATION',
-    statusKo: '콘텐츠 슬롯 준비됨',
-    statusEn: 'Slot reserved',
+    classificationKo: '보존 · 비공개 지향 커뮤니티',
+    classificationEn: 'ARCHIVE · PRIVATE-LEANING',
+    statusKo: '비공개 지향 · 공개 접속 미운영',
+    statusEn: 'Private-leaning · Not open to public',
+    summaryKo: '기존 StimeMC 월드의 맥락과 커뮤니티 기록을 차분히 보존하는 레거시 서버입니다. 공개 참여나 신규 모집을 강조하지 않습니다.',
+    summaryEn: 'A legacy server quietly preserving the continuity and records of earlier StimeMC worlds, operated closer to a private community space.',
     sections: [
-      { id: 'overview', labelKo: '서버 소개', labelEn: 'Overview', stateKo: '작성 예정 슬롯', stateEn: 'Content slot pending' },
-      { id: 'rules', labelKo: '운영 규칙', labelEn: 'Rules', stateKo: '개별 경로 분리 슬롯', stateEn: 'Dedicated route slot' },
-      { id: 'connection', labelKo: '접속 방법', labelEn: 'Connection', stateKo: '정보 기입 전 슬롯', stateEn: 'Details not yet published' },
+      { id: 'overview', labelKo: '성격 · 보존', labelEn: 'Nature & Preservation', stateKo: '기존 커뮤니티 중심 · 기록 보존', stateEn: 'Existing community · Record preservation' },
+      { id: 'rules', labelKo: '운영 방향', labelEn: 'Operation Model', stateKo: '비공개 서버에 가까운 절제된 운영', stateEn: 'Restrained, private-leaning operation' },
+      { id: 'connection', labelKo: '공개 접속', labelEn: 'Public Access', stateKo: '상시 공개 모집 미진행', stateEn: 'Not open for public recruitment' },
     ],
   },
   {
@@ -209,17 +171,19 @@ export const serverGroupSlots = [
     index: '02',
     slug: 'new-server',
     href: '/new-server',
-    nameKo: '신규 산하 서버',
-    nameEn: 'New Affiliated Server',
+    nameKo: '신규 서버',
+    nameEn: 'New Server',
     name: 'New Server',
-    classificationKo: '독립 브랜드 · 독립 운영 체계',
-    classificationEn: 'INDEPENDENT BRAND & OPERATIONS',
-    statusKo: '확정 전 슬롯',
-    statusEn: 'Unannounced slot',
+    classificationKo: '운영 전 · ???',
+    classificationEn: 'PRE-LAUNCH · ???',
+    statusKo: '???',
+    statusEn: '???',
+    summaryKo: '???',
+    summaryEn: '???',
     sections: [
-      { id: 'overview', labelKo: '브랜드 · 소개', labelEn: 'Brand & Overview', stateKo: '확정 후 공개 슬롯', stateEn: 'To be announced' },
-      { id: 'rules', labelKo: '독립 규칙', labelEn: 'Independent Rules', stateKo: '개별 경로 분리 슬롯', stateEn: 'Dedicated route slot' },
-      { id: 'connection', labelKo: '접속 방법', labelEn: 'Connection', stateKo: '확정 전 미공개', stateEn: 'Details not yet confirmed' },
+      { id: 'overview', labelKo: '소개 · 콘셉트', labelEn: 'Overview & Concept', stateKo: '???', stateEn: '???' },
+      { id: 'rules', labelKo: '운영 규칙', labelEn: 'Rules', stateKo: '???', stateEn: '???' },
+      { id: 'connection', labelKo: '접속 정보 · 일정', labelEn: 'Connection & Schedule', stateKo: '???', stateEn: '???' },
     ],
   },
 ];
@@ -233,9 +197,7 @@ export const navigationGroups = [
     links: [
       { href: '/servers', labelKo: '서버 그룹 전체', labelEn: 'All Servers' },
       { href: '/stime-legacy', labelKo: 'Stime Legacy', labelEn: 'Stime Legacy' },
-      { href: '/new-server', labelKo: '신규 산하 서버', labelEn: 'New Server' },
-      { href: '/servers/the-great-war', labelKo: 'THE GREAT WAR', labelEn: 'THE GREAT WAR' },
-      { href: '/servers/survival', labelKo: 'SURVIVAL · 계획 중', labelEn: 'SURVIVAL · Planned' },
+      { href: '/new-server', labelKo: '신규 서버 · ???', labelEn: 'New Server · ???' },
     ],
   },
   {
@@ -261,13 +223,13 @@ export const navigationGroups = [
   },
   {
     id: 'about',
-    labelKo: '소개',
-    labelEn: 'About',
-    href: '/history',
+    labelKo: '아키텍처',
+    labelEn: 'Architecture',
+    href: '/server-mechanism',
     links: [
       { href: '/', labelKo: 'StimeMC', labelEn: 'StimeMC' },
-      { href: '/server-mechanism', labelKo: '서버 메커니즘', labelEn: 'Server Mechanism' },
-      { href: '/history', labelKo: '서버의 역사', labelEn: 'History' },
+      { href: '/server-mechanism', labelKo: 'Rust 서버 메커니즘', labelEn: 'Rust Architecture' },
+      { href: '/history', labelKo: '운영 기록', labelEn: 'History' },
     ],
   },
   {

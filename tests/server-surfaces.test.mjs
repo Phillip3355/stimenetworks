@@ -83,12 +83,12 @@ for (const [name, state] of [['preparing', { lifecycle: 'current', status: 'prep
 
 test('related server and policy labels reflect active registry status without publishing dedicated rules', () => {
   for (const surface of surfaces) {
-    const markup = render(`app/components/${surface}.tsx`, launched, { scope: 'survival', props: surface === 'PolicyScope' ? { kind: 'rules' } : {} });
+    const markup = render(`app/components/${surface}.tsx`, launched, { scope: 'new-server', props: surface === 'PolicyScope' ? { kind: 'rules' } : {} });
     assert.match(markup, /ACTIVE|Active/);
     assert.doesNotMatch(markup, /PREPARING|Preparing|planned direction|world in preparation/);
     if (surface === 'PolicyScope') assert.match(markup, /Dedicated server rules have not been published/);
   }
-  const recovery = render('app/components/PolicyScope.tsx', launched, { scope: 'survival', props: { kind: 'recovery' } });
+  const recovery = render('app/components/PolicyScope.tsx', launched, { scope: 'new-server', props: { kind: 'recovery' } });
   assert.match(recovery, /CURRENT \/ ACTIVE/);
   assert.match(recovery, /Dedicated recovery policies have not been published/);
 });
@@ -97,7 +97,7 @@ test('server route metadata follows a registry launch instead of claiming prepar
   for (const file of ['app/servers/survival/page.tsx', 'app/servers/the-great-war/page.tsx', 'app/servers/page.tsx', 'app/join/layout.tsx']) {
     const metadata = render(file, launched, { metadata: true });
     assert.doesNotMatch(JSON.stringify(metadata), /Coming later|계획|준비|미공개|미정/);
-    assert.match(JSON.stringify(metadata), /SURVIVAL|공개된 야생/);
+    assert.match(JSON.stringify(metadata), /New Server|신규 서버|SURVIVAL|공개된 야생/);
   }
 });
 

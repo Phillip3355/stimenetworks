@@ -30,8 +30,8 @@ export default function Hero() {
             </h1>
             <p className={styles.subtitle}>
               {t(
-                '별도의 클라이언트 모드 설치 없이 Java와 Bedrock이 함께 연결되는 StimeMC 마인크래프트 서버 그룹입니다. 독립된 세계와 검증된 서버 기술을 하나의 정체성 아래 운영합니다.',
-                'StimeMC is a Minecraft server group connecting Java and Bedrock players without client mods—operating independent worlds under one engineered network.',
+                'Geyser 같은 외부 브리지 없이 Rust 서버 코어와 자체 프로토콜로 Java와 Bedrock을 직접 연결하는 StimeMC입니다. 비공개 지향의 Stime Legacy와 운영 전 신규 서버로 구성됩니다.',
+                'StimeMC connects Java and Bedrock directly through a native Rust server core and custom protocol—no external Geyser bridge. Organized around Stime Legacy and an upcoming New Server.',
               )}
             </p>
             <div className={styles.actions}>

@@ -12,13 +12,13 @@ const destinations = [
   { href: '/rules', ko: '서버 규칙', en: 'Rules', group: 'GUIDE' },
   { href: '/recovery-guidelines', ko: '복구 가이드', en: 'Recovery', group: 'GUIDE' },
   { href: '/support', ko: '1:1 문의', en: 'Support', group: 'GUIDE' },
-  { href: '/servers', ko: '서버 그룹 전체', en: 'Server group', group: 'STIMEMC' },
+  { href: '/servers', ko: '서버 구성 전체', en: 'Server structure', group: 'STIMEMC' },
   { href: '/stime-legacy', ko: 'Stime Legacy', en: 'Stime Legacy', group: 'STIMEMC' },
-  { href: '/new-server', ko: '신규 산하 서버', en: 'New Server', group: 'STIMEMC' },
+  { href: '/new-server', ko: '신규 서버 · ???', en: 'New Server · ???', group: 'STIMEMC' },
   { href: '/news', ko: 'StimeMC 소식', en: 'News', group: 'STIMEMC' },
   { href: '/updates', ko: '홈페이지 업데이트', en: 'Website updates', group: 'STIMEMC' },
-  { href: '/server-mechanism', ko: '서버 메커니즘', en: 'Technology', group: 'STIMEMC' },
-  { href: '/history', ko: '서버의 역사', en: 'History', group: 'STIMEMC' },
+  { href: '/server-mechanism', ko: 'Rust 서버 아키텍처', en: 'Rust Architecture', group: 'STIMEMC' },
+  { href: '/history', ko: '운영 기록', en: 'History', group: 'STIMEMC' },
 ];
 export type TocItem = { id: string; labelKo: string; labelEn: string };
 

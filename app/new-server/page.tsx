@@ -5,8 +5,8 @@ import { serverGroupSlots } from '../shared/siteContent.mjs';
 const newServerSlot = serverGroupSlots.find((slot) => slot.id === 'new-server')!;
 
 export const metadata: Metadata = {
-  title: '신규 산하 서버',
-  description: '독립적인 브랜드와 운영 체계를 갖춘 StimeMC 신규 산하 서버 개별 페이지 슬롯입니다.',
+  title: '신규 서버 · ???',
+  description: '운영 전 단계의 StimeMC 신규 서버 페이지입니다. 확정 전 세부 정보는 ???로 유지됩니다.',
 };
 
 export default function NewServerPage() {
