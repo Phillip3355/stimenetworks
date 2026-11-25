@@ -59,7 +59,7 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
           </nav>
 
           <p className={styles.eyebrow}>
-            {slot.index} / {t(slot.classificationKo, slot.classificationEn)}
+            {t(slot.classificationKo, slot.classificationEn)}
           </p>
           <h1>{displayName}</h1>
           <p className={styles.state}>{t(slot.statusKo, slot.statusEn)}</p>
@@ -88,7 +88,7 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
           </nav>
 
           <div>
-            {slot.sections.map((section, idx) => (
+            {slot.sections.map((section) => (
               <section
                 key={section.id}
                 id={`slot-${section.id}`}
@@ -96,7 +96,7 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
                 className={styles.section}
                 aria-labelledby={`slot-heading-${section.id}`}
               >
-                <p className={styles.eyebrow}>0{idx + 1} / {t(section.labelKo, section.labelEn)}</p>
+                <p className={styles.eyebrow}>STIMEMC / {section.id.toUpperCase()}</p>
                 <h2 id={`slot-heading-${section.id}`}>{t(section.labelKo, section.labelEn)}</h2>
                 <div className={styles.slotPlaceholderBox}>
                   <span className={styles.slotPlaceholderState}>{t(section.stateKo, section.stateEn)}</span>
@@ -121,7 +121,7 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
             ))}
 
             <section data-scroll-reveal className={styles.section} aria-labelledby="slot-related-title">
-              <p className={styles.eyebrow}>04 / STIMEMC GROUP</p>
+              <p className={styles.eyebrow}>STIMEMC GROUP</p>
               <h2 id="slot-related-title">{t('공통 안내 및 지원', 'Shared guidance & support')}</h2>
               <p>
                 {t(

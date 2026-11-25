@@ -4,6 +4,8 @@ import test from 'node:test';
 import {
   ASCII_CHARSETS,
   ASCII_PRESETS,
+  HERO_MORPH_SEQUENCE,
+  ROTATION_PERIOD_SECONDS,
   SCENE_COUNT,
   computeAdaptiveGrid,
   computeMorphPhase,
@@ -34,16 +36,16 @@ test('ASCII adaptive grid scales cleanly for desktop, tablet, mobile, and steppe
   assert.ok(throttled.dpr <= 1.25);
 });
 
-test('ASCII morph schedule holds forms calmly and dissolves smoothly between scenes', () => {
+test('ASCII morph schedule starts on blocks, prioritizes MC shapes, and avoids speed double-scaling', async () => {
   const hold = computeMorphPhase(1.0, 'hero-morph', 0);
-  assert.equal(hold.fromScene, 0);
-  assert.equal(hold.toScene, 1);
+  assert.equal(hold.fromScene, getSceneIndex('blocks'));
+  assert.equal(hold.toScene, getSceneIndex('voxel'));
   assert.equal(hold.blend, 0);
   assert.equal(hold.dissolve, 0);
 
   const midMorph = computeMorphPhase(7.5 * 0.82, 'hero-morph', 0);
-  assert.equal(midMorph.fromScene, 0);
-  assert.equal(midMorph.toScene, 1);
+  assert.equal(midMorph.fromScene, getSceneIndex('blocks'));
+  assert.equal(midMorph.toScene, getSceneIndex('voxel'));
   assert.ok(midMorph.blend > 0.3 && midMorph.blend < 0.7);
   assert.ok(midMorph.dissolve > 0.8);
 
@@ -54,8 +56,23 @@ test('ASCII morph schedule holds forms calmly and dissolves smoothly between sce
   assert.deepEqual(locked, { fromScene: getSceneIndex('voxel'), toScene: getSceneIndex('voxel'), blend: 0, dissolve: 0 });
   assert.equal(SCENE_COUNT, 6);
   assert.equal(getSceneIndex('blocks'), 5);
+  assert.equal(HERO_MORPH_SEQUENCE[0], getSceneIndex('blocks'));
+  const mcCount = HERO_MORPH_SEQUENCE.filter((idx) => idx === getSceneIndex('blocks') || idx === getSceneIndex('voxel')).length;
+  assert.ok(mcCount / HERO_MORPH_SEQUENCE.length >= 0.5, 'MC scenes must make up at least 50% of hero morph sequence');
+  assert.equal(ROTATION_PERIOD_SECONDS, 22.0);
+  for (const preset of Object.values(ASCII_PRESETS)) {
+    assert.equal(preset.speed, 1.0, 'Preset speed must stay 1.0 so ROTATION_PERIOD_SECONDS is not double-scaled');
+  }
   assert.equal(safeZoneIndex('left'), 1);
   assert.ok(ASCII_CHARSETS.sculptural.length >= 10);
+
+  const [shaderSource, canvas2dSource] = await Promise.all([
+    readFile(new URL('../app/components/ascii/asciiShaders.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../app/components/ascii/asciiCanvas2D.mjs', import.meta.url), 'utf8'),
+  ]);
+  assert.match(shaderSource, /sdfHeroPersistentBlocks/);
+  assert.match(shaderSource, /u_heroBlocks/);
+  assert.match(canvas2dSource, /hasHeroBlocks/);
 });
 
 test('homepage Servers section defines exactly two slots (Legacy + New Server ???) with dedicated routes', async () => {
@@ -88,4 +105,53 @@ test('homepage Servers section defines exactly two slots (Legacy + New Server ??
   assert.match(homeSource, /<HomeTechnology \/>/);
   assert.match(homeSource, /<HomeAbout \/>/);
   assert.match(homeSource, /<HomeNews \{\.\.\.news\} \/>/);
+});
+
+test('semantic HTML, section numbering prohibition, and legacy copy/CSS cleanup hold', async () => {
+  const [
+    homeAboutSource,
+    historySource,
+    slotPageSource,
+    serverDetailSource,
+    serverWorldsSource,
+    connectionGuideSource,
+    policyScopeSource,
+    joinSource,
+    rulesSource,
+    recoverySource,
+    mechanismSource,
+    mechanismCss,
+  ] = await Promise.all([
+    readFile(new URL('../app/components/HomeAbout.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/history/page.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/components/ServerSlotPage.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/components/ServerDetail.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/components/ServerWorlds.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/components/ConnectionGuide.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/components/PolicyScope.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/join/page.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/rules/page.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/recovery-guidelines/page.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/server-mechanism/page.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('../app/styles/server-mechanism.module.css', import.meta.url), 'utf8'),
+  ]);
+
+  assert.doesNotMatch(homeAboutSource, /<time>/);
+  assert.doesNotMatch(historySource, /<time dateTime=\{slug\}>/);
+  for (const src of [
+    homeAboutSource,
+    slotPageSource,
+    serverDetailSource,
+    serverWorldsSource,
+    connectionGuideSource,
+    policyScopeSource,
+    joinSource,
+    rulesSource,
+    recoverySource,
+    mechanismSource,
+  ]) {
+    assert.doesNotMatch(src, /(?:01|02|03|04)\s*\/|0\{idx \+ 1\}|0\{index \+ 1\}|\{slot\.index\}|\{node\.index\}/);
+  }
+  assert.doesNotMatch(joinSource, /오픈채팅방|KakaoTalk Open Chat/);
+  assert.doesNotMatch(mechanismCss, /font-weight:\s*(?:6\d\d|7\d\d)|backdrop-filter:\s*blur\(|#83ffb3|rgba\(131,\s*255,\s*179/);
 });

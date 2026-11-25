@@ -18,7 +18,7 @@ export default function RulesPage() {
       <section data-scroll-reveal id="published-rules" className={styles.sectionCanvas}>
         <div className={styles.sectionContent}>
           <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>02 / {t('함께 플레이하기', 'Playing together')}</p>
+            <p className={styles.eyebrow}>{t('함께 플레이하기', 'Playing together')}</p>
             <h2 className={styles.sectionHeading}>{t('규칙을 선택해 자세히 살펴보세요', 'Choose a Rule to Explore')}</h2>
           </div>
 
@@ -29,7 +29,7 @@ export default function RulesPage() {
       <section data-scroll-reveal id="reporting" className={styles.sectionCanvas}>
         <div className={styles.sectionContent}>
           <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>03 / {t('신고 방법', 'How to report')}</p>
+            <p className={styles.eyebrow}>{t('신고 방법', 'How to report')}</p>
             <h2 className={styles.sectionHeading}>{t('규칙 위반 신고 및 처벌 절차', 'Reporting Violations & Enforcement Process')}</h2>
           </div>
 

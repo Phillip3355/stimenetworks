@@ -30,7 +30,7 @@ export default function ConnectionGuide() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const group = getServerGroupPresentation();
   return <section id="connection-status" className={styles.container}>
-    <div className={styles.sectionIntro}><p className={styles.eyebrow}>01 / SERVER STATUS</p><h2>{t(group.hasActive ? '먼저 서버 현황을 확인하세요' : '현재 공개 서버 운영 상태', 'Current server status')}</h2><p>{t('Java × Bedrock · Rust 자체 프로토콜은 외부 브리지 없이 서버 코어에서 직접 처리되는 크로스플레이 방향입니다.', 'Java × Bedrock · In-house Rust protocol is the native crossplay direction handled directly inside the server core without external bridges.')}</p></div>
+    <div className={styles.sectionIntro}><p className={styles.eyebrow}>SERVER STATUS</p><h2>{t(group.hasActive ? '먼저 서버 현황을 확인하세요' : '현재 공개 서버 운영 상태', 'Current server status')}</h2><p>{t('Java × Bedrock · Rust 자체 프로토콜은 외부 브리지 없이 서버 코어에서 직접 처리되는 크로스플레이 방향입니다.', 'Java × Bedrock · In-house Rust protocol is the native crossplay direction handled directly inside the server core without external bridges.')}</p></div>
     <div className={styles.tabs} role="tablist" aria-label={t('Minecraft 에디션', 'Minecraft edition')}>
       {(['Java', 'Bedrock'] as Edition[]).map((value, index) => <button key={value} ref={element => { tabs.current[index] = element; }} id={`edition-${value}`} type="button" role="tab" aria-selected={edition === value} aria-controls="edition-panel" tabIndex={edition === value ? 0 : -1} onClick={() => setEdition(value)} onKeyDown={event => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;

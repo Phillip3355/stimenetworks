@@ -20,7 +20,7 @@ export default function HistoryPage() {
           const slug = entry.year.replace(/[^0-9a-zA-Z]+/g, '-');
           return (
           <section data-scroll-reveal key={entry.year} id={`history-${slug}`} className={styles.chapter} aria-labelledby={`title-${slug}`}>
-            <div className={styles.chapterMeta}><time dateTime={slug}>{entry.year}</time><span>{isKorean ? entry.labelKo : entry.labelEn}</span></div>
+            <div className={styles.chapterMeta}><span className={styles.chapterYear}>{entry.year}</span><span>{isKorean ? entry.labelKo : entry.labelEn}</span></div>
             <h2 id={`title-${slug}`}>{isKorean ? entry.titleKo : entry.titleEn}</h2>
             <p>{isKorean ? entry.descriptionKo : entry.descriptionEn}</p>
             <ul className={styles.facts}>{(isKorean ? entry.pointsKo : entry.pointsEn).map((point) => <li key={point}>{point}</li>)}</ul>

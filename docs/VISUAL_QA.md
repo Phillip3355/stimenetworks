@@ -20,7 +20,7 @@ Evidence Directory: `docs/verification/mercury2-reconstruction/`
 | Closing dark section background | `#1A1918` (`rgb(26, 25, 24)`) | `rgb(26, 25, 24)` | Exact match | PASS |
 | Footer background | `#000000` (`rgb(0, 0, 0)`) | `rgb(0, 0, 0)` | Exact match | PASS |
 | Technical & editorial card radius | `0px` (sharp corners) | `0px` | `0px` (≤ 2px) | PASS |
-| ASCII rotation / hold / morph timings | `40s` / `~8s` / `~4s` | `40.0s` / `8.8s` / `4.2s` | `0%` / `+10%` / `+5%` (≤ 10%) | PASS |
+| ASCII rotation / hold / morph timings | `22.0s` / `4.8s` / `2.7s` (tuned 1:1 wall-clock motion) | `22.0s` / `4.8s` / `2.7s` (`speed: 1.0`) | `0%` (exact) | PASS |
 | Hover transition duration | `180ms` | `180ms` | `0%` | PASS |
 | Console / runtime errors | `0` | `0` | Exact match | PASS |
 
@@ -62,8 +62,8 @@ All audited subpages rendered with `0` horizontal overflow at both `1440px` and 
 ## 5. Summary of Remaining Documented Differences from Historical Reference
 
 1. **Display Typeface**: Locally hosted `Inter` (weight `400`) is used as the controlled fallback for proprietary `KMR Apparat Book` (weight `375`) per Section 5.1 licensing rules.
-2. **Stime Networks Brand, Bilingual Content & Truthful Registry**: All copy, routes, server group slots (`Stime Legacy`, `New Affiliated Server`), server statuses (`THE GREAT WAR` preparing, `SURVIVAL` planned), crossplay documentation, and live support/report workflows reflect authentic Stime Networks / StimeMC content in Korean (`ko`) and English (`en`).
-3. **Original Real-Time Morphing ASCII System**: Replaces Inception Labs' proprietary graphics with an independent WebGL2/Canvas 2D raymarched SDF ASCII renderer featuring continuous 40s spatial rotation and smooth geometric morphing across 5 Stime sculptural forms.
+2. **Stime Networks Brand, Bilingual Content & Truthful Registry**: All copy, routes, server group slots (`Stime Legacy` private-leaning, `New Server` pre-launch `???`), Rust native core & custom protocol architecture documentation, and live support/report workflows reflect authentic Stime Networks / StimeMC content in Korean (`ko`) and English (`en`).
+3. **Original Real-Time Morphing ASCII System**: Replaces Inception Labs' proprietary graphics with an independent WebGL2/Canvas 2D raymarched SDF ASCII renderer featuring continuous `22.0s` spatial rotation (`1.0x` wall-clock pacing) and smooth geometric morphing across 6 Stime computational forms (including `voxel` and `blocks`, with the hero starting on `blocks` alongside persistent peripheral voxel clusters).
 4. **Omitted Reference-Specific Marketing Widgets**: Per Sections 8.2 & 13, Inception's top launch promo bar, interactive AI chat prompt box, partner logo marquee, and synthetic LLM token-per-second benchmark charts are omitted rather than fabricated.
 5. **Captured Evidence Files**:
    - `docs/verification/mercury2-reconstruction/home-hero-1440.png` (Korean desktop hero)

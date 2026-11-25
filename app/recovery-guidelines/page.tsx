@@ -8,24 +8,32 @@ import styles from '../styles/policy.module.css';
 
 const recoveryGuidelines = [
   {
+    tagKo: '아이템',
+    tagEn: 'ITEMS',
     title: '아이템 복구 기준',
     titleEn: 'Item Recovery Criteria',
     descriptionKo: '아이템 복구는 플레이어의 과실이 아닌 비정상적인 서버의 핑, 작동, 버그등에 의한 손실에 한해 검토됩니다.',
     descriptionEn: "Item recovery is considered only for losses due to abnormal server ping, operation, or bugs that are not the player's fault.",
   },
   {
+    tagKo: '월드',
+    tagEn: 'WORLD',
     title: '월드 복구 기준',
     titleEn: 'World Recovery Criteria',
     descriptionKo: '건축물등 월드에 심각한 손상이나 테러가 발생해서 복구를 원하시는 경우 최대 6시간전 백업으로 복구가 검토됩니다.',
     descriptionEn: 'World recovery may be considered for severe damage or griefing, with restoration to a backup from up to 6 hours prior.',
   },
   {
+    tagKo: '제한',
+    tagEn: 'LIMITS',
     title: '복구 제한 사항',
     titleEn: 'Recovery Limitations',
     descriptionKo: '의도적 파괴, 버그 악용, 오래된 손실, 플레이어 실수등의 경우 복구가 제한될 수 있습니다.',
     descriptionEn: 'Recovery may be limited for intentional destruction, exploit abuse, old losses, or player mistakes.',
   },
   {
+    tagKo: '녹화',
+    tagEn: 'FOOTAGE',
     title: '권장 내용',
     titleEn: 'Recommended Practices',
     descriptionKo: '리플레이나 녹화가 가능한 Medal을 설치하거나 다른 녹화 프로그램을 사용하여 플레이 영상을 기록하는 것을 권장드립니다.',
@@ -44,7 +52,7 @@ export default function RecoveryGuidelines() {
       <section data-scroll-reveal id="recovery-criteria" className={styles.sectionCanvas}>
         <div className={styles.sectionContent}>
           <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>02 / {t('복구 기준', 'Recovery criteria')}</p>
+            <p className={styles.eyebrow}>{t('복구 기준', 'Recovery criteria')}</p>
             <h2 className={styles.sectionHeading}>{t('아이템 및 월드 복구 가이드', 'Item & World Recovery Guide')}</h2>
           </div>
 
@@ -52,7 +60,7 @@ export default function RecoveryGuidelines() {
             {recoveryGuidelines.map((guideline, index) => (
               <article key={index} className={styles.timelineCard}>
                 <span className={styles.cornerSquare} />
-                <p className={styles.timelineDate}>{String(index + 1).padStart(2, '0')}</p>
+                <p className={styles.timelineDate}>{t(guideline.tagKo, guideline.tagEn)}</p>
                 <h3 className={styles.timelineTitle}>{t(guideline.title, guideline.titleEn)}</h3>
                 <p className={styles.timelineText}>
                   {language === 'ko' ? guideline.descriptionKo : guideline.descriptionEn}
@@ -66,7 +74,7 @@ export default function RecoveryGuidelines() {
       <section data-scroll-reveal id="recovery-request" className={styles.sectionCanvas}>
         <div className={styles.sectionContent}>
           <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>03 / {t('요청 방법', 'How to request')}</p>
+            <p className={styles.eyebrow}>{t('요청 방법', 'How to request')}</p>
             <h2 className={styles.sectionHeading}>{t('복구 요청 절차', 'Recovery Request Process')}</h2>
           </div>
 

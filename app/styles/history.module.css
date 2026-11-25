@@ -37,7 +37,8 @@
   font-size: 13px;
 }
 
-.chapterMeta time {
+.chapterMeta time,
+.chapterYear {
   padding: 4px 10px;
   border: 1px solid var(--m2-light-hairline-strong);
   border-radius: var(--radius-pill);

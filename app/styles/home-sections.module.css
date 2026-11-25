@@ -662,7 +662,8 @@
   color: var(--m2-light-muted);
 }
 
-.milestoneMeta time {
+.milestoneMeta time,
+.milestoneTag {
   font-family: var(--font-mono);
   color: var(--m2-teal-deep);
 }

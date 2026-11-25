@@ -29,7 +29,7 @@ export default function ServerMechanism() {
               <li data-scroll-reveal className={styles.technologyNode} key={node.id} id={`connection-${node.id}`}>
                 <article className={styles.technologyBody}>
                   <div className={styles.technologyCopy}>
-                    <p className={styles.editorialLabel}>{node.index} / {isKorean ? node.eyebrowKo : node.eyebrowEn}</p>
+                    <p className={styles.editorialLabel}>{isKorean ? node.eyebrowKo : node.eyebrowEn}</p>
                     <h3>{isKorean ? node.titleKo : node.titleEn}</h3>
                     <p>{isKorean ? node.descriptionKo : node.descriptionEn}</p>
                   </div>

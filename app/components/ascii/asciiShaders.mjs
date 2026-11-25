@@ -27,6 +27,7 @@ uniform float u_scroll;
 uniform float u_brightness;
 uniform float u_safeZone;
 uniform float u_lightMode;
+uniform float u_heroBlocks;
 uniform vec3 u_baseTint;
 uniform vec3 u_accentTint;
 uniform vec3 u_indigoTint;
@@ -188,10 +189,27 @@ float evalSceneSDF(float idx, vec3 p, float t) {
   return sdfMinecraftTotem(p, t);
 }
 
-// True geometric SDF morphing with calm 40s rotation + <=3deg pointer offset
+// Persistent peripheral Minecraft voxel blocks anchored in hero corner axes
+float sdfHeroPersistentBlocks(vec3 pos, float t) {
+  vec3 ur = pos - vec3(0.96, 0.68 + sin(t * 0.55) * 0.05, -0.15);
+  ur.xz = rot2(0.35 + t * 0.22) * ur.xz;
+  ur.xy = rot2(0.22) * ur.xy;
+  float urMain = sdRoundBox(ur, vec3(0.145), 0.022);
+  float urSub = sdRoundBox(ur - vec3(-0.18, -0.16, 0.14), vec3(0.082), 0.014);
+
+  vec3 ll = pos - vec3(-0.92, -0.66 + cos(t * 0.48) * 0.05, 0.12);
+  ll.xz = rot2(-0.42 - t * 0.18) * ll.xz;
+  ll.yz = rot2(0.28) * ll.yz;
+  float llMain = sdRoundBox(ll, vec3(0.13), 0.02);
+  float llSub = sdRoundBox(ll - vec3(0.16, 0.14, -0.12), vec3(0.074), 0.012);
+
+  return min(min(urMain, urSub), min(llMain, llSub));
+}
+
+// True geometric SDF morphing with calm 22s rotation + <=3deg pointer offset
 float mapScene(vec3 pos, float t) {
   vec3 p = pos;
-  // Smooth continuous 40-second rotation + subtle scroll orientation
+  // Smooth continuous 22-second rotation + subtle scroll orientation
   float rotY = t * ROT_SPEED + u_scroll * 0.35 + u_mouse.x * 0.052; // <= 3 deg
   float rotX = 0.24 + sin(t * ROT_SPEED * 0.5) * 0.14 + u_mouse.y * 0.052;
   p.xz = rot2(rotY) * p.xz;
@@ -203,9 +221,15 @@ float mapScene(vec3 pos, float t) {
   }
 
   float dFrom = evalSceneSDF(u_fromScene, p, t);
-  if (u_blend <= 0.001) return dFrom;
-  float dTo = evalSceneSDF(u_toScene, p, t);
-  return mix(dFrom, dTo, u_blend);
+  float d = dFrom;
+  if (u_blend > 0.001) {
+    float dTo = evalSceneSDF(u_toScene, p, t);
+    d = mix(dFrom, dTo, u_blend);
+  }
+  if (u_heroBlocks > 0.5) {
+    d = min(d, sdfHeroPersistentBlocks(pos, t));
+  }
+  return d;
 }
 
 vec3 calcNormal(vec3 p, float t) {

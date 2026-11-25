@@ -37,7 +37,7 @@ export const ASCII_PRESETS = {
     fontSize: 9,
     density: 'auto',
     brightness: 1.0,
-    speed: 1.35,
+    speed: 1.0,
     scene: 'hero-morph',
     palette: 'dark',
     accentTint: ASCII_PALETTES.dark.accentTint,
@@ -53,7 +53,7 @@ export const ASCII_PRESETS = {
     fontSize: 8.5,
     density: 'medium',
     brightness: 0.92,
-    speed: 1.2,
+    speed: 1.0,
     scene: 'wave',
     palette: 'dark',
     accentTint: ASCII_PALETTES.dark.accentTint,
@@ -69,7 +69,7 @@ export const ASCII_PRESETS = {
     fontSize: 9,
     density: 'low',
     brightness: 0.82,
-    speed: 1.05,
+    speed: 1.0,
     scene: 'voxel',
     palette: 'dark',
     accentTint: ASCII_PALETTES.dark.accentTint,
@@ -85,7 +85,7 @@ export const ASCII_PRESETS = {
     fontSize: 8.5,
     density: 'medium',
     brightness: 0.96,
-    speed: 1.15,
+    speed: 1.0,
     scene: 'voxel',
     palette: 'light',
     accentTint: ASCII_PALETTES.light.accentTint,
@@ -101,7 +101,7 @@ export const ASCII_PRESETS = {
     fontSize: 8.5,
     density: 'medium',
     brightness: 0.94,
-    speed: 1.1,
+    speed: 1.0,
     scene: 'emblem',
     palette: 'dark',
     accentTint: ASCII_PALETTES.dark.accentTint,
@@ -117,7 +117,14 @@ export const ASCII_PRESETS = {
 export const SCENE_COUNT = 6;
 
 /**
- * Full spatial rotation period in seconds (balanced calm motion without sluggishness).
+ * Hero morphing sequence: starts on Minecraft Block Totem (5 = blocks),
+ * transitions to Terraced Voxel Terrain (3 = voxel), and weaves MC forms
+ * across 50% of the cycle alongside spherical/wave/toroid/emblem geometries.
+ */
+export const HERO_MORPH_SEQUENCE = [5, 3, 0, 5, 1, 3, 4, 2];
+
+/**
+ * Full spatial rotation period in seconds (exact wall-clock timing, 1:1 speed).
  */
 export const ROTATION_PERIOD_SECONDS = 22.0;
 
@@ -207,12 +214,15 @@ export function computeMorphPhase(elapsedSeconds, scene, scrollProgress = 0) {
   const cycleDuration = 7.5;
   const holdDuration = 4.8;
   const morphStart = holdDuration / cycleDuration;
+  const sequenceLength = HERO_MORPH_SEQUENCE.length;
   const scrollAdvance = Math.max(0, Math.min(1.6, scrollProgress * 1.1));
   const rawPhase = elapsedSeconds / cycleDuration + scrollAdvance;
-  const wrapped = ((rawPhase % SCENE_COUNT) + SCENE_COUNT) % SCENE_COUNT;
-  const fromScene = Math.floor(wrapped);
-  const toScene = (fromScene + 1) % SCENE_COUNT;
-  const local = wrapped - fromScene;
+  const wrapped = ((rawPhase % sequenceLength) + sequenceLength) % sequenceLength;
+  const slot = Math.floor(wrapped);
+  const nextSlot = (slot + 1) % sequenceLength;
+  const fromScene = HERO_MORPH_SEQUENCE[slot];
+  const toScene = HERO_MORPH_SEQUENCE[nextSlot];
+  const local = wrapped - slot;
 
   if (local <= morphStart) {
     return { fromScene, toScene, blend: 0, dissolve: 0 };

@@ -6,7 +6,8 @@ import styles from '../styles/home-sections.module.css';
 
 const performancePrinciples = [
   {
-    index: '01',
+    id: 'protocol',
+    tag: 'PROTOCOL',
     labelKo: '직접 프로토콜',
     labelEn: 'Direct Protocol',
     titleKo: '외부 프록시 홉을 거치지 않는 연결 구조',
@@ -17,7 +18,8 @@ const performancePrinciples = [
       'Handling Java and Bedrock packets directly inside the server core eliminates external ViaProxy or Geyser translation hops, reducing serialization and relay overhead.',
   },
   {
-    index: '02',
+    id: 'rust-core',
+    tag: 'RUST CORE',
     labelKo: 'Rust 런타임',
     labelEn: 'Rust Runtime',
     titleKo: 'GC 멈춤 없는 예측 가능한 틱 유지 목표',
@@ -28,7 +30,8 @@ const performancePrinciples = [
       'Built in Rust to avoid JVM stop-the-world garbage collection, aiming for predictable tick intervals and controlled memory behavior under load.',
   },
   {
-    index: '03',
+    id: 'honest-metrics',
+    tag: 'VERIFIED',
     labelKo: '투명한 검증',
     labelEn: 'Honest Metrics',
     titleKo: '실측 전 과장된 성능 수치 배제',
@@ -71,10 +74,10 @@ export default function HomeAbout() {
 
           <ol className={styles.milestoneList} aria-label={t('StimeMC 퍼포먼스 설계 방향', 'StimeMC performance principles')}>
             {performancePrinciples.map((item) => (
-              <li key={item.index} className={styles.milestoneRow}>
+              <li key={item.id} className={styles.milestoneRow}>
                 <div className={styles.milestoneBody}>
                   <div className={styles.milestoneMeta}>
-                    <time>{item.index}</time>
+                    <span className={styles.milestoneTag}>{item.tag}</span>
                     <span>{isKorean ? item.labelKo : item.labelEn}</span>
                   </div>
                   <h3>{isKorean ? item.titleKo : item.titleEn}</h3>

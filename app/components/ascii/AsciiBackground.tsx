@@ -81,6 +81,7 @@ interface WebGLState {
     brightness: WebGLUniformLocation | null;
     safeZone: WebGLUniformLocation | null;
     lightMode: WebGLUniformLocation | null;
+    heroBlocks: WebGLUniformLocation | null;
     baseTint: WebGLUniformLocation | null;
     accentTint: WebGLUniformLocation | null;
     indigoTint: WebGLUniformLocation | null;
@@ -215,6 +216,7 @@ function initWebGL(canvas: HTMLCanvasElement, charset: string): WebGLState | nul
       brightness: gl.getUniformLocation(program, 'u_brightness'),
       safeZone: gl.getUniformLocation(program, 'u_safeZone'),
       lightMode: gl.getUniformLocation(program, 'u_lightMode'),
+      heroBlocks: gl.getUniformLocation(program, 'u_heroBlocks'),
       baseTint: gl.getUniformLocation(program, 'u_baseTint'),
       accentTint: gl.getUniformLocation(program, 'u_accentTint'),
       indigoTint: gl.getUniformLocation(program, 'u_indigoTint'),
@@ -345,6 +347,7 @@ export default function AsciiBackground({
         gl.uniform1f(uniforms.brightness, config.brightness);
         gl.uniform1f(uniforms.safeZone, safeZoneIndex(config.safeZone));
         gl.uniform1f(uniforms.lightMode, config.palette === 'light' ? 1.0 : 0.0);
+        gl.uniform1f(uniforms.heroBlocks, config.scene === 'hero-morph' ? 1.0 : 0.0);
         gl.uniform3f(uniforms.baseTint, config.baseTint[0], config.baseTint[1], config.baseTint[2]);
         gl.uniform3f(uniforms.accentTint, config.accentTint[0], config.accentTint[1], config.accentTint[2]);
         gl.uniform3f(uniforms.indigoTint, config.indigoTint[0], config.indigoTint[1], config.indigoTint[2]);

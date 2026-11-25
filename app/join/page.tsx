@@ -23,7 +23,7 @@ export default function JoinServerPage() {
       <section data-scroll-reveal id="legacy-connection" className={styles.sectionCanvas}>
         <div className={styles.sectionContent}>
           <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>02 / {t('기존 공개 가이드 · 아카이브', 'Published guide · Archive')}</p>
+            <p className={styles.eyebrow}>{t('기존 공개 가이드 · 아카이브', 'Published guide · Archive')}</p>
             <h2 className={styles.sectionHeading}>{t('기존 서버 접속 안내', 'Existing server connection guide')}</h2>
           </div>
 
@@ -49,21 +49,21 @@ export default function JoinServerPage() {
               <h3 className={styles.timelineTitle}>{t('베드락 에디션 접속 방법', 'Bedrock Connection')}</h3>
               <p className={styles.timelineText}>
                 {t(
-                  '• 기기 조건: 모바일, PC 등 외부 서버 주소 입력이 가능한 환경\n• 권장 버전: 최신 정식 릴리즈 상태\n\n마인크래프트를 켜고 [플레이] -> [서버] 탭 최하단의 [서버 추가]를 클릭하여 부여받은 주소와 포트 정보를 기입하고 접속해 주세요.',
-                  '• Requirement: Mobile, PC, or environments allowing external server address input\n• Recommended Version: Latest stable release\n\nStart your client, click [Play] -> [Servers] tab, scroll to the bottom, click [Add Server], and input your assigned address and port.'
+                  '• 현재 공개 접속 가능한 서버가 없습니다.\n\n모바일·Windows·콘솔 등 외부 서버 입력이 가능한 환경에서 Rust 자체 프로토콜로 직접 연결할 수 있도록 준비 중입니다. 공개 서버가 가동되면 확정 주소와 포트가 위 에디션 탭에 표시됩니다.',
+                  '• No public server is currently open.\n\nDirect Bedrock connection via StimeMC’s in-house Rust protocol is in preparation for mobile, Windows, and console clients. Confirmed addresses and ports will appear in the status tabs above once a public server opens.'
                 )}
               </p>
             </article>
 
-            {/* 커뮤니티 가입 안내 */}
+            {/* 공지 및 문의 안내 */}
             <article className={styles.timelineCard}>
               <span className={styles.cornerSquare} />
-              <p className={styles.timelineDate}>Community Guide</p>
-              <h3 className={styles.timelineTitle}>{t('커뮤니티 가입 안내', 'Community Join Guide')}</h3>
+              <p className={styles.timelineDate}>Notices & Support</p>
+              <h3 className={styles.timelineTitle}>{t('공지 및 1:1 문의 안내', 'Notices & 1:1 Support')}</h3>
               <p className={styles.timelineText}>
                 {t(
-                  '• 카카오톡 오픈채팅방 (필수 가입)\n  : StimeMC (서버 전체 긴급 공지 및 주요 소통을 위해 필수로 참여해야 합니다. 입장 전 닉네임을 마인크래프트 계정과 일치시켜 주세요.)',
-                  '• KakaoTalk Open Chat (Mandatory)\n  : StimeMC (Required to join for server announcements and official communication. Please align your nickname with your Minecraft account.)'
+                  '• 모든 공식 안내는 웹사이트에서 바로 확인할 수 있습니다.\n\n서버 운영 소식과 신규 공지는 StimeMC 소식(/news)에 게시되며, 개별 질문이나 건의는 1:1 문의(/support)를 통해 직접 접수할 수 있습니다.',
+                  '• All official announcements are published directly on the website.\n\nServer updates and official notices appear under StimeMC News (/news), and individual questions can be submitted directly through 1:1 Support (/support).'
                 )}
               </p>
             </article>

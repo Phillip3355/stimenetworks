@@ -176,6 +176,13 @@ export function renderAsciiFrame2D(
   const sy = Math.sin(rotY);
   const cx = Math.cos(rotX);
   const sx = Math.sin(rotX);
+  const hasHeroBlocks = config.scene === 'hero-morph';
+  const urBob = 0.68 + Math.sin(elapsedSeconds * 0.55) * 0.05;
+  const llBob = -0.66 + Math.cos(elapsedSeconds * 0.48) * 0.05;
+  const urC = Math.cos(0.35 + elapsedSeconds * 0.22);
+  const urS = Math.sin(0.35 + elapsedSeconds * 0.22);
+  const llC = Math.cos(-0.42 - elapsedSeconds * 0.18);
+  const llS = Math.sin(-0.42 - elapsedSeconds * 0.18);
 
   const mapPoint = (x, y, z) => {
     const rx = cy * x - sy * z;
@@ -183,9 +190,30 @@ export function renderAsciiFrame2D(
     const ry = cx * y - sx * rz0;
     const rz = sx * y + cx * rz0;
     const d0 = evalSceneSDF2D(morph.fromScene, rx, ry, rz, elapsedSeconds);
-    if (morph.blend <= 0.001) return d0;
-    const d1 = evalSceneSDF2D(morph.toScene, rx, ry, rz, elapsedSeconds);
-    return d0 + (d1 - d0) * morph.blend;
+    let d = d0;
+    if (morph.blend > 0.001) {
+      const d1 = evalSceneSDF2D(morph.toScene, rx, ry, rz, elapsedSeconds);
+      d = d0 + (d1 - d0) * morph.blend;
+    }
+    if (hasHeroBlocks) {
+      const ux0 = x - 0.96;
+      const uy = y - urBob;
+      const uz0 = z + 0.15;
+      const ux = urC * ux0 - urS * uz0;
+      const uz = urS * ux0 + urC * uz0;
+      const urMain = sdRoundBox(ux, uy, uz, 0.145, 0.145, 0.145, 0.022);
+      const urSub = sdRoundBox(ux + 0.18, uy + 0.16, uz - 0.14, 0.082, 0.082, 0.082, 0.014);
+
+      const lx0 = x + 0.92;
+      const ly = y - llBob;
+      const lz0 = z - 0.12;
+      const lx = llC * lx0 - llS * lz0;
+      const lz = llS * lx0 + llC * lz0;
+      const llMain = sdRoundBox(lx, ly, lz, 0.13, 0.13, 0.13, 0.02);
+      const llSub = sdRoundBox(lx - 0.16, ly - 0.14, lz + 0.12, 0.074, 0.074, 0.074, 0.012);
+      d = Math.min(d, Math.min(Math.min(urMain, urSub), Math.min(llMain, llSub)));
+    }
+    return d;
   };
 
   const [br, bg, bb] = config.baseTint;
