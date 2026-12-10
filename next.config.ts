@@ -3,18 +3,22 @@ import { assertPublicSupabaseKey } from './app/shared/publicSupabaseConfig.mjs';
 
 assertPublicSupabaseKey(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
+const DEFAULT_FUNNEL_ORIGIN = 'https://phillip-hp-probook-440-g8-notebook-pc.taileb70e7.ts.net:8443';
+
 const mapTileOrigin = (() => {
   const raw = process.env.NEXT_PUBLIC_MAP_TILE_ORIGIN?.trim();
-  if (!raw) return 'https://map-tiles.stimemc.xyz';
+  if (!raw) return DEFAULT_FUNNEL_ORIGIN;
   try {
     const parsed = new URL(raw);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.origin : 'https://map-tiles.stimemc.xyz';
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.origin : DEFAULT_FUNNEL_ORIGIN;
   } catch {
-    return 'https://map-tiles.stimemc.xyz';
+    return DEFAULT_FUNNEL_ORIGIN;
   }
 })();
 
-const mapTileOrigins = Array.from(new Set([mapTileOrigin, 'https://map-tiles.stimemc.xyz'])).join(' ');
+const mapTileOrigins = Array.from(
+  new Set([mapTileOrigin, DEFAULT_FUNNEL_ORIGIN, 'https://map-tiles.stimemc.xyz']),
+).join(' ');
 
 const cspHeader = [
   "base-uri 'self'",

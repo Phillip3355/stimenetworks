@@ -3,17 +3,25 @@
  * End-to-end live map deployment verifier for StimeMC (`/map`).
  * Usage:
  *   npm run verify:map -- --local   (verify local Next.js + Squaremap loopback)
- *   npm run verify:map              (verify production stimemc.xyz + map-tiles.stimemc.xyz)
+ *   npm run verify:map              (verify production stimemc.xyz + Tailscale Funnel :8443)
  */
 import assert from 'node:assert/strict';
 
+const DEFAULT_PROD_ORIGIN = 'https://phillip-hp-probook-440-g8-notebook-pc.taileb70e7.ts.net:8443';
 const isLocal = process.argv.includes('--local');
 const siteBase = (
   process.env.VERIFY_SITE_URL || (isLocal ? 'http://127.0.0.1:3000' : 'https://stimemc.xyz')
 ).replace(/\/+$/, '');
 const tileBase = (
-  process.env.VERIFY_TILE_ORIGIN || (isLocal ? `${siteBase}/api/map/tiles` : 'https://map-tiles.stimemc.xyz/tiles')
+  process.env.VERIFY_TILE_ORIGIN || (isLocal ? `${siteBase}/api/map/tiles` : `${DEFAULT_PROD_ORIGIN}/tiles`)
 ).replace(/\/+$/, '');
+const expectedTileOrigin = (() => {
+  try {
+    return new URL(tileBase).origin;
+  } catch {
+    return DEFAULT_PROD_ORIGIN;
+  }
+})();
 
 let passed = 0;
 let failed = 0;
@@ -46,7 +54,11 @@ await check('GET /map HTML & security headers', async () => {
   assert.equal(res.status, 200, `expected 200, got ${res.status}`);
   assert.equal(res.headers.get('x-frame-options'), 'DENY', 'missing X-Frame-Options: DENY');
   const csp = res.headers.get('content-security-policy') || '';
-  assert.match(csp, /map-tiles\.stimemc\.xyz/, 'CSP missing map-tiles.stimemc.xyz');
+  if (!isLocal) {
+    assert.ok(csp.includes(expectedTileOrigin), `CSP missing ${expectedTileOrigin}`);
+  } else {
+    assert.ok(csp.includes(DEFAULT_PROD_ORIGIN), `CSP missing ${DEFAULT_PROD_ORIGIN}`);
+  }
   return 'HTTP 200, X-Frame-Options: DENY, CSP OK';
 });
 

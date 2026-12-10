@@ -21,8 +21,8 @@
    - Overworld(`Terralith`, `Y: -64~320`) / The Nether(`Y < 127` 기본 내부) / The End 차원 전환
    - `public.map_markers` 기반 주요 건축물·마을·공장·네더 허브·랜드마크 핀 & 관리자 인라인 등록/삭제
 3. **인프라·보안 원칙**
-   - 집 공인 IP 100% 비노출: Squaremap은 `127.0.0.1:8080` 루프백 전용 바인딩 + `cloudflared` 아웃바운드 터널(`https://map-tiles.stimemc.xyz`).
-   - `/tiles/players.json`은 Cloudflare WAF(`X-Map-Origin-Token`)로 보호해 **Vercel `/api/map/live` 프록시에서만 조회**.
+   - 집 공인 IP 100% 비노출: Squaremap은 `127.0.0.1:8080` 루프백 전용 바인딩 + 로컬 보안 프록시(`127.0.0.1:8081`, `mc-map-proxy.service`) + Tailscale Funnel `:8443`(`https://phillip-hp-probook-440-g8-notebook-pc.taileb70e7.ts.net:8443`, 기존 `:443` tailnet-only와 완전 분리).
+   - `/tiles/players.json`은 로컬 보안 프록시(`X-Map-Origin-Token` 상수시간 검증)로 보호해 **Vercel `/api/map/live` 프록시에서만 조회**.
    - 공개 타일 PNG & `settings.json`은 프로덕션에서 브라우저가 `NEXT_PUBLIC_MAP_TILE_ORIGIN`에서 직접 로드하고, 로컬/Tailscale 개발 환경(`VERCEL` 미설정)에서는 허용 경로만 화이트리스트 프록시하는 `/api/map/tiles/[...path]`로 무설정 실타일 미리보기 지원.
 
 ---
@@ -78,7 +78,7 @@ ${TILE_ORIGIN}/tiles/${worldKey}/{z}/{x}_{y}.png
   - `img-src 'self' data: blob: https://map-tiles.stimemc.xyz https://mc-heads.net`
   - `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://map-tiles.stimemc.xyz https://vitals.vercel-insights.com https://va.vercel-scripts.com`
 - **Vercel 환경변수**:
-  - `MAP_ORIGIN_URL` = `https://map-tiles.stimemc.xyz` (Server-Only)
+  - `MAP_ORIGIN_URL` = `https://phillip-hp-probook-440-g8-notebook-pc.taileb70e7.ts.net:8443` (Server-Only)
   - `MAP_ORIGIN_TOKEN` = 호스트 `secrets/map-origin-token` (Server-Only · Sensitive)
   - `MAP_PLAYER_VISIBILITY` = `public` | `hidden` (Server-Only)
-  - `NEXT_PUBLIC_MAP_TILE_ORIGIN` = `https://map-tiles.stimemc.xyz` (Client + Server)
+  - `NEXT_PUBLIC_MAP_TILE_ORIGIN` = `https://phillip-hp-probook-440-g8-notebook-pc.taileb70e7.ts.net:8443` (Client + Server)
