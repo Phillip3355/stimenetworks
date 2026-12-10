@@ -12,10 +12,10 @@ export const dynamic = 'force-dynamic';
 const group = getServerGroupPresentation();
 
 export const metadata: Metadata = {
-  title: 'Stime Networks / StimeMC — Minecraft Server Group',
+  title: 'StimeMC — 26.4 Terralith 크로스플레이 야생 서버',
   description: group.hasActive
     ? group.descriptionKo
-    : 'Rust 기반 서버 코어와 자체 크로스플레이 프로토콜을 지향하는 StimeMC. Stime Legacy와 운영 전 신규 서버(???), 아키텍처와 소식을 확인하세요.',
+    : 'Java PC와 Bedrock 모바일·콘솔이 별도 모드 없이 함께 즐기는 26.4 Terralith 크로스플레이 야생 서버. 투명한 커뮤니티, 업데이트 기록, 명확한 규칙으로 운영합니다.',
 };
 
 export default async function Home() {

@@ -10,8 +10,9 @@
 .lightSection {
   position: relative;
   padding: var(--section-py-desktop) 0;
-  background: var(--m2-light-canvas);
+  background: #000000;
   color: var(--m2-light-ink-secondary);
+  border-top: 1px solid var(--m2-dark-hairline);
 }
 
 .lightSectionBordered {
@@ -20,9 +21,10 @@
 
 .closingDarkSection {
   position: relative;
-  padding: var(--section-py-desktop) 0 120px;
-  background: var(--m2-dark-warm);
+  padding: var(--section-py-desktop) 0 72px;
+  background: #000000;
   color: var(--m2-dark-ink);
+  border-top: 1px solid var(--m2-dark-hairline);
 }
 
 .container {
@@ -39,9 +41,9 @@
 .statementSplit {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
+  gap: 56px;
   align-items: center;
-  padding-bottom: 120px;
+  padding-bottom: 72px;
   border-bottom: 1px solid var(--m2-dark-hairline);
 }
 
@@ -87,7 +89,7 @@
 
 /* ─── Band 1 (Dark): Parallel Crossplay Diagram ─── */
 .diffBlock {
-  padding: 120px 0;
+  padding: 72px 0;
   border-bottom: 1px solid var(--m2-dark-hairline);
 }
 
@@ -164,7 +166,8 @@
 
 .tokenActive {
   background: var(--m2-cyan);
-  color: var(--m2-dark-surface);
+  color: #000000;
+  font-weight: 500;
 }
 
 .tokenMuted {
@@ -191,7 +194,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   list-style: none;
-  margin: 104px 0 0;
+  margin: 64px 0 0;
   padding: 0;
   background: var(--m2-dark-hairline);
   border: 1px solid var(--m2-dark-hairline);
@@ -251,7 +254,7 @@
 /* ─── Band 2 (Light Warm Paper #FAF8F0): Server Group & Registry ─── */
 .orangeEyebrow {
   margin: 0 0 14px;
-  color: var(--m2-orange);
+  color: var(--m2-orange-deep);
   font-size: var(--type-label);
   font-weight: 500;
   line-height: 1.2;
@@ -314,65 +317,98 @@
 }
 
 .lightPrimaryPill {
-  background: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 500;
 }
 
 .lightPrimaryPill:hover {
-  background: var(--m2-light-ink-secondary);
+  background: var(--m2-cyan);
+  color: #000000;
 }
 
 .lightSecondaryPill {
-  background: var(--m2-light-canvas);
-  border-color: var(--m2-light-hairline-strong);
-  color: var(--m2-light-ink);
+  background: transparent;
+  border-color: var(--m2-dark-hairline-strong);
+  color: #ffffff;
 }
 
 .lightSecondaryPill:hover {
-  background: var(--m2-light-ink);
-  border-color: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
 .warmTintPill {
   background: rgba(240, 120, 61, 0.14);
-  color: #a14415;
+  color: var(--m2-orange);
 }
 
 .warmTintPill:hover {
   background: var(--m2-orange);
-  color: #ffffff;
+  color: #000000;
 }
 
 .tealPill {
-  background: var(--m2-teal-deep);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 500;
 }
 
 .tealPill:hover {
-  background: #0e5f5f;
+  background: var(--m2-cyan);
+  color: #000000;
 }
 
 .darkPrimaryPill {
-  background: var(--m2-dark-white);
-  color: var(--m2-dark-canvas);
+  background: #ffffff;
+  color: #000000;
+  font-weight: 500;
 }
 
 .darkPrimaryPill:hover {
-  background: var(--m2-light-canvas);
+  background: var(--m2-cyan);
+  color: #000000;
 }
 
 .darkSecondaryPill {
   background: transparent;
-  border-color: var(--m2-dark-hairline-strong);
-  color: var(--m2-dark-ink);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .darkSecondaryPill:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
 }
 
-/* Sharp-cornered #F5F3EB Editorial Slot Panels */
+/* Unified Single Server Featured Card */
+.singleServerCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  padding: 40px;
+  background: var(--m2-light-surface);
+  border: 1px solid var(--m2-light-hairline);
+  border-radius: var(--radius-panel);
+  align-items: stretch;
+}
+
+.singleServerBody {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.singleServerAscii {
+  min-height: 320px;
+  background: #000000;
+  border: 1px solid var(--m2-light-hairline);
+}
+
+/* Sharp-cornered Editorial Slot Panels */
 .slotCardGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -415,7 +451,7 @@
 .slotCardRoute {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--m2-teal-deep);
+  color: var(--m2-cyan);
   white-space: nowrap;
 }
 
@@ -665,7 +701,7 @@
 .milestoneMeta time,
 .milestoneTag {
   font-family: var(--font-mono);
-  color: var(--m2-teal-deep);
+  color: var(--m2-cyan);
 }
 
 .milestoneBody h3 {
@@ -705,9 +741,9 @@
 .newsSplit {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 56px;
+  gap: 48px;
   align-items: start;
-  padding-bottom: 120px;
+  padding-bottom: 72px;
   border-bottom: 1px solid var(--m2-dark-hairline);
 }
 
@@ -777,9 +813,9 @@
 .closingSplit {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 56px;
+  gap: 48px;
   align-items: center;
-  padding: 120px 0 88px;
+  padding: 72px 0 56px;
 }
 
 .closingCopy {
@@ -801,8 +837,9 @@
 .goldHighlight {
   display: inline-block;
   padding: 0 0.14em 0.04em;
-  background: var(--m2-gold);
-  color: var(--m2-dark-canvas);
+  background: var(--m2-orange);
+  color: var(--m2-dark-surface);
+  line-height: 0.98;
 }
 
 .closingActions {
@@ -993,13 +1030,19 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 40px;
-  padding: 12px 20px;
+  min-height: 44px;
+  padding: 12px 22px;
   border-radius: var(--radius-pill);
-  background: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
   font-size: var(--type-nav);
+  font-weight: 500;
   text-decoration: none;
+  transition: background var(--motion-hover);
+}
+
+.primary:hover {
+  background: var(--m2-cyan);
 }
 
 .secondary {
@@ -1007,14 +1050,20 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 40px;
-  padding: 12px 20px;
-  border: 1px solid var(--m2-light-hairline-strong);
+  min-height: 44px;
+  padding: 12px 22px;
+  border: 1px solid var(--m2-dark-hairline-strong);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--m2-light-ink);
+  color: #ffffff;
   font-size: var(--type-nav);
   text-decoration: none;
+  transition: border-color var(--motion-hover), background var(--motion-hover);
+}
+
+.secondary:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* ─── Responsive Breakpoints ─── */
@@ -1029,6 +1078,7 @@
   .statementSplit,
   .twoColHeader,
   .slotCardGrid,
+  .singleServerCard,
   .familyRow,
   .aboutSplit,
   .newsSplit,
@@ -1054,6 +1104,10 @@
 
   .closingSplit {
     padding: 72px 0 56px;
+  }
+
+  .statementCopy {
+    order: -1;
   }
 
   .statementArt,
@@ -1089,8 +1143,49 @@
   }
 
   .techCard,
-  .slotCard {
+  .slotCard,
+  .singleServerCard {
     padding: 28px 20px;
+  }
+
+  .singleServerAscii {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .techCardMeta,
+  .slotCardTop {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .techMetric {
+    font-size: 18px;
+  }
+
+  .tokenStrip {
+    gap: 8px;
+  }
+
+  .tokenActive,
+  .tokenMuted {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .lightPrimaryPill,
+  .lightSecondaryPill,
+  .warmTintPill,
+  .tealPill,
+  .darkPrimaryPill,
+  .darkSecondaryPill,
+  .darkInlineLink,
+  .tealInlineLink,
+  .inlineLightLink,
+  .milestoneLink,
+  .primary,
+  .secondary {
+    min-height: 44px;
   }
 
   .familyActions {
@@ -1107,7 +1202,11 @@
     gap: 8px;
   }
 
-  .statementArt,
+  /* Prevent two consecutive ASCII blocks right under Hero on mobile */
+  .statementArt {
+    display: none;
+  }
+
   .closingArt {
     height: 280px;
   }
@@ -1119,5 +1218,17 @@
   .directions {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+}
+
+@media (max-width: 479px) {
+  .slotDetailRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .slotDetailRow dd {
+    text-align: left;
   }
 }

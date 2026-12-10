@@ -12,39 +12,81 @@ export default function CrossplayBridge({ compact = false }: { compact?: boolean
   const reduced = useMotionPreference();
   const scene = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: scene, offset: ['start end', 'end start'] });
-  const javaX = useTransform(scrollYProgress, [0, .3], [-24, 0]);
-  const bedrockX = useTransform(scrollYProgress, [0, .3], [24, 0]);
-  const bridgeScale = useTransform(scrollYProgress, [0, .3], [.65, 1]);
-  const hasPlanned = servers.some(server => getServerPresentation(server).planned);
+  const javaX = useTransform(scrollYProgress, [0, 0.3], [-24, 0]);
+  const bedrockX = useTransform(scrollYProgress, [0, 0.3], [24, 0]);
+  const bridgeScale = useTransform(scrollYProgress, [0, 0.3], [0.65, 1]);
+  const hasPlanned = servers.some((server) => getServerPresentation(server).planned);
   return (
     <section ref={scene} className={compact ? `${styles.section} ${styles.compact}` : styles.section} aria-labelledby="crossplay-title">
       <div className={styles.container}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>RUST CORE · CUSTOM PROTOCOL</p>
+          <p className={styles.eyebrow}>JAVA × BEDROCK CROSSPLAY</p>
           <h2 id="crossplay-title">JAVA <span>×</span> BEDROCK</h2>
-          <p className={styles.promise}>{t('외부 브리지 없이, 하나의 Rust 코어로.', 'One Rust core. No external bridge.')}</p>
-          <p className={styles.description}>{t('StimeMC는 Geyser 같은 외부 번역 계층 없이 자체 프로토콜 구현으로 Java와 Bedrock 플레이어를 직접 연결합니다.', 'StimeMC connects Java and Bedrock players directly through a custom Rust protocol, without external Geyser bridges.')}</p>
+          <p className={styles.promise}>{t('26.4 Terralith 크로스플레이 야생 서버.', '26.4 Terralith crossplay survival server.')}</p>
+          <p className={styles.description}>
+            {t(
+              '별도 모드 없이 PC(Java)와 모바일·콘솔(Bedrock)이 Playit 터널과 Geyser/Floodgate를 통해 같은 야생 월드에서 만납니다.',
+              'Java PC and Bedrock mobile/console players meet in the same survival world via Playit tunnels and Geyser/Floodgate—no client mods needed.',
+            )}
+          </p>
         </header>
-        <div className={styles.diagram} aria-label={t('StimeMC 자체 프로토콜 크로스플레이 개념', 'StimeMC native protocol crossplay concept')}>
+        <div className={styles.diagram} aria-label={t('StimeMC 크로스플레이 연결 구조', 'StimeMC crossplay connection structure')}>
           <div className={styles.editions}>
             {['Java', 'Bedrock'].map((edition, index) => (
               <motion.div key={edition} className={styles.edition} style={reduced ? undefined : { x: index ? bedrockX : javaX }}>
-                <span className={styles.editionMark} aria-hidden="true">{index ? 'B' : 'J'}</span><h3>{edition}</h3>
-                <p>{index ? t('자체 프로토콜로 코어에 직접 연결', 'Direct connection via native protocol') : t('표준 Java 클라이언트로 직접 접속', 'Standard Java client connection')}</p>
+                <span className={styles.editionMark} aria-hidden="true">{index ? 'B' : 'J'}</span>
+                <h3>{edition}</h3>
+                <p>
+                  {index
+                    ? t('Geyser + Floodgate · 네더 지붕 건축 · 최대 12청크', 'Geyser + Floodgate · nether roof · up to 12 chunks')
+                    : t('바닐라 클라이언트 · TCP 25565 · 8~32청크 · 보이스 선택', 'Vanilla client · TCP 25565 · 8–32 chunks · optional voice')}
+                </p>
               </motion.div>
             ))}
           </div>
           <motion.div aria-hidden="true" className={styles.convergence} style={reduced ? undefined : { scaleX: bridgeScale }} />
-          <div className={styles.bridge}><span>RUST CORE</span><p>{t('자체 Java × Bedrock 프로토콜 계층', 'In-house Java × Bedrock protocol')}</p></div>
+          <div className={styles.bridge}>
+            <span>FABRIC + PLAYIT</span>
+            <p>{t('Moonrise · Java 25 ZGC · Geyser/Floodgate · Jarvis', 'Moonrise · Java 25 ZGC · Geyser/Floodgate · Jarvis')}</p>
+          </div>
           <div className={styles.stem} aria-hidden="true" />
-          <p className={styles.group}>STIMEMC / {t('서버 구성', 'Server spaces')}</p>
-          <div className={styles.worlds}>{servers.map((server) => {
-            const presentation = getServerPresentation(server);
-            const displayName = server.nameKo || server.nameEn ? t(server.nameKo ?? server.name, server.nameEn ?? server.name) : server.name;
-            return <Link key={server.id} href={server.href}><strong>{displayName}</strong><span>{presentation.planned ? t('PRE-LAUNCH · ???', 'PRE-LAUNCH · ???') : presentation.legacy ? t('LEGACY · 비공개 지향', 'LEGACY · Private-leaning') : presentation.preparing ? t('CURRENT · 운영 준비 중', 'CURRENT · Preparing') : `${presentation.active ? 'CURRENT' : 'STATUS'} · ${t(presentation.statusKo, presentation.statusEn)}`}</span></Link>;
-          })}</div>
+          <p className={styles.group}>STIMEMC / {t('통합 서버', 'Unified server')}</p>
+          <div className={styles.worlds}>
+            {servers.map((server) => {
+              const presentation = getServerPresentation(server);
+              const displayName =
+                server.nameKo || server.nameEn ? t(server.nameKo ?? server.name, server.nameEn ?? server.name) : server.name;
+              return (
+                <Link key={server.id} href={server.href}>
+                  <strong>{displayName}</strong>
+                  <span>
+                    {presentation.planned
+                      ? t('26.4 Terralith 야생 · 오픈 준비 중', '26.4 Terralith Survival · Pre-launch')
+                      : presentation.preparing
+                        ? t('CURRENT · 운영 준비 중', 'CURRENT · Preparing')
+                        : `${presentation.active ? 'CURRENT' : 'STATUS'} · ${t(presentation.statusKo, presentation.statusEn)}`}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
-        <div className={styles.note}><p>{hasPlanned ? t('외부 프록시를 거치지 않는 Rust 코어 기반 자체 프로토콜 개념도입니다. 신규 서버의 세부 정보는 운영 전까지 ???로 유지됩니다.', 'Concept diagram of the Rust native protocol without external proxies. Pre-launch New Server details remain ??? until confirmed.') : t('외부 프록시를 거치지 않는 Rust 코어 기반 자체 프로토콜 개념도입니다.', 'Concept diagram of the Rust native protocol without external proxies.')}</p><Link href="/server-mechanism">{t('Rust 아키텍처 알아보기', 'Explore the Rust architecture')} <span aria-hidden="true">↗</span></Link></div>
+        <div className={styles.note}>
+          <p>
+            {hasPlanned
+              ? t(
+                  'Playit 3-터널(TCP 25565 · Voice 24454 · Bedrock 19132)과 Fabric 0.20.1 · Java 25 ZGC 기반으로 운영합니다. 26.4 준비가 끝나면 접속 주소가 공개됩니다.',
+                  'Runs on Playit 3-tunnel (TCP 25565, Voice 24454, Bedrock 19132) with Fabric 0.20.1 and Java 25 ZGC. Addresses publish once 26.4 is ready.',
+                )
+              : t(
+                  'Playit 3-터널과 Fabric 0.20.1 · Java 25 ZGC · Geyser/Floodgate 기반으로 운영합니다.',
+                  'Runs on Playit 3-tunnel with Fabric 0.20.1, Java 25 ZGC, and Geyser/Floodgate.',
+                )}
+          </p>
+          <Link href="/server-mechanism">
+            {t('서버 구조 보기', 'See server setup')} <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

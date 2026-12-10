@@ -11,7 +11,7 @@ import * as registry from '../../app/shared/serverGroup.mjs';
 
 const input = JSON.parse(readFileSync(0, 'utf8'));
 const require = createRequire(import.meta.url);
-const server = { ...registry.servers[1], ...input.server };
+const server = { ...registry.servers[0], ...input.server };
 // This disposable process supplies launch records to the real registry helpers,
 // including their default group lookup. No production records are edited.
 registry.servers.splice(0, registry.servers.length, server);

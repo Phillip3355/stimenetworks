@@ -218,7 +218,7 @@ export function renderAsciiFrame2D(
 
   const [br, bg, bb] = config.baseTint;
   const [ar, ag, ab] = config.accentTint;
-  const [ir, ig, ib] = config.indigoTint ?? [0.463, 0.455, 1.0];
+  const [ir, ig, ib] = config.indigoTint ?? [0.29, 0.871, 0.502];
   const [or, og, ob] = config.orangeTint ?? [0.941, 0.471, 0.239];
   const isLight = config.palette === 'light';
 

@@ -1,81 +1,366 @@
 'use client';
 
-import PolicyScope from '../components/PolicyScope';
-import GuideHeader from '../components/GuideHeader';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import DocsLayout from '../components/DocsLayout';
 import { useLanguage } from '../components/LanguageProvider';
-import RuleMindMap from '../components/RuleMindMap';
-import styles from '../styles/policy.module.css';
+import {
+  coreSummaryMeta,
+  coreSummaryRules,
+  filterRegulationChapters,
+  fullRegulationChapters,
+  fullRegulationMeta,
+} from '../shared/rulesContent.mjs';
+import styles from '../styles/rules.module.css';
 
 export default function RulesPage() {
   const { t, language } = useLanguage();
+  const [query, setQuery] = useState('');
+  const [activeChapter, setActiveChapter] = useState('all');
+
+  const visibleChapters = useMemo(
+    () => filterRegulationChapters(query, activeChapter),
+    [query, activeChapter],
+  );
+
+  const totalMatchedArticles = useMemo(
+    () => visibleChapters.reduce((sum, chapter) => sum + chapter.articles.length, 0),
+    [visibleChapters],
+  );
+
+  const isFiltered = query.trim().length > 0 || activeChapter !== 'all';
+
+  const handleJumpToChapter = (chapterId: string) => {
+    setQuery('');
+    setActiveChapter('all');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const target = document.getElementById(chapterId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  };
 
   return (
-    <DocsLayout toc={[{ id: 'scope-rules', labelKo: '적용 범위', labelEn: 'Policy scope' }, { id: 'published-rules', labelKo: '기존 공개 규칙', labelEn: 'Published rules' }, { id: 'reporting', labelKo: '신고 및 처벌', labelEn: 'Reporting & enforcement' }]}>
-      <GuideHeader eyebrow="STIMEMC / RULES" titleKo="함께 플레이하는 기준" titleEn="A guide to playing together" descriptionKo="기존 공개 규칙과 새로운 서버의 준비 현황을 구분해 확인하세요." descriptionEn="Explore the existing published rules alongside the preparation status of the new servers." />
-      <PolicyScope kind="rules" />
+    <DocsLayout>
+      <header className={styles.hero}>
+        <div className={styles.topline}>
+          <Link href="/">StimeMC</Link>
+          <span aria-hidden="true">/</span>
+          <p className={styles.eyebrow}>RULES</p>
+        </div>
 
-      <section data-scroll-reveal id="published-rules" className={styles.sectionCanvas}>
-        <div className={styles.sectionContent}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>{t('함께 플레이하기', 'Playing together')}</p>
-            <h2 className={styles.sectionHeading}>{t('규칙을 선택해 자세히 살펴보세요', 'Choose a Rule to Explore')}</h2>
+        <h1 className={styles.heroTitle}>{t('서버 규칙', 'Server Rules')}</h1>
+        <p className={styles.heroLead}>
+          {t(
+            '유저용 핵심 규칙 요약과 StimeMC Survival 서버 이용 규정 전문을 한눈에 확인할 수 있습니다.',
+            'Review the quick player summary first, followed by the full StimeMC Survival server regulations.',
+          )}
+        </p>
+
+        <div className={styles.heroActions}>
+          <a href="#summary-rules" className={styles.jumpPillPrimary}>
+            {t('유저용 핵심 요약', 'Quick Summary')}
+          </a>
+          <a href="#full-regulations" className={styles.jumpPill}>
+            {t('상세 규정 전문', 'Full Regulations')}
+          </a>
+          <Link href="/support" className={styles.jumpPill}>
+            {t('신고 · 이의신청', 'Report & Appeals')} ↗
+          </Link>
+        </div>
+      </header>
+
+      {/* ─── Tier 1: User-Friendly Summary Version ─── */}
+      <section id="summary-rules" className={styles.summarySection} aria-labelledby="summary-heading">
+        <div className={styles.sectionTop}>
+          <div>
+            <p className={styles.sectionEyebrow}>{t('유저용 요약 버전', 'User Summary')}</p>
+            <h2 id="summary-heading" className={styles.sectionHeading}>
+              {language === 'ko' ? coreSummaryMeta.titleKo : coreSummaryMeta.titleEn}
+            </h2>
           </div>
+          <p className={styles.sectionMeta}>{t('핵심 6원칙', '6 Core Principles')}</p>
+        </div>
 
-          <RuleMindMap language={language} />
+        <div className={styles.summaryGrid}>
+          {coreSummaryRules.map((rule) => (
+            <article key={rule.id} className={styles.summaryCard}>
+              <div className={styles.cardHead}>
+                <span className={styles.cardNum}>{rule.number}.</span>
+                <button
+                  type="button"
+                  className={styles.cardChapterLink}
+                  onClick={() => handleJumpToChapter(rule.chapterId)}
+                >
+                  {language === 'ko' ? rule.chapterRefKo : rule.chapterRefEn} ↓
+                </button>
+              </div>
+              <h3 className={styles.cardTitle}>
+                {language === 'ko' ? rule.titleKo : rule.titleEn}
+              </h3>
+              <p className={styles.cardDesc}>
+                {language === 'ko' ? rule.descriptionKo : rule.descriptionEn}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className={styles.summaryNotice} role="note">
+          <p>{language === 'ko' ? coreSummaryMeta.noticeKo : coreSummaryMeta.noticeEn}</p>
         </div>
       </section>
 
-      <section data-scroll-reveal id="reporting" className={styles.sectionCanvas}>
-        <div className={styles.sectionContent}>
-          <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>{t('신고 방법', 'How to report')}</p>
-            <h2 className={styles.sectionHeading}>{t('규칙 위반 신고 및 처벌 절차', 'Reporting Violations & Enforcement Process')}</h2>
-          </div>
-
-          <p className={styles.sectionLead}>
-            {t(
-              '신고는 카카오톡 ID "stimemc", 카카오톡 채널 "Stime 161", 또는 @Phillip_0211로 진행합니다. 커뮤니티 채팅에서의 신고는 분쟁유도로 간주되므로, 반드시 개인 연락을 통해 신고해 주시기 바랍니다.',
-              'Report violations via KakaoTalk ID "stimemc", channel "Stime 161", or @Phillip_0211. Do NOT report in the community chat as it may be considered stirring up conflict.'
-            )}
-          </p>
-
-          <div className={styles.timelineGrid}>
-            <article className={styles.timelineCard}>
-              <span className={styles.cornerSquare} />
-              <p className={styles.timelineDate}>{t('경고', 'Warning')}</p>
-              <h3 className={styles.timelineTitle}>{t('최초 위반', 'First Violation')}</h3>
-              <p className={styles.timelineText}>
-                {t(
-                  '처음 위반한 경우 경고를 부여하며, 재발 시 추가 조치가 이어집니다.',
-                  'First-time violations receive warnings; repeated offenses trigger escalation.'
-                )}
-              </p>
-            </article>
-            <article className={styles.timelineCard}>
-              <span className={styles.cornerSquare} />
-              <p className={styles.timelineDate}>{t('임시 정지', 'Temporary Suspension')}</p>
-              <h3 className={styles.timelineTitle}>{t('중대 위반', 'Serious Violation')}</h3>
-              <p className={styles.timelineText}>
-                {t(
-                  '고의적 비매너, 버그 악용, 반복 위반 시 즉시 퇴장되고 일정 기간 접속이 제한될 수 있으며, 적용 기간을 별도로 안내받게 됩니다.',
-                  'Intentional misconduct, exploits, or repeated violations can lead to immediate removal and a timed suspension, with the duration shared directly with you.'
-                )}
-              </p>
-            </article>
-            <article className={styles.timelineCard}>
-              <span className={styles.cornerSquare} />
-              <p className={styles.timelineDate}>{t('영구 차단', 'Permanent Ban')}</p>
-              <h3 className={styles.timelineTitle}>{t('치명적 위반', 'Severe Violation')}</h3>
-              <p className={styles.timelineText}>
-                {t(
-                  '중대한 핵 사용, 테러, 복구 불가능한 피해 발생 시 영구 차단됩니다. 이의신청은 문의 페이지를 통해 부탁드립니다. 부적절한 신청은 가중 처벌됩니다.',
-                  'Severe cheating, griefing, or irreversible damage results in permanent ban. Please submit appeals through the Support page. Frivolous appeals may result in harsher penalties.'
-                )}
-              </p>
-            </article>
+      {/* ─── Tier 2: Full Official Regulations ─── */}
+      <section id="full-regulations" className={styles.fullSection} aria-labelledby="full-reg-heading">
+        <div className={styles.sectionTop}>
+          <div>
+            <p className={styles.sectionEyebrow}>{t('상세 이용 규정 전문', 'Full Official Regulations')}</p>
+            <h2 id="full-reg-heading" className={styles.sectionHeading}>
+              {language === 'ko' ? fullRegulationMeta.titleKo : fullRegulationMeta.titleEn}
+            </h2>
+            <div className={styles.regSubtitleRow}>
+              <p className={styles.regSubtitle}>{fullRegulationMeta.subtitle}</p>
+              <span className={styles.regStat}>
+                {t('제1장~제8장 · 총 33조 + 부칙 4조', '8 Chapters · 33 Articles + 4 Addenda')}
+              </span>
+            </div>
           </div>
         </div>
+
+        {language === 'en' && (
+          <p className={styles.bindingNote}>{fullRegulationMeta.bindingNoteEn}</p>
+        )}
+
+        <div className={styles.controls}>
+          <div className={styles.searchWrap}>
+            <input
+              type="search"
+              className={styles.searchInput}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t(
+                '조항·키워드 검색 (예: 함정, 토지, 복제)',
+                'Search rules (e.g., trap, land, vanilla)',
+              )}
+              aria-label={t('이용 규정 검색', 'Search server regulations')}
+            />
+            {query.length > 0 && (
+              <button
+                type="button"
+                className={styles.searchClear}
+                onClick={() => setQuery('')}
+                aria-label={t('검색어 지우기', 'Clear search')}
+              >
+                ×
+              </button>
+            )}
+          </div>
+
+          <div
+            className={styles.chapterFilters}
+            role="group"
+            aria-label={t('장별 필터', 'Filter by chapter')}
+          >
+            <button
+              type="button"
+              className={`${styles.filterChip} ${activeChapter === 'all' ? styles.filterChipActive : ''}`}
+              aria-pressed={activeChapter === 'all'}
+              onClick={() => setActiveChapter('all')}
+            >
+              {t('전체 보기', 'All')}
+            </button>
+            {fullRegulationChapters.map((chapter) => {
+              const active = activeChapter === chapter.id;
+              const chipLabel =
+                language === 'ko'
+                  ? chapter.isAddendum
+                    ? chapter.labelKo
+                    : `${chapter.labelKo} ${chapter.shortKo}`
+                  : chapter.isAddendum
+                    ? chapter.labelEn
+                    : `${chapter.labelEn.replace('Chapter ', 'Ch. ')} ${chapter.shortEn}`;
+
+              return (
+                <button
+                  key={chapter.id}
+                  type="button"
+                  className={`${styles.filterChip} ${active ? styles.filterChipActive : ''}`}
+                  aria-pressed={active}
+                  onClick={() => setActiveChapter(chapter.id)}
+                >
+                  {chipLabel}
+                </button>
+              );
+            })}
+          </div>
+
+          {isFiltered && (
+            <div className={styles.filterStatus} aria-live="polite">
+              <span>
+                {t(
+                  `표시 중인 조항 ${totalMatchedArticles}개`,
+                  `Showing ${totalMatchedArticles} matching articles`,
+                )}
+              </span>
+              <button
+                type="button"
+                className={styles.resetBtn}
+                onClick={() => {
+                  setQuery('');
+                  setActiveChapter('all');
+                }}
+              >
+                {t('필터 초기화', 'Reset filter')}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {visibleChapters.length === 0 ? (
+          <div className={styles.emptyState}>
+            <p>
+              {t(
+                '검색어와 일치하는 조항이 없습니다.',
+                'No regulation articles matched your search.',
+              )}
+            </p>
+            <button
+              type="button"
+              className={styles.resetBtn}
+              onClick={() => {
+                setQuery('');
+                setActiveChapter('all');
+              }}
+            >
+              {t('전체 규정 다시 보기', 'Show all regulations')}
+            </button>
+          </div>
+        ) : (
+          <div className={styles.chaptersStack}>
+            {visibleChapters.map((chapter) => {
+              const firstNum = chapter.articles[0]?.numberKo ?? '';
+              const lastNum = chapter.articles[chapter.articles.length - 1]?.numberKo ?? '';
+              const rangeLabel =
+                firstNum && lastNum && firstNum !== lastNum
+                  ? `${firstNum}~${lastNum}`
+                  : firstNum;
+
+              return (
+                <section
+                  key={chapter.id}
+                  id={chapter.id}
+                  className={styles.chapterCard}
+                  aria-labelledby={`${chapter.id}-title`}
+                >
+                  <header className={styles.chapterHeader}>
+                    <div className={styles.chapterTitleGroup}>
+                      <span className={styles.chapterLabel}>
+                        {language === 'ko'
+                          ? chapter.isAddendum
+                            ? 'ADDENDUM'
+                            : chapter.labelKo
+                          : chapter.labelEn}
+                      </span>
+                      <h3 id={`${chapter.id}-title`} className={styles.chapterTitle}>
+                        {language === 'ko' ? chapter.titleKo : chapter.titleEn}
+                      </h3>
+                    </div>
+                    {rangeLabel && <span className={styles.chapterRange}>{rangeLabel}</span>}
+                  </header>
+
+                  <div className={styles.articleList}>
+                    {chapter.articles.map((article) => (
+                      <article key={article.id} id={article.id} className={styles.article}>
+                        <div className={styles.articleHeader}>
+                          <h4 className={styles.articleHeading}>
+                            {language === 'ko' ? article.headingKo : article.headingEn}
+                          </h4>
+                          {language === 'en' && (
+                            <p className={styles.articleHeadingSub}>{article.headingKo}</p>
+                          )}
+                        </div>
+
+                        <div className={styles.clauseList}>
+                          {article.clauses.map((clause, clauseIndex) => (
+                            <div key={`${article.id}-c-${clauseIndex}`}>
+                              {clause.marker ? (
+                                <div className={styles.clauseRow}>
+                                  <span className={styles.clauseMarker} aria-hidden="true">
+                                    {clause.marker}
+                                  </span>
+                                  <div className={styles.clauseBody}>
+                                    <p className={styles.clauseText}>{clause.textKo}</p>
+                                    {clause.items.length > 0 && (
+                                      <ol className={styles.subItemList}>
+                                        {clause.items.map((item, itemIndex) => (
+                                          <li
+                                            key={`${article.id}-c-${clauseIndex}-i-${itemIndex}`}
+                                            className={styles.subItem}
+                                          >
+                                            <span className={styles.subMarker} aria-hidden="true">
+                                              {item.marker}
+                                            </span>
+                                            <span className={styles.subText}>{item.textKo}</span>
+                                          </li>
+                                        ))}
+                                      </ol>
+                                    )}
+                                  </div>
+                                </div>
+                              ) : (
+                                <div>
+                                  <p className={styles.clausePlain}>{clause.textKo}</p>
+                                  {clause.items.length > 0 && (
+                                    <ol className={styles.subItemList}>
+                                      {clause.items.map((item, itemIndex) => (
+                                        <li
+                                          key={`${article.id}-c-${clauseIndex}-i-${itemIndex}`}
+                                          className={styles.subItem}
+                                        >
+                                          <span className={styles.subMarker} aria-hidden="true">
+                                            {item.marker}
+                                          </span>
+                                          <span className={styles.subText}>{item.textKo}</span>
+                                        </li>
+                                      ))}
+                                    </ol>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        )}
+
+        <aside className={styles.supportStrip}>
+          <div className={styles.supportCopy}>
+            <h3>{t('신고 · 이의신청 및 피해 복구', 'Reports, Appeals & Damage Recovery')}</h3>
+            <p>
+              {t(
+                '규정 위반 신고 및 제재 이의신청은 문의 페이지를 통해 비공개로 접수해 주세요. 피해 복구 기준은 복구 가이드라인에서 확인할 수 있습니다.',
+                'Submit rule violation reports and sanction appeals privately through the Support page. See the Recovery Guidelines for restoration criteria.',
+              )}
+            </p>
+          </div>
+          <div className={styles.supportActions}>
+            <Link href="/support" className={styles.jumpPillPrimary}>
+              {t('문의 페이지로 이동', 'Open Support Page')} →
+            </Link>
+            <Link href="/recovery-guidelines" className={styles.jumpPill}>
+              {t('피해 복구 가이드라인', 'Recovery Guidelines')}
+            </Link>
+          </div>
+        </aside>
       </section>
     </DocsLayout>
   );

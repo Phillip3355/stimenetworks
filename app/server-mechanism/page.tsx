@@ -13,33 +13,59 @@ export default function ServerMechanism() {
   const { nodes } = serverMechanismFlow;
 
   return (
-    <DocsLayout toc={[{ id: 'crossplay-title', labelKo: 'Java × Bedrock', labelEn: 'Java × Bedrock' }, { id: 'connection-flow-title', labelKo: 'Rust 아키텍처 흐름', labelEn: 'Rust architecture flow' }, ...nodes.map((node) => ({ id: `connection-${node.id}`, labelKo: node.eyebrowKo, labelEn: node.eyebrowEn }))]}>
-      <GuideHeader eyebrow="STIMEMC / ARCHITECTURE" titleKo="Geyser 없는 자체 프로토콜, Rust 서버 코어" titleEn="Native Rust core. In-house crossplay." descriptionKo="StimeMC는 ViaProxy·Geyser 같은 외부 브리지 없이 Rust로 구현된 서버 코어와 자체 프로토콜로 Java × Bedrock 크로스플레이를 처리합니다." descriptionEn="StimeMC handles Java × Bedrock crossplay directly inside a Rust server core using an in-house protocol—without external ViaProxy or Geyser bridges." />
+    <DocsLayout
+      toc={[
+        { id: 'crossplay-title', labelKo: 'Java × Bedrock', labelEn: 'Java × Bedrock' },
+        { id: 'connection-flow-title', labelKo: '서버 기술 구성', labelEn: 'Server setup' },
+        ...nodes.map((node) => ({ id: `connection-${node.id}`, labelKo: node.eyebrowKo, labelEn: node.eyebrowEn })),
+      ]}
+    >
+      <GuideHeader
+        eyebrow="STIMEMC / SERVER SETUP"
+        titleKo="26.4 Terralith 야생 서버 구조"
+        titleEn="How the 26.4 Terralith server works"
+        descriptionKo="레드스톤·공장·지형을 바닐라 그대로 유지하는 Fabric 0.20.1 + Java 25 ZGC 서버입니다. Java × Bedrock 크로스플레이, 시야 8~32청크 조절, 근접 보이스, Playit 3-터널, Jarvis 자동 점검 및 백업을 한 대의 Linux 호스트로 운영합니다."
+        descriptionEn="A vanilla-faithful Fabric 0.20.1 + Java 25 ZGC survival server combining Java × Bedrock crossplay, 8–32 chunk view distance, optional proximity voice, Playit 3-tunnel routing, and Jarvis automated backups on one Linux host."
+      />
       <CrossplayBridge compact />
       <section className={styles.technologySection} aria-labelledby="connection-flow-title">
-          <header data-scroll-reveal className={styles.technologyIntro}>
-            <div><p className={styles.editorialLabel}>{t('아키텍처 설계', 'CORE ARCHITECTURE')}</p>
-            <h2 id="connection-flow-title" className={styles.editorialHeading}>{t('Rust 서버 코어와 자체 프로토콜 흐름', 'Rust core & custom protocol flow')}</h2></div>
-            <span className={styles.implementationTag}>RUST CORE + CUSTOM PROTOCOL</span>
-          </header>
-          <div className={styles.implementationNote}><span className={styles.editorialLabel}>BENCHMARK STATUS / UNPUBLISHED</span><p>{t('본 문서는 외부 브리지 제거와 GC 없는 네이티브 실행을 지향하는 아키텍처 방향을 설명합니다. 실측 벤치마크 수치와 신규 서버의 지원 버전은 정식 가동 전까지 임의로 기재하지 않습니다.', 'This document describes the architecture direction toward zero external bridges and GC-free native execution. Measured benchmarks and confirmed game versions remain unpublished until launch.')}</p></div>
+        <header data-scroll-reveal className={styles.technologyIntro}>
+          <div>
+            <p className={styles.editorialLabel}>{t('기술 구성 상세', 'TECHNICAL DETAILS')}</p>
+            <h2 id="connection-flow-title" className={styles.editorialHeading}>
+              {t('Fabric 0.20.1 · Java 25 ZGC · Playit & Jarvis', 'Fabric 0.20.1 · Java 25 ZGC · Playit & Jarvis')}
+            </h2>
+          </div>
+          <span className={styles.implementationTag}>FABRIC 0.20.1 · JAVA 25 ZGC · JARVIS</span>
+        </header>
+        <div className={styles.implementationNote}>
+          <span className={styles.editorialLabel}>TEST SERVER · 2026-12-07</span>
+          <p>
+            {t(
+              'mc-fabric-staging.service(26.3): 4.4일(379,610초) 연속 가동 · 20.0 TPS · 0.06ms MSPT · 힙 6.96% · ZGC 정지 ≤0.042ms. 26.4 출시 후 본 월드 생성·사전 로딩과 Playit 3-터널 등록을 마치고 오픈합니다.',
+              'mc-fabric-staging (26.3): 4.4d (379,610s) uptime · 20.0 TPS · 0.06ms MSPT · 6.96% heap · ZGC pause ≤0.042ms. Public launch follows 26.4 release, world pregen, and Playit 3-tunnel setup.',
+            )}
+          </p>
+        </div>
 
-          <ol className={styles.technologyFlow} aria-label={t('StimeMC 아키텍처 흐름', 'StimeMC architecture flow')}>
-            {nodes.map((node) => (
-              <li data-scroll-reveal className={styles.technologyNode} key={node.id} id={`connection-${node.id}`}>
-                <article className={styles.technologyBody}>
-                  <div className={styles.technologyCopy}>
-                    <p className={styles.editorialLabel}>{isKorean ? node.eyebrowKo : node.eyebrowEn}</p>
-                    <h3>{isKorean ? node.titleKo : node.titleEn}</h3>
-                    <p>{isKorean ? node.descriptionKo : node.descriptionEn}</p>
-                  </div>
-                  <ul className={styles.technologyPoints}>
-                    {(isKorean ? node.pointsKo : node.pointsEn).map((point) => <li key={point}>{point}</li>)}
-                  </ul>
-                </article>
-              </li>
-            ))}
-          </ol>
+        <ol className={styles.technologyFlow} aria-label={t('StimeMC 서버 기술 구성', 'StimeMC server technical flow')}>
+          {nodes.map((node) => (
+            <li data-scroll-reveal className={styles.technologyNode} key={node.id} id={`connection-${node.id}`}>
+              <article className={styles.technologyBody}>
+                <div className={styles.technologyCopy}>
+                  <p className={styles.editorialLabel}>{isKorean ? node.eyebrowKo : node.eyebrowEn}</p>
+                  <h3>{isKorean ? node.titleKo : node.titleEn}</h3>
+                  <p>{isKorean ? node.descriptionKo : node.descriptionEn}</p>
+                </div>
+                <ul className={styles.technologyPoints}>
+                  {(isKorean ? node.pointsKo : node.pointsEn).map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            </li>
+          ))}
+        </ol>
       </section>
     </DocsLayout>
   );

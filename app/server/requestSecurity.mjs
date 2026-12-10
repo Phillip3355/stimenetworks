@@ -27,10 +27,29 @@ export async function readSmallJson(request, maxBytes = 2048) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
+export function resolveRequestOrigin(request) {
+  const parsed = new URL(request.url);
+  const rawHost =
+    request.headers.get('x-forwarded-host')?.split(',')[0]?.trim() ||
+    request.headers.get('host')?.trim() ||
+    '';
+  const rawProto =
+    request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim() ||
+    parsed.protocol.replace(/:$/, '') ||
+    'http';
+  const safeProto = rawProto === 'https' ? 'https' : 'http';
+  if (rawHost && /^[a-zA-Z0-9._:\-[\]]+$/.test(rawHost) && !rawHost.startsWith('0.0.0.0')) {
+    return `${safeProto}://${rawHost}`;
+  }
+  return parsed.origin;
+}
+
 export function isSameOriginRequest(request) {
   const origin = request.headers.get('origin');
-  return request.headers.get('sec-fetch-site') !== 'cross-site'
-    && (!origin || origin === new URL(request.url).origin);
+  if (request.headers.get('sec-fetch-site') === 'cross-site') return false;
+  if (!origin) return true;
+  const expected = resolveRequestOrigin(request);
+  return origin === expected || origin === new URL(request.url).origin;
 }
 
 // Validate identity and object ownership before any privileged notification RPC.

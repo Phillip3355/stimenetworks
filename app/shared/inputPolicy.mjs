@@ -1,5 +1,5 @@
 export const INPUT_LIMITS = Object.freeze({ nickname: 80, inquiryType: 80, content: 8000, purpose: 2000, message: 12000, report: 200000 });
-const reserved = new Set(['api', '_next', 'auth', 'taskboard', 'support', 'join', 'news', 'rules', 'history', 'updates', 'recovery-guidelines', 'server-mechanism', 'manual', 'servers', 'stime-legacy', 'new-server']);
+const reserved = new Set(['api', '_next', 'auth', 'taskboard', 'support', 'join', 'news', 'rules', 'history', 'updates', 'recovery-guidelines', 'server-mechanism', 'manual', 'servers', 'stime-legacy', 'new-server', 'invite', 'map']);
 
 export function normalizeReportSlug(value) {
   if (typeof value !== 'string') return null;

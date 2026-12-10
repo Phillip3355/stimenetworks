@@ -13,6 +13,7 @@ import { listReports, publishReport, getReport, updateReport, deleteReport } fro
 import { useAuthSession } from '../client/useAuthSession';
 import { INPUT_LIMITS, normalizeReportSlug } from '../shared/inputPolicy.mjs';
 import { copyReportLink } from '../shared/reportManagement.mjs';
+import InviteAdminPanel from './InviteAdminPanel';
 import styles from '../styles/functional.module.css';
 
 interface Inquiry {
@@ -71,7 +72,7 @@ function TaskboardContent() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   // 탭 및 보고서 관리 상태
-  const [activeTab, setActiveTab] = useState<'support' | 'report'>('support');
+  const [activeTab, setActiveTab] = useState<'support' | 'report' | 'invites'>('support');
   const [reports, setReports] = useState<ReportRecord[]>([]);
   const [reportSlug, setReportSlug] = useState('');
   const [reportContent, setReportContent] = useState('');
@@ -607,6 +608,17 @@ function TaskboardContent() {
                     >
                       {t('보고서 발행', 'Publish Report')}
                     </button>
+                    <button
+                      onClick={() => setActiveTab('invites')}
+                      className={`${styles.adminTab} ${activeTab === 'invites' ? styles.adminTabActive : ''}`}
+                      style={{
+                        padding: '10px 20px', border: 'none', background: activeTab === 'invites' ? 'var(--color-primary)' : 'transparent',
+                        color: activeTab === 'invites' ? '#fff' : 'var(--color-mute)', borderRadius: '30px', fontWeight: 800, cursor: 'pointer',
+                        fontSize: '1.05rem', transition: 'all 0.2s ease'
+                      }}
+                    >
+                      {t('초대장 관리', 'Invites')}
+                    </button>
                   </div>
 
                 </div>
@@ -994,6 +1006,16 @@ function TaskboardContent() {
                       )}
                     </div>
                   </div>
+                </motion.div>
+              )}
+
+              {activeTab === 'invites' && (
+                <motion.div
+                  key="invites-tab"
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <InviteAdminPanel />
                 </motion.div>
               )}
 

@@ -8,26 +8,26 @@ export const ASCII_CHARSETS = {
 };
 
 /**
- * Palette triples (normalized RGB 0..1) aligned to Mercury 2 tokens:
- * - primaryInk: main glyph ink (warm paper white on dark, deep charcoal on light)
- * - cyanAccent: #18C4C3 / #159999
- * - indigoAccent: #7674FF
- * - orangeAccent: #F0783D
+ * Palette triples (normalized RGB 0..1) aligned to StimeMC signature tokens:
+ * - baseTint: warm cream ink (#FAF8F0)
+ * - accentTint: cyan (#18C4C3)
+ * - indigoTint slot: emerald (#4ADE80) — zero off-theme purple!
+ * - orangeTint: warm orange-gold (#F0783D / #F3C719)
  */
 export const ASCII_PALETTES = {
   dark: {
-    baseTint: [0.98, 0.973, 0.941], // #FAF8F0
-    accentTint: [0.094, 0.769, 0.765], // #18C4C3
-    indigoTint: [0.463, 0.455, 1.0], // #7674FF
-    orangeTint: [0.941, 0.471, 0.239], // #F0783D
+    baseTint: [0.96, 0.96, 0.96], // #F5F5F5 pure crisp white ink on #000000
+    accentTint: [0.094, 0.769, 0.765], // #18C4C3 (S cyan)
+    indigoTint: [0.29, 0.871, 0.502], // #4ADE80 (S emerald)
+    orangeTint: [0.941, 0.471, 0.239], // #F0783D (subtle C orange glint)
     mode: 'dark',
   },
   light: {
-    baseTint: [0.169, 0.165, 0.161], // #2B2A29
-    accentTint: [0.082, 0.6, 0.6], // #159999
-    indigoTint: [0.463, 0.455, 1.0], // #7674FF
-    orangeTint: [0.941, 0.471, 0.239], // #F0783D
-    mode: 'light',
+    baseTint: [0.96, 0.96, 0.96], // #F5F5F5 crisp ink on #000000 surface
+    accentTint: [0.094, 0.769, 0.765], // #18C4C3 (S cyan)
+    indigoTint: [0.29, 0.871, 0.502], // #4ADE80 (S emerald)
+    orangeTint: [0.941, 0.471, 0.239], // #F0783D (subtle C orange glint)
+    mode: 'dark',
   },
 };
 

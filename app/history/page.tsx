@@ -12,27 +12,59 @@ export default function HistoryPage() {
   const isKorean = language === 'ko';
 
   return (
-    <DocsLayout toc={[...historyEntries.map((entry) => ({ id: `history-${entry.year.replace(/[^0-9a-zA-Z]+/g, '-')}`, labelKo: `${entry.year} · ${entry.labelKo}`, labelEn: `${entry.year} · ${entry.labelEn}` })), { id: 'history-today', labelKo: '지금의 방향', labelEn: 'Current direction' }]}>
-      <GuideHeader eyebrow="STIMEMC / ARCHIVE" titleKo="간략한 운영 기록" titleEn="Brief operational record" descriptionKo="초기 자체 호스팅에서 오늘의 Rust 기반 서버 아키텍처로 전환하기까지의 핵심 배경만 간략히 남깁니다." descriptionEn="A concise record of the shift from early self-hosting to today’s Rust-based server architecture." />
-      <div className={styles.historyIndex}><span>{t('핵심 전환 요약', 'Key transitions')}</span><span>2023 — 2026</span></div>
+    <DocsLayout
+      toc={[
+        ...historyEntries.map((entry) => ({
+          id: `history-${entry.year.replace(/[^0-9a-zA-Z]+/g, '-')}`,
+          labelKo: `${entry.year} · ${entry.labelKo}`,
+          labelEn: `${entry.year} · ${entry.labelEn}`,
+        })),
+        { id: 'history-today', labelKo: '지금의 운영 방향', labelEn: 'Current direction' },
+      ]}
+    >
+      <GuideHeader
+        eyebrow="STIMEMC / HISTORY"
+        titleKo="운영 기록"
+        titleEn="Operational history"
+        descriptionKo="초기 자체 호스팅 경험부터 지금의 26.4 Terralith 크로스플레이 단일 야생 서버로 통합하기까지의 흐름을 정리했습니다."
+        descriptionEn="A brief record of how StimeMC grew from early self-hosting into one unified 26.4 Terralith crossplay survival server."
+      />
+      <div className={styles.historyIndex}>
+        <span>{t('주요 변화', 'Key milestones')}</span>
+        <span>2023 — 2026</span>
+      </div>
       <div className={styles.chapters}>
         {historyEntries.map((entry) => {
           const slug = entry.year.replace(/[^0-9a-zA-Z]+/g, '-');
           return (
-          <section data-scroll-reveal key={entry.year} id={`history-${slug}`} className={styles.chapter} aria-labelledby={`title-${slug}`}>
-            <div className={styles.chapterMeta}><span className={styles.chapterYear}>{entry.year}</span><span>{isKorean ? entry.labelKo : entry.labelEn}</span></div>
-            <h2 id={`title-${slug}`}>{isKorean ? entry.titleKo : entry.titleEn}</h2>
-            <p>{isKorean ? entry.descriptionKo : entry.descriptionEn}</p>
-            <ul className={styles.facts}>{(isKorean ? entry.pointsKo : entry.pointsEn).map((point) => <li key={point}>{point}</li>)}</ul>
-          </section>
+            <section data-scroll-reveal key={entry.year} id={`history-${slug}`} className={styles.chapter} aria-labelledby={`title-${slug}`}>
+              <div className={styles.chapterMeta}>
+                <span className={styles.chapterYear}>{entry.year}</span>
+                <span>{isKorean ? entry.labelKo : entry.labelEn}</span>
+              </div>
+              <h2 id={`title-${slug}`}>{isKorean ? entry.titleKo : entry.titleEn}</h2>
+              <p>{isKorean ? entry.descriptionKo : entry.descriptionEn}</p>
+              <ul className={styles.facts}>
+                {(isKorean ? entry.pointsKo : entry.pointsEn).map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </section>
           );
         })}
       </div>
       <section data-scroll-reveal id="history-today" className={styles.direction} aria-labelledby="today-title">
-        <p className={styles.eyebrow}>TODAY / ARCHITECTURE</p>
-        <h2 id="today-title">{t('퍼포먼스와 자체 프로토콜 중심의 재정비', 'Refocused around performance and an in-house protocol')}</h2>
-        <p>{t('현재 공개 운영 중인 서버는 없으며, 기존 커뮤니티 보존 성격의 Stime Legacy와 운영 전 단계의 신규 서버(???) 두 공간으로 단순화했습니다. 기술 구현은 Rust 서버 코어와 자체 크로스플레이 프로토콜에 집중하고 있습니다.', 'No public server is currently live. Spaces are simplified into the private-leaning Stime Legacy and the pre-launch New Server (???), while engineering focuses on the Rust core and custom crossplay protocol.')}</p>
-        <Link href="/server-mechanism">{t('Rust 아키텍처 살펴보기', 'Explore Rust architecture')} <span aria-hidden="true">→</span></Link>
+        <p className={styles.eyebrow}>TODAY · UNIFIED SERVER</p>
+        <h2 id="today-title">{t('하나의 26.4 Terralith 야생 서버와 투명한 운영', 'One 26.4 Terralith server, run openly')}</h2>
+        <p>
+          {t(
+            '예전에 나뉘어 있던 서버 구성을 26.4 Terralith 크로스플레이 야생 서버 하나로 통합했습니다. 바닐라 레드스톤과 공장을 그대로 유지하면서, 누구나 확인할 수 있는 규칙·업데이트 기록·1:1 문의를 중심으로 운영합니다.',
+            'Earlier split plans are now unified into a single 26.4 Terralith crossplay survival server—keeping vanilla redstone and farms intact alongside public rules, changelogs, and 1:1 support.',
+          )}
+        </p>
+        <Link href="/server-mechanism">
+          {t('서버 구조 살펴보기', 'See server setup')} <span aria-hidden="true">→</span>
+        </Link>
       </section>
     </DocsLayout>
   );

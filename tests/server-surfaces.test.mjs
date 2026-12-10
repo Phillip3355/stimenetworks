@@ -97,7 +97,7 @@ test('server route metadata follows a registry launch instead of claiming prepar
   for (const file of ['app/servers/survival/page.tsx', 'app/servers/the-great-war/page.tsx', 'app/servers/page.tsx', 'app/join/layout.tsx']) {
     const metadata = render(file, launched, { metadata: true });
     assert.doesNotMatch(JSON.stringify(metadata), /Coming later|계획|준비|미공개|미정/);
-    assert.match(JSON.stringify(metadata), /New Server|신규 서버|SURVIVAL|공개된 야생/);
+    assert.match(JSON.stringify(metadata), /New Server|신규 서버|26\.4 Terralith|26\.4 평화 야생|SURVIVAL|공개된 야생/);
   }
 });
 

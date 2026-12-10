@@ -45,3 +45,8 @@ next-env.d.ts
 /.superpowers/
 /.worktrees/
 /.codex-devserver.log
+
+# local Tailscale preview media (keep live locally without pushing to Git/Vercel)
+/public/1000days.html
+/public/videos/
+/public/textures/

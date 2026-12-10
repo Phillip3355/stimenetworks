@@ -7,5 +7,33 @@ import styles from '../styles/home-sections.module.css';
 export default function HomeGuide() {
   const { t } = useLanguage();
   const group = getServerGroupPresentation();
-  return <section data-scroll-reveal className={`${styles.section} ${styles.guide}`} aria-labelledby="home-guide-title"><div className={styles.container}><p className={styles.eyebrow}>YOUR NEXT WORLD</p><h2 id="home-guide-title">{t(group.hasActive ? '같이할 세계를 만나보세요.' : '서버 현황과 아키텍처 안내.', 'Server status and architecture.')}</h2><p>{group.hasActive ? t(group.joinDescriptionKo, group.joinDescriptionEn) : t('현재 공개 운영 중인 서버는 없으며, Stime Legacy(비공개 지향)와 신규 서버(운영 전 · ???)로 구성되어 있습니다.', 'No public server is currently live; StimeMC is organized around the private-leaning Stime Legacy and the pre-launch New Server (???).')}</p><div className={styles.actions}><Link href="/servers" className={styles.primary}>{t('서버 구성 살펴보기', 'Explore server status')} <span aria-hidden="true">↗</span></Link><Link href="/server-mechanism" className={styles.secondary}>{t('Rust 아키텍처 보기', 'Rust architecture')} <span aria-hidden="true">↗</span></Link></div></div></section>;
+  return (
+    <section data-scroll-reveal className={`${styles.section} ${styles.guide}`} aria-labelledby="home-guide-title">
+      <div className={styles.container}>
+        <p className={styles.eyebrow}>STIMEMC · 26.4 TERRALITH</p>
+        <h2 id="home-guide-title">
+          {t(
+            group.hasActive ? 'StimeMC 26.4 Terralith 야생 서버' : '26.4 Terralith 야생 오픈 준비 중',
+            group.hasActive ? 'StimeMC 26.4 Terralith Survival' : 'Preparing 26.4 Terralith Survival',
+          )}
+        </h2>
+        <p>
+          {group.hasActive
+            ? t(group.joinDescriptionKo, group.joinDescriptionEn)
+            : t(
+                'Java PC와 Bedrock 모바일·콘솔이 모드 없이 함께 즐기는 26.4 Terralith 크로스플레이 야생 서버입니다.',
+                'A mod-free 26.4 Terralith crossplay survival server for Java PC and Bedrock mobile/console players.',
+              )}
+        </p>
+        <div className={styles.actions}>
+          <Link href="/servers" className={styles.primary}>
+            {t('서버 소개 보기', 'Server details')} <span aria-hidden="true">↗</span>
+          </Link>
+          <Link href="/rules" className={styles.secondary}>
+            {t('서버 규칙 보기', 'Server rules')} <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -36,7 +36,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--m2-dark-surface) 0%, var(--m2-dark-surface) 38%, rgba(4, 20, 20, 0.2) 72%, rgba(4, 20, 20, 0) 100%);
+  background: linear-gradient(90deg, #000000 0%, #000000 38%, rgba(0, 0, 0, 0.25) 72%, rgba(0, 0, 0, 0) 100%);
 }
 
 .breadcrumbs {
@@ -150,10 +150,8 @@
 }
 
 .readingLayout {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 64px;
-  padding-top: 64px;
+  max-width: 860px;
+  padding-top: 56px;
 }
 
 .localNav {
@@ -324,18 +322,22 @@
 }
 
 .actions a:first-child {
-  background: var(--m2-light-ink);
-  color: #ffffff;
-  border-color: var(--m2-light-ink);
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  font-weight: 500;
 }
 
 .actions a:hover {
-  background: var(--m2-light-surface);
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
 }
 
 .actions a:first-child:hover {
-  background: var(--m2-light-ink-secondary);
-  border-color: var(--m2-light-ink-secondary);
+  background: var(--m2-cyan);
+  border-color: var(--m2-cyan);
+  color: #000000;
 }
 
 .hubCopy {
@@ -376,11 +378,6 @@
 }
 
 @media (max-width: 1023px) {
-  .readingLayout {
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 32px;
-  }
-
   .hubCopy {
     gap: 32px;
   }
@@ -396,6 +393,11 @@
   .slotHero,
   .hubIntro {
     padding: calc(var(--nav-height) + 32px + env(safe-area-inset-top)) 0 48px;
+  }
+
+  .breadcrumbs a,
+  .actions a {
+    min-height: 44px;
   }
 
   .visual,

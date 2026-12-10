@@ -125,22 +125,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 12px 20px;
-  border: 1px solid var(--m2-light-ink);
+  min-height: 44px;
+  padding: 12px 22px;
+  border: 1px solid #ffffff;
   border-radius: var(--radius-pill);
-  background: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
   font-size: var(--type-nav);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
   transition: background var(--motion-hover), border-color var(--motion-hover);
 }
 
 .buttonOutline:hover {
-  background: var(--m2-light-ink-secondary);
-  border-color: var(--m2-light-ink-secondary);
+  background: var(--m2-cyan);
+  border-color: var(--m2-cyan);
+  color: #000000;
 }
 
 .container {
@@ -188,7 +189,7 @@
 }
 
 .tabs button[aria-selected='true'] {
-  border-bottom-color: var(--m2-light-ink);
+  border-bottom-color: var(--m2-teal-deep);
   color: var(--m2-light-ink);
   font-weight: 500;
 }
@@ -259,14 +260,14 @@
 .copyValue > button {
   width: fit-content;
   min-width: 44px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 12px 20px;
-  border: 1px solid var(--m2-light-ink);
+  border: 1px solid #ffffff;
   border-radius: var(--radius-pill);
-  background: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
   font-size: var(--type-nav);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.2;
   cursor: pointer;
 }
@@ -384,5 +385,10 @@
   .scope > div,
   .scope > a {
     grid-column: 1;
+  }
+
+  .buttonOutline,
+  .copyValue > button {
+    min-height: 44px;
   }
 }

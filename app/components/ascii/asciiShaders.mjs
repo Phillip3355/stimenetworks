@@ -8,14 +8,11 @@ void main() {
 }
 `;
 
-export const ASCII_FRAGMENT_SHADER = `
+export const ASCII_FIELD_FRAGMENT_SHADER = `
 precision highp float;
 
 varying vec2 v_uv;
 
-uniform sampler2D u_atlas;
-uniform float u_glyphCount;
-uniform vec2 u_grid;
 uniform vec2 u_resolution;
 uniform float u_time;
 uniform float u_fromScene;
@@ -147,7 +144,7 @@ float sdfVoxelMonolith(vec3 p, float t) {
   return min(terrain, floating);
 }
 
-// Scene 4: Interlocking Convergence Rings (Java x Bedrock x Rust Core)
+// Scene 4: Interlocking Convergence Rings (Java x Bedrock x Fabric Core)
 float sdfConvergenceRings(vec3 p, float t) {
   float t1 = sdTorus(p, vec2(0.76, 0.095));
   vec3 p2 = p;
@@ -244,19 +241,18 @@ vec3 calcNormal(vec3 p, float t) {
 float calcAO(vec3 p, vec3 n, float t) {
   float occ = 0.0;
   float sca = 1.0;
-  for (int i = 0; i < 4; i++) {
-    float h = 0.04 + 0.11 * float(i);
+  for (int i = 0; i < 2; i++) {
+    float h = 0.05 + 0.14 * float(i);
     float d = mapScene(p + h * n, t);
     occ += (h - d) * sca;
     sca *= 0.65;
   }
-  return clamp(1.0 - 1.6 * occ, 0.2, 1.0);
+  return clamp(1.0 - 1.5 * occ, 0.2, 1.0);
 }
 
 void main() {
-  vec2 cellCoord = floor(v_uv * u_grid);
-  vec2 cellUV = fract(v_uv * u_grid);
-  vec2 cellCenter = (cellCoord + 0.5) / u_grid;
+  // Pass 1 executes on a cols x rows FBO so each pixel represents one ASCII cell.
+  vec2 cellCenter = v_uv;
 
   float aspect = u_resolution.x / max(u_resolution.y, 1.0);
   // Bounded <=12px equivalent pointer spatial shift
@@ -274,16 +270,16 @@ void main() {
   float minDist = 10.0;
   bool hit = false;
 
-  for (int i = 0; i < 40; i++) {
+  for (int i = 0; i < 28; i++) {
     vec3 pos = ro + rd * dist;
     float d = mapScene(pos, t);
     minDist = min(minDist, d);
-    if (d < 0.006) {
+    if (d < 0.01) {
       hit = true;
       break;
     }
-    if (dist > 5.2) break;
-    dist += d * 0.88;
+    if (dist > 5.0) break;
+    dist += d * 0.92;
   }
 
   float lum = 0.0;
@@ -346,12 +342,6 @@ void main() {
     return;
   }
 
-  // Stable glyph quantization (zero random per-frame flicker)
-  float glyphIndex = floor(clampedLum * (u_glyphCount - 0.001));
-  float atlasU = (glyphIndex + clamp(cellUV.x, 0.02, 0.98)) / u_glyphCount;
-  float atlasV = 1.0 - clamp(cellUV.y, 0.02, 0.98);
-  float glyphAlpha = texture2D(u_atlas, vec2(atlasU, atlasV)).a;
-
   // Structural Mercury 2 palette blending
   vec3 inkColor = u_baseTint;
   inkColor = mix(inkColor, u_accentTint, clamp(cyanWeight * 0.68, 0.0, 0.75));
@@ -359,13 +349,51 @@ void main() {
   inkColor = mix(inkColor, u_orangeTint, clamp(orangeWeight * 0.72, 0.0, 0.72));
 
   float intensity = smoothstep(0.045, 0.96, clampedLum);
-  float coverage = smoothstep(0.08, 0.82, glyphAlpha);
-  float alpha = clamp(coverage * (u_lightMode > 0.5 ? (0.48 + 0.52 * intensity) : (0.36 + 0.64 * intensity)), 0.0, 1.0);
   vec3 finalColor = u_lightMode > 0.5
     ? inkColor
     : inkColor * (0.58 + 0.42 * intensity);
 
+  // Store unpremultiplied ink color in RGB and quantized cell luminance in A.
+  gl_FragColor = vec4(finalColor, clampedLum);
+}
+`;
+
+export const ASCII_FRAGMENT_SHADER = ASCII_FIELD_FRAGMENT_SHADER;
+
+export const ASCII_COMPOSITE_FRAGMENT_SHADER = `
+precision mediump float;
+
+varying vec2 v_uv;
+
+uniform sampler2D u_fieldTex;
+uniform sampler2D u_atlas;
+uniform float u_glyphCount;
+uniform vec2 u_grid;
+uniform float u_lightMode;
+
+void main() {
+  vec2 cellCoord = min(floor(v_uv * u_grid), u_grid - 1.0);
+  vec2 cellUV = fract(v_uv * u_grid);
+  vec2 cellSampleUV = (cellCoord + 0.5) / u_grid;
+
+  vec4 cell = texture2D(u_fieldTex, cellSampleUV);
+  float clampedLum = cell.a;
+  if (clampedLum < 0.045) {
+    gl_FragColor = vec4(0.0);
+    return;
+  }
+
+  // Stable glyph quantization (zero random per-frame flicker)
+  float glyphIndex = floor(clampedLum * (u_glyphCount - 0.001));
+  float atlasU = (glyphIndex + clamp(cellUV.x, 0.02, 0.98)) / u_glyphCount;
+  float atlasV = 1.0 - clamp(cellUV.y, 0.02, 0.98);
+  float glyphAlpha = texture2D(u_atlas, vec2(atlasU, atlasV)).a;
+
+  float intensity = smoothstep(0.045, 0.96, clampedLum);
+  float coverage = smoothstep(0.08, 0.82, glyphAlpha);
+  float alpha = clamp(coverage * (u_lightMode > 0.5 ? (0.48 + 0.52 * intensity) : (0.36 + 0.64 * intensity)), 0.0, 1.0);
+
   // Premultiplied alpha output so empty cell pixels remain 100% transparent
-  gl_FragColor = vec4(finalColor * alpha, alpha);
+  gl_FragColor = vec4(cell.rgb * alpha, alpha);
 }
 `;

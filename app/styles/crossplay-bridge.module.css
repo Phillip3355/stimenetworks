@@ -136,7 +136,7 @@
 .bridge p {
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(4, 20, 20, 0.85);
+  color: rgba(0, 0, 0, 0.85);
   margin-top: 6px;
   word-break: keep-all;
 }
@@ -158,7 +158,8 @@
 
 .worlds {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 440px);
+  justify-content: center;
   gap: 16px;
 }
 
@@ -341,8 +342,14 @@
 }
 
 .compact .note a {
-  background: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 500;
+}
+
+.compact .note a:hover {
+  background: var(--m2-cyan);
+  color: #000000;
 }
 
 @media (max-width: 1024px) {

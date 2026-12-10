@@ -123,7 +123,7 @@
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
-  background: var(--m2-light-ink);
+  background: var(--m2-teal-deep);
 }
 
 .serverGrid {
@@ -172,14 +172,14 @@
 
 .copyValue button {
   width: fit-content;
-  border: 1px solid var(--m2-light-ink);
+  border: 1px solid #ffffff;
   border-radius: var(--radius-pill);
-  background: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
   padding: 10px 20px;
-  min-height: 40px;
+  min-height: 44px;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .copyValue input,

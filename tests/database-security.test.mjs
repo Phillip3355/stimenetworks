@@ -193,4 +193,95 @@ test('database enforces authorization even when the browser is bypassed', async 
         (SELECT count(*) FROM support_admins) AS admins`)).rows[0], before);
     }
   });
+  await t.test('invite system denies anon/authenticated direct access and enforces 24h unlimited service_role workflow', async () => {
+    for (const slug of ['invite', 'map']) {
+      await assert.rejects(() => asUser(db, admin, `INSERT INTO reports(slug,content) VALUES ('${slug}','Reserved')`), error => error.code === '23514');
+    }
+    for (const role of ['anon', 'authenticated']) {
+      await db.exec(`SET ROLE ${role}`);
+      try {
+        await assert.rejects(() => db.query('SELECT * FROM public.member_invites'));
+        await assert.rejects(() => db.query('SELECT * FROM public.invite_acceptances'));
+        await assert.rejects(() => db.query('SELECT * FROM private.invite_gate_config'));
+        await assert.rejects(() => db.query('SELECT * FROM public.get_invite_gate_config()'));
+        await assert.rejects(() => db.query('SELECT * FROM public.list_admin_invites()'));
+      } finally {
+        await db.exec('RESET ROLE');
+      }
+    }
+
+    await db.exec('SET ROLE service_role');
+    try {
+      const rotated = (await db.query(`SELECT * FROM public.rotate_invite_entry_key('${'a'.repeat(64)}', 'abcd…wxyz', 'admin@example.com')`)).rows[0];
+      assert.equal(rotated.entry_key_version, 2);
+
+      const updatedCfg = (await db.query(`SELECT * FROM public.update_invite_gate_config('https://open.kakao.com/o/test', 'stime26', 'https://discord.gg/test', 'admin@example.com')`)).rows[0];
+      assert.equal(updatedCfg.kakao_url, 'https://open.kakao.com/o/test');
+      assert.equal(updatedCfg.kakao_code, 'stime26');
+      assert.equal(updatedCfg.discord_url, 'https://discord.gg/test');
+
+      const invite = (await db.query(`SELECT * FROM public.create_member_invite('${'b'.repeat(64)}', 'efgh…1234', 'Phillip', 'Test group', 24, 'actor-1')`)).rows[0];
+      assert.equal(invite.inviter_name, 'Phillip');
+      assert.equal(invite.accept_count, 0);
+
+      // Unlimited accepts within 24 hours
+      const firstAccept = (await db.query(`SELECT * FROM public.accept_member_invite('${'b'.repeat(64)}', 'guest-1')`)).rows[0];
+      const secondAccept = (await db.query(`SELECT * FROM public.accept_member_invite('${'b'.repeat(64)}', 'guest-2')`)).rows[0];
+      assert.equal(firstAccept.accept_count, 1);
+      assert.equal(secondAccept.accept_count, 2);
+      assert.equal(secondAccept.kakao_url, 'https://open.kakao.com/o/test');
+      assert.equal(secondAccept.kakao_code, 'stime26');
+      assert.equal(secondAccept.discord_url, 'https://discord.gg/test');
+
+      // Revoking immediately blocks subsequent accepts
+      const revoked = (await db.query(`SELECT * FROM public.revoke_member_invite('${invite.id}')`)).rows[0];
+      assert.ok(revoked.revoked_at);
+      const afterRevoke = (await db.query(`SELECT * FROM public.accept_member_invite('${'b'.repeat(64)}', 'guest-3')`)).rows;
+      assert.equal(afterRevoke.length, 0);
+    } finally {
+      await db.exec('RESET ROLE');
+    }
+  });
+  await t.test('map_markers enforces public read for anon/users and admin-only writes', async () => {
+    const publicMarker = (await asUser(
+      db,
+      admin,
+      `INSERT INTO public.map_markers (dimension, category, title, description, builder_name, x, y, z, is_public)
+       VALUES ('overworld', 'town', 'Spawn Plaza', 'Central square', 'StimeMC', 0, 68, 0, true)
+       RETURNING id, title, is_public`,
+    )).rows[0];
+    const hiddenMarker = (await asUser(
+      db,
+      admin,
+      `INSERT INTO public.map_markers (dimension, category, title, description, builder_name, x, y, z, is_public)
+       VALUES ('nether', 'nether_hub', 'Admin Base', 'Private draft', 'Admin', 120, 128, -40, false)
+       RETURNING id`,
+    )).rows[0];
+
+    await db.exec('SET ROLE anon');
+    try {
+      const anonRows = (await db.query('SELECT id, title FROM public.map_markers')).rows;
+      assert.deepEqual(anonRows.map((r) => r.id), [publicMarker.id]);
+      await assert.rejects(() =>
+        db.query(`INSERT INTO public.map_markers (dimension, category, title, x, z) VALUES ('overworld', 'build', 'Hack', 1, 1)`),
+      );
+    } finally {
+      await db.exec('RESET ROLE');
+    }
+
+    const userRows = (await asUser(db, owner, 'SELECT id FROM public.map_markers')).rows;
+    assert.deepEqual(userRows.map((r) => r.id), [publicMarker.id]);
+    await assert.rejects(() =>
+      asUser(db, owner, `INSERT INTO public.map_markers (dimension, category, title, x, z) VALUES ('overworld', 'build', 'Nope', 10, 10)`),
+    );
+    await asUser(db, owner, `DELETE FROM public.map_markers WHERE id = '${publicMarker.id}'`);
+    assert.equal((await asUser(db, admin, 'SELECT count(*)::int AS c FROM public.map_markers')).rows[0].c, 2);
+
+    const adminRows = (await asUser(db, admin, 'SELECT id FROM public.map_markers ORDER BY created_at ASC')).rows;
+    assert.equal(adminRows.length, 2);
+    assert.ok(adminRows.some((r) => r.id === hiddenMarker.id));
+
+    await asUser(db, admin, `DELETE FROM public.map_markers WHERE id IN ('${publicMarker.id}', '${hiddenMarker.id}')`);
+    assert.equal((await asUser(db, admin, 'SELECT count(*)::int AS c FROM public.map_markers')).rows[0].c, 0);
+  });
 });

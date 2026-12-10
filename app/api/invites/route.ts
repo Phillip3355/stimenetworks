@@ -1,0 +1,7 @@
+import { handleCreateInvite } from '../../server/inviteRoutes.mjs';
+
+export const maxDuration = 15;
+
+export async function POST(request: Request) {
+  return handleCreateInvite(request);
+}

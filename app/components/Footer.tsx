@@ -27,16 +27,16 @@ export default function Footer() {
           <div className="footerIdentity">
             <p className="footerTitle">
               <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-                <rect x="2" y="2" width="7" height="7" fill="currentColor" />
-                <rect x="11" y="11" width="7" height="7" fill="currentColor" />
+                <rect x="2" y="2" width="7" height="7" fill="var(--m2-emerald)" />
                 <rect x="11" y="2" width="7" height="7" fill="var(--m2-cyan)" />
+                <rect x="11" y="11" width="7" height="7" fill="var(--m2-orange)" />
               </svg>
-              <span>Stime Networks</span>
+              <span>StimeMC</span>
             </p>
             <p className="footerText">
               {t(
-                'StimeMC는 비공개 지향의 Stime Legacy와 운영 전 단계의 신규 서버로 구성된 마인크래프트 네트워크입니다.',
-                'StimeMC is a Minecraft network organized around the private-leaning Stime Legacy and a pre-launch New Server.',
+                '26.4 Terralith 크로스플레이 야생 서버. 투명한 커뮤니티, 업데이트 기록, 명확한 규칙으로 운영합니다.',
+                '26.4 Terralith crossplay survival server with an open community, public updates, and clear rules.',
               )}
             </p>
             <p className="footerText">{t(brandProfile.crossplayKo, brandProfile.crossplayEn)}</p>
@@ -73,8 +73,8 @@ export default function Footer() {
           })}
         </div>
         <div className="footerBottom">
-          <span>© 2026 Stime Networks · StimeMC</span>
-          <span>{t('여러 세계, 하나의 Stime.', 'One community. More worlds.')}</span>
+          <span>© 2026 StimeMC</span>
+          <span>{t('함께 오래 즐길 수 있는 야생 서버', 'A survival server built to last')}</span>
         </div>
       </div>
     </footer>

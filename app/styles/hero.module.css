@@ -84,25 +84,28 @@
 }
 
 .primary {
-  background: var(--m2-dark-white);
-  border-color: var(--m2-dark-white);
-  color: var(--m2-dark-canvas);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+  font-weight: 500;
 }
 
 .primary:hover {
-  background: var(--m2-light-canvas);
-  border-color: var(--m2-light-canvas);
+  background: var(--m2-cyan);
+  border-color: var(--m2-cyan);
+  color: #000000;
 }
 
 .secondary {
   background: transparent;
-  border-color: var(--m2-dark-hairline-strong);
-  color: var(--m2-dark-ink);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .secondary:hover {
-  background: var(--m2-dark-surface-elevated);
-  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
 }
 
 .artColumn {
@@ -160,18 +163,32 @@
   }
 
   .actions {
-    margin-top: 28px;
+    margin-top: 24px;
+    gap: 10px;
   }
 
   .primary,
   .secondary {
-    min-height: 44px;
-    padding: 12px 20px;
+    min-height: 46px;
+    padding: 12px 22px;
+    font-size: 13px;
   }
 
   .artColumn,
   .asciiStage {
-    min-height: 320px;
-    height: 360px;
+    min-height: 260px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 479px) {
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .primary,
+  .secondary {
+    width: 100%;
   }
 }

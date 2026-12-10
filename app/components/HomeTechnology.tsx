@@ -7,34 +7,34 @@ import styles from '../styles/home-sections.module.css';
 
 const pillars = [
   {
-    tag: 'RUST CORE',
-    metric: 'Native Binary',
-    titleKo: 'Rust 기반 네이티브 서버 코어',
-    titleEn: 'Native server core written in Rust',
+    tag: 'JAVA 25 ZGC · ENGINE',
+    metric: '≤0.042ms',
+    titleKo: '렉과 멈춤을 줄인 가벼운 서버',
+    titleEn: 'Smooth play without GC freezes',
     descriptionKo:
-      '서버 코어를 Rust로 구현해 JVM 가비지 컬렉션(GC) 멈춤 현상을 구조적으로 배제하고, 안정적인 틱 유지와 낮은 메모리 부담을 목표로 설계합니다. (실측 벤치마크 공개 전)',
+      'Java 25 ZGC로 서버가 잠깐 멈추는 현상을 줄였고, 평상시 운영(Moonrise)과 맵 사전 생성(C2ME·Chunky)을 분리해 플레이 중 버벅임이 적습니다.',
     descriptionEn:
-      'Implemented in Rust to eliminate JVM garbage-collection pauses by design, targeting steady tick pacing and lean memory usage. (Benchmarks not yet published.)',
+      'Java 25 ZGC cuts stop-the-world pauses, and separating live play (Moonrise) from map pregen (C2ME + Chunky) keeps frame pacing smooth.',
   },
   {
-    tag: 'CUSTOM PROTOCOL',
-    metric: 'No Geyser',
-    titleKo: '자체 프로토콜 Java × Bedrock 통합',
-    titleEn: 'In-house Java × Bedrock protocol',
+    tag: 'TERRALITH · CROSSPLAY',
+    metric: '8–32 Chunks',
+    titleKo: '모드 없는 크로스플레이 · 넓은 시야',
+    titleEn: 'Mod-free crossplay & flexible view',
     descriptionKo:
-      'Geyser나 ViaProxy 같은 외부 번역 브리지 없이 서버 내부에서 두 에디션의 패킷을 직접 처리하여, 프록시 계층을 거칠 때 생기는 지연과 오버헤드를 줄이는 구조입니다.',
+      'Terralith 지형에서 PC(Java)와 모바일·콘솔(Bedrock)이 추가 모드 없이 함께합니다. 시야는 기본 8청크에서 자바 PC 최대 32청크까지 조절할 수 있고, 근접 보이스도 선택해 쓸 수 있습니다.',
     descriptionEn:
-      'Java and Bedrock packets are handled directly inside the server core—removing external bridge hops, extra relay latency, and translation overhead.',
+      'Java PC and Bedrock mobile/console players share one Terralith world with no mods required. View distance scales from 8 up to 32 chunks on Java PC, with optional proximity voice.',
   },
   {
-    tag: 'ZERO CLIENT MODS',
-    metric: '1 Native Core',
-    titleKo: '클라이언트 설치 없는 통합 환경',
-    titleEn: 'Standard clients, unified core',
+    tag: 'SAFETY · BACKUP',
+    metric: '20.0 TPS',
+    titleKo: '자동 점검 · 매일 백업 · 테러 복구',
+    titleEn: 'Auto health checks, backups & rollback',
     descriptionKo:
-      '별도의 클라이언트 모드나 런처 없이 표준 Java·Bedrock 클라이언트로 접속할 수 있는 방향을 유지하며, 신규 서버 가동 전까지 아키텍처 검증을 이어갑니다.',
+      'Playit 터널로 안전하게 연결하고 15초마다 서버 상태를 점검하며 매일 자동 백업합니다. 테러가 생겨도 Ledger 기록으로 빠르게 되돌릴 수 있습니다. (테스트 20.0 TPS 유지)',
     descriptionEn:
-      'Standard Java and Bedrock clients connect without extra mods or launchers while architecture validation continues ahead of launch.',
+      'Protected via Playit tunnels with 15-second health checks and daily backups. Any griefing can be rolled back quickly with Ledger (20.0 TPS in testing).',
   },
 ];
 
@@ -44,7 +44,6 @@ export default function HomeTechnology() {
   return (
     <section id="technology" className={styles.darkSection} aria-labelledby="home-tech-title">
       <div className={styles.container}>
-        {/* Editorial Statement + Live ASCII Wave Sculpture */}
         <div className={styles.statementSplit}>
           <div className={styles.statementArt}>
             <AsciiBackground
@@ -55,72 +54,66 @@ export default function HomeTechnology() {
           </div>
           <div className={styles.statementCopy}>
             <p className={styles.statementLead}>
+              <span>{t('26.4 Terralith 크로스플레이 야생', '26.4 Terralith crossplay survival')}</span>
               {t(
-                'StimeMC의 서버 아키텍처는 ',
-                'Built on a ',
-              )}
-              <span>{t('Rust 코어와 자체 프로토콜', 'Rust server core and custom protocol')}</span>
-              {t(
-                ' 위에서 Geyser 같은 외부 브리지 없이 Java와 Bedrock을 직접 처리하며, 가볍고 안정적인 틱 유지를 지향합니다.',
-                ', StimeMC handles Java and Bedrock packets directly without Geyser—aiming for lower overhead and steadier tick pacing.',
+                ' — 레드스톤과 공장은 바닐라 그대로 두고, Java와 Bedrock이 한 월드에서 편하게 어울리는 서버입니다.',
+                ' — keeping redstone and farms true to vanilla while Java and Bedrock play together in one world.',
               )}
             </p>
             <Link href="/server-mechanism" className={styles.darkInlineLink}>
-              {t('서버 아키텍처 문서 보기', 'Read server architecture')} <span aria-hidden="true">›</span>
+              {t('서버 구조 자세히 보기', 'See server setup')} <span aria-hidden="true">›</span>
             </Link>
           </div>
         </div>
 
-        {/* Parallel Crossplay Comparison Band */}
         <div className={styles.diffBlock}>
           <header className={styles.twoColHeader}>
             <h2 id="home-tech-title">
               {t(
-                '외부 번역 프록시에서 네이티브 Rust 코어로',
-                'From proxy bridges to a native Rust protocol core',
+                '안정적이고 쾌적한 야생 환경',
+                'Built for smooth vanilla survival',
               )}
             </h2>
             <p className={styles.darkHeaderCopy}>
               {t(
-                '기존 크로스플레이 서버는 앞단 프록시와 번역 브리지를 거쳐 지연과 메모리 부담이 누적됩니다. StimeMC는 외부 브리지 없이 서버 코어 내부의 자체 프로토콜로 직접 연결되는 구조를 채택합니다.',
-                'Conventional crossplay stacks layer external translation bridges in front of a JVM core. StimeMC handles both editions directly inside a Rust core with an in-house protocol.',
+                '바닐라 동작을 망가뜨리는 과한 설정은 쓰지 않고, 레드스톤과 몹 스폰이 정상 작동하는 검증된 Fabric 구성으로 운영합니다.',
+                'Instead of tweaks that break redstone or mob spawns, we use a proven Fabric setup that keeps vanilla mechanics intact.',
               )}
             </p>
           </header>
 
-          <div className={styles.flowTrackGroup} aria-label={t('접속 구조 비교', 'Connection architecture comparison')}>
+          <div className={styles.flowTrackGroup} aria-label={t('StimeMC 서버 구성 요약', 'StimeMC server summary')}>
             <div className={styles.flowRow}>
               <div className={styles.flowLabel}>
-                <span>{t('자체 프로토콜 통합 경로', 'Native Protocol Path')}</span>
-                <strong>StimeMC · Rust Core + Custom Protocol</strong>
+                <span>{t('StimeMC 서버 구성', 'StimeMC Setup')}</span>
+                <strong>Fabric 0.20.1 · Java 25 ZGC · Terralith · Geyser</strong>
               </div>
               <div className={styles.tokenStrip}>
-                <span className={styles.tokenActive}>Java TCP</span>
-                <span className={styles.tokenActive}>Bedrock UDP</span>
-                <span className={styles.tokenActive}>Custom Protocol</span>
-                <span className={styles.tokenActive}>Rust Native Core</span>
-                <span className={styles.tokenActive}>Zero Proxy Hop</span>
-                <span className={styles.tokenActive}>Shared World</span>
+                <span className={styles.tokenActive}>{t('Java × Bedrock 크로스플레이', 'Java × Bedrock Crossplay')}</span>
+                <span className={styles.tokenActive}>{t('Terralith 26.4 지형', 'Terralith 26.4 World')}</span>
+                <span className={styles.tokenActive}>{t('레드스톤·공장 그대로', 'Vanilla Redstone & Farms')}</span>
+                <span className={styles.tokenActive}>{t('ZGC 렉 최소화', 'Low-Pause ZGC')}</span>
+                <span className={styles.tokenActive}>{t('시야 8~32청크', '8–32 Chunk View')}</span>
+                <span className={styles.tokenActive}>{t('자동 백업 · 테러 복구', 'Auto Backup & Rollback')}</span>
               </div>
               <div className={styles.trackBarActive} aria-hidden="true" />
             </div>
 
             <div className={styles.flowRow}>
               <div className={styles.flowLabel}>
-                <span>{t('기존 외부 브리지 방식', 'Legacy Proxy-Translated Stack')}</span>
-                <strong>{t('다단계 프록시 번역 및 JVM GC 오버헤드', 'Multi-hop translation · JVM GC overhead')}</strong>
+                <span>{t('피하고자 한 문제들', 'Common issues we avoid')}</span>
+                <strong>{t('순간 멈춤 현상 · 레드스톤/공장 오작동 · 좁은 고정 시야', 'GC freezes · broken redstone/farms · cramped fixed view')}</strong>
               </div>
               <div className={styles.tokenStrip}>
-                <span className={styles.tokenMuted}>External Proxy</span>
-                <span className={styles.tokenMuted}>Bridge Translation</span>
-                <span className={styles.tokenMuted}>JVM GC Pauses</span>
+                <span className={styles.tokenMuted}>{t('G1GC 350ms 멈춤', 'G1GC 350ms Freezes')}</span>
+                <span className={styles.tokenMuted}>{t('바닐라 회로·몹 변경', 'Altered Vanilla Logic')}</span>
+                <span className={styles.tokenMuted}>{t('고정된 좁은 시야', 'Fixed Narrow View')}</span>
               </div>
               <div className={styles.trackBarMuted} aria-hidden="true" />
             </div>
           </div>
         </div>
 
-        {/* Three Sharp-Cornered Technical Feature Cards (#041414, 0px radius, 40px padding) */}
         <ol className={styles.techCardGrid}>
           {pillars.map((pillar) => (
             <li key={pillar.tag} className={styles.techCard}>

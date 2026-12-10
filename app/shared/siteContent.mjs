@@ -1,8 +1,6 @@
 export const requiredNavigationPaths = [
   '/',
   '/servers',
-  '/stime-legacy',
-  '/new-server',
   '/join',
   '/support',
   '/server-mechanism',
@@ -16,29 +14,29 @@ export const requiredNavigationPaths = [
 export const historyEntries = [
   {
     year: '2023—2024',
-    labelKo: '초기 호스팅 기반',
-    labelEn: 'Early hosting foundation',
-    titleKo: '소규모 자체 호스팅에서 Stime 161까지',
-    titleEn: 'From small self-hosting to Stime 161',
+    labelKo: '초기 운영',
+    labelEn: 'Early days',
+    titleKo: '지인 서버에서 시작한 자체 호스팅 경험',
+    titleEn: 'Starting with small self-hosted worlds',
     descriptionKo:
-      '지인 중심의 소규모 자체 호스팅 서버로 시작해 하드웨어와 서버 운영 경험을 축적했고, 이 흐름은 오늘날 Stime Legacy의 기반이 되었습니다.',
+      '지인들과 함께하던 소규모 자체 호스팅 서버로 시작해, 직접 서버를 다루고 커뮤니티를 운영하는 경험을 쌓았습니다.',
     descriptionEn:
-      'Beginning with small self-hosted worlds among friends, the project built hands-on infrastructure experience that later became Stime Legacy.',
-    pointsKo: ['자체 호스팅 운영 경험 축적', 'Stime Legacy 커뮤니티 형성'],
-    pointsEn: ['Hands-on self-hosting foundation', 'Formation of the Stime Legacy community'],
+      'Started as small self-hosted worlds among friends, building hands-on server and community experience.',
+    pointsKo: ['자체 호스팅 운영 경험 축적', '커뮤니티 규칙과 복구 기준 정립'],
+    pointsEn: ['Hands-on self-hosting experience', 'Established community rules and recovery standards'],
   },
   {
     year: '2026',
-    labelKo: '아키텍처 전환',
-    labelEn: 'Architecture shift',
-    titleKo: '프록시 번역에서 Rust 자체 코어로',
-    titleEn: 'Moving from proxy translation to a Rust core',
+    labelKo: '26.4 단일 서버 통합',
+    labelEn: 'Unified 26.4 server',
+    titleKo: '26.4 Terralith 크로스플레이 야생 서버로 통합',
+    titleEn: 'Unified into one 26.4 Terralith crossplay survival server',
     descriptionKo:
-      '기존 외부 프록시·번역 레이어 운용 과정에서 드러난 지연과 유지보수 한계를 바탕으로, Geyser 없는 자체 프로토콜과 Rust 기반 서버 코어 설계로 방향을 전환했습니다.',
+      '기존에 나뉘어 있던 서버 구성을 26.4 Terralith 크로스플레이 야생 서버 하나로 통합했습니다. 바닐라 레드스톤과 공장을 그대로 유지하는 Fabric 0.20.1 + Java 25 ZGC 환경에 Geyser/Floodgate, Playit 터널, Jarvis 자동 관제를 결합해 운영합니다.',
     descriptionEn:
-      'Learning from the latency and maintenance limits of external proxy translation stacks, StimeMC shifted toward a Rust server core with an in-house crossplay protocol.',
-    pointsKo: ['외부 브리지 의존 제거 방향', 'Rust 기반 서버 코어 전환'],
-    pointsEn: ['Removing external bridge dependency', 'Transitioning to a Rust server core'],
+      'Merged earlier split server plans into one unified 26.4 Terralith crossplay survival server running Fabric 0.20.1 + Java 25 ZGC, Geyser/Floodgate, Playit tunnels, and Jarvis auto-ops while keeping vanilla redstone and farms intact.',
+    pointsKo: ['하나의 26.4 Terralith 야생 서버로 통합', 'Java × Bedrock 크로스플레이 · 투명한 업데이트와 규칙 공개'],
+    pointsEn: ['Unified into one 26.4 Terralith survival server', 'Java × Bedrock crossplay with open updates and rules'],
   },
 ];
 
@@ -47,143 +45,207 @@ export const serverProfile = {
   modScope: 'server-side',
   clientModRequired: false,
   accessModel: 'open',
-  kickerKo: 'Java · Bedrock · Rust 자체 프로토콜',
-  kickerEn: 'Java · Bedrock · Native Rust Protocol',
+  kickerKo: '26.4 Terralith 야생 · Java × Bedrock 크로스플레이',
+  kickerEn: '26.4 Terralith Survival · Java × Bedrock Crossplay',
   playerPromiseKo:
-    '별도 모드 설치 없이 Java와 Bedrock을 하나의 Rust 서버 코어로 연결하는 구조를 지향합니다. 현재 공개 운영 서버는 없으며 Stime Legacy(비공개 지향)와 신규 서버(운영 전)로 구성됩니다.',
+    '별도 모드 설치 없이 Java PC와 Bedrock 모바일·콘솔이 함께 즐기는 마인크래프트 26.4 Terralith 야생 서버입니다. 레드스톤과 공장은 바닐라 그대로 유지됩니다.',
   playerPromiseEn:
-    'Engineered around a native Rust server core that connects Java and Bedrock without installing client mods. No public server is currently live; the group comprises Stime Legacy and the pre-launch New Server.',
+    'A Minecraft 26.4 Terralith survival server for Java PC and Bedrock mobile/console crossplay—without installing client mods, keeping vanilla redstone and farms intact.',
 };
 
 export const serverMechanismFlow = {
   root: {
-    eyebrowKo: 'RUST CORE + CUSTOM PROTOCOL',
-    eyebrowEn: 'RUST CORE + CUSTOM PROTOCOL',
-    titleKo: '외부 브리지 없는 네이티브 통합 코어',
-    titleEn: 'One native Rust core, without external bridges',
+    eyebrowKo: 'FABRIC 0.20.1 · JAVA 25 ZGC · JARVIS',
+    eyebrowEn: 'FABRIC 0.20.1 · JAVA 25 ZGC · JARVIS',
+    titleKo: '바닐라 그대로, 안정적으로 돌아가는 서버 구조',
+    titleEn: 'How the 26.4 Terralith server runs',
     descriptionKo:
-      'StimeMC는 ViaProxy·Geyser 같은 중간 번역 프록시 대신 Rust 서버 코어 내부의 자체 프로토콜 구현으로 Java와 Bedrock을 직접 처리합니다.',
+      'Fabric 0.20.1 + Java 25 Generational ZGC를 기반으로 Moonrise/프리젠 분리, Terralith + Geyser/Floodgate 크로스플레이, 유저별 시야(8~32청크), Simple Voice Chat, Playit 3-터널, Jarvis 자동 관제를 한 대의 Linux 서버에 구성했습니다.',
     descriptionEn:
-      'Instead of external translation proxies like ViaProxy and Geyser, StimeMC handles Java and Bedrock packets directly inside a Rust server core via an in-house protocol.',
+      'Runs Fabric 0.20.1 + Java 25 Generational ZGC with Moonrise/pregen separation, Terralith + Geyser/Floodgate crossplay, 8–32 chunk view distance, Simple Voice Chat, Playit 3-tunnel, and Jarvis auto-ops on one Linux host.',
   },
   nodes: [
     {
-      id: 'java',
+      id: 'runtime',
       index: '01',
-      eyebrowKo: 'JAVA EDITION',
-      eyebrowEn: 'JAVA EDITION',
-      titleKo: 'Java 클라이언트가 코어로 직접 진입합니다',
-      titleEn: 'Java clients connect directly to the core',
+      eyebrowKo: 'HARDWARE & RUNTIME',
+      eyebrowEn: 'HARDWARE & RUNTIME',
+      titleKo: 'Java 25 ZGC + 여유 메모리(Page Cache) 확보',
+      titleEn: 'Java 25 ZGC & OS Page Cache setup',
       descriptionKo:
-        'PC Java 클라이언트의 TCP 연결은 별도 중계 프록시를 거치지 않고 Rust 서버 코어의 프로토콜 수신기로 바로 전달됩니다.',
+        'i7-1165G7(4C/8T) · 15 GiB RAM · NVMe SSD에서 격리된 Temurin Java 25 Generational ZGC(-Xms6G -Xmx8G)를 실행합니다. 남은 5~7 GiB는 Linux 파일 캐시와 관리 도구에 남겨 월드 읽기 지연을 줄였습니다.',
       descriptionEn:
-        'PC Java TCP connections enter the Rust core’s protocol listener directly without passing through a separate relay proxy.',
-      pointsKo: ['표준 Java 클라이언트 그대로 사용', '중간 프록시 홉 제거', '클라이언트 모드 설치 불필요'],
-      pointsEn: ['Standard Java client supported', 'No intermediate proxy hop', 'Zero client mods required'],
+        'Runs isolated Temurin Java 25 Generational ZGC (-Xms6G -Xmx8G) on an i7-1165G7 (4C/8T), 15 GiB RAM, NVMe SSD host, leaving 5–7 GiB for Linux OS Page Cache and management tools.',
+      pointsKo: [
+        '실측 최대 GC 정지: G1GC 350ms → ZGC ≤0.042ms',
+        'Fabric Loader 0.20.1 (테스트 26.3 → 정식 26.4)',
+        '힙 고정(-Xms6G -Xmx8G) + Page Cache 5~7 GiB 확보',
+      ],
+      pointsEn: [
+        'Measured max GC pause: ≤0.042ms on ZGC vs 350ms on G1GC',
+        'Fabric Loader 0.20.1 (testing 26.3 → launch 26.4)',
+        'Fixed -Xms6G -Xmx8G heap + 5–7 GiB OS Page Cache',
+      ],
     },
     {
-      id: 'bedrock',
+      id: 'engine',
       index: '02',
-      eyebrowKo: 'BEDROCK EDITION',
-      eyebrowEn: 'BEDROCK EDITION',
-      titleKo: 'Bedrock 연결도 Geyser 없이 직접 처리합니다',
-      titleEn: 'Bedrock enters directly without Geyser',
+      eyebrowKo: 'ENGINE & VANILLA',
+      eyebrowEn: 'ENGINE & VANILLA',
+      titleKo: '운영용·맵 생성용 엔진 분리, 바닐라 동작 유지',
+      titleEn: 'Separate live & pregen engines, pure vanilla logic',
       descriptionKo:
-        '모바일·Windows·콘솔의 Bedrock UDP 연결은 Geyser 같은 외부 번역 서버를 거치지 않고 자체 구현된 프로토콜 계층에서 바로 해석됩니다.',
+        '실운영(live)에는 Moonrise(워커 2 / I/O 1), 맵 사전 생성(pregen)에는 C2ME + ScalableLux + Chunky만 따로 씁니다(동시 탑재 금지). simulation-distance=8을 유지해 레드스톤 회로와 128블록 몹 스폰이 바닐라 그대로 작동합니다.',
       descriptionEn:
-        'Bedrock UDP streams from mobile, Windows, or consoles are decoded directly by StimeMC’s in-house protocol layer—no external Geyser bridge needed.',
-      pointsKo: ['외부 Geyser 브리지 미사용', 'UDP 패킷을 코어 내부에서 직접 파싱', '별도 런처나 애드온 설치 불필요'],
-      pointsEn: ['No external Geyser bridge', 'UDP packets parsed inside the core', 'No extra launcher or add-ons'],
+        'Uses Moonrise (2 workers / 1 I/O) for live play and C2ME + ScalableLux + Chunky strictly for pregen. Locks simulation-distance=8 so redstone and 128-block mob spawning work exactly like vanilla.',
+      pointsKo: [
+        'Lithium · FerriteCore(메모리 50%+ 절감) · Krypton · Spark 적용',
+        '레드스톤/몹 동작을 바꾸는 옵션(Alternate Current 등) 미사용',
+        '효과가 미미한 비표준 변형 대신 검증된 기본 Fabric 구성 유지',
+      ],
+      pointsEn: [
+        'Lithium, FerriteCore (50%+ RAM cut), Krypton, and Spark',
+        'No Alternate Current or mobcap/tick nerfs',
+        'Sticks to proven pure Fabric optimization mods',
+      ],
     },
     {
-      id: 'protocol',
+      id: 'crossplay',
       index: '03',
-      eyebrowKo: 'CUSTOM PROTOCOL',
-      eyebrowEn: 'CUSTOM PROTOCOL',
-      titleKo: '자체 프로토콜로 두 에디션을 단일 상태로 동기화합니다',
-      titleEn: 'An in-house protocol synchronizes both editions',
+      eyebrowKo: 'TERRALITH & CROSSPLAY',
+      eyebrowEn: 'TERRALITH & CROSSPLAY',
+      titleKo: '26.4 Terralith 야생 · Java × Bedrock 크로스플레이',
+      titleEn: '26.4 Terralith survival & Geyser/Floodgate crossplay',
       descriptionKo:
-        '프록시 계층에서 패킷을 이중으로 직렬화·번역하지 않고 서버 내부의 공통 월드 상태와 직접 연결해, 구조적으로 지연과 오버헤드가 줄어들도록 설계했습니다.',
+        'Geyser-Fabric + Floodgate-Fabric으로 베드락 모바일·콘솔 유저도 자바 계정 없이 바로 들어올 수 있습니다. Terralith 오버월드는 기본 높이(Y: -64 ~ 320)를 유지해 베드락에서도 깨짐 없이 보이고, 네더 지붕 건축(nether-roof-workaround: true)도 지원합니다.',
       descriptionEn:
-        'By removing double serialization across an external proxy layer and binding both editions to one internal world state, the architecture is structured to reduce relay latency and overhead.',
-      pointsKo: ['패킷 변환 계층 단축', '이동·블록·엔티티 상태의 직접 동기화', '프록시 장애 및 병목 지점 축소'],
-      pointsEn: ['Shorter packet translation path', 'Direct sync of movement, blocks, and entities', 'Fewer proxy failure points'],
+        'Geyser-Fabric + Floodgate-Fabric let Bedrock mobile and console players join without a Java account. Terralith keeps standard Y: -64 to 320 overworld height and supports Bedrock nether-roof building.',
+      pointsKo: [
+        'Java PC·Bedrock 모두 추가 모드 설치 없이 바로 접속',
+        'Terralith 오버월드(Y: -64 ~ 320) + 26.4 지하 바이옴',
+        '베드락 네더 Y=128 이상 지붕 건축 및 얼음보트 이동 지원',
+      ],
+      pointsEn: [
+        'Zero client mods required for Java or Bedrock',
+        'Terralith overworld (Y: -64 to 320) + 26.4 underground biomes',
+        'Bedrock nether-roof building & ice-boat travel supported',
+      ],
     },
     {
-      id: 'rust-core',
+      id: 'view-voice',
       index: '04',
-      eyebrowKo: 'RUST SERVER CORE',
-      eyebrowEn: 'RUST SERVER CORE',
-      titleKo: 'Rust 네이티브 실행으로 예측 가능한 틱 유지를 지향합니다',
-      titleEn: 'Native Rust execution aims for steady tick pacing',
+      eyebrowKo: 'VIEW · VOICE · LEDGER',
+      eyebrowEn: 'VIEW · VOICE · LEDGER',
+      titleKo: '시야 조절(8~32청크) · 선택 보이스 · 테러 복구',
+      titleEn: 'View distance (8–32), optional voice & Ledger',
       descriptionKo:
-        '서버 코어를 Rust로 구현해 JVM 가비지 컬렉션(GC)에 의한 멈춤 현상이 없으며, 메모리 사용량과 동시성 제어를 컴파일 타임에 관리합니다. 실측 벤치마크 수치는 정식 환경 검증 후 공개될 예정입니다.',
+        'LuckPerms + PlayerViewDistance(PVD)로 기본 8청크에서 시작해 자바 PC는 1청크 단위로 최대 32청크까지 넓힐 수 있습니다(베드락/네더 최대 12청크, vd-audit.jsonl 기록). Distant Horizons·Bobby와 Simple Voice Chat(선택)도 자유롭게 쓸 수 있습니다.',
       descriptionEn:
-        'Implemented in Rust, the core avoids JVM garbage-collection pauses and manages memory ownership at compile time. Measured benchmark numbers will be published once live-environment profiling is complete.',
-      pointsKo: ['GC 오버헤드 없는 네이티브 실행', '안정적 틱(TPS) 유지를 목표로 한 동시성 설계', '실측 벤치마크 수치 공개 전'],
-      pointsEn: ['Native execution free of GC pauses', 'Concurrency aimed at steady tick pacing', 'Benchmarks pending live validation'],
+        'LuckPerms + PlayerViewDistance (PVD) defaults to 8 chunks and scales Java PC in 1-chunk steps up to 32 chunks (12 max Bedrock/Nether, logged in vd-audit.jsonl). Distant Horizons, Bobby, and optional Simple Voice Chat work cleanly.',
+      pointsKo: [
+        'Simple Voice Chat(선택 설치, 미설치·베드락 유저도 문제없이 접속)',
+        'Ledger 블록·상자·엔티티 기록으로 테러 시 빠르게 복구',
+        '화이트리스트 없음(online-mode=true) · 스폰 보호 해제 · 1인 수면',
+      ],
+      pointsEn: [
+        'Optional Simple Voice Chat (no mod required to join)',
+        'Ledger block/chest logging for fast grief rollback',
+        'Open auth (online-mode=true), open spawn, 1-player sleep',
+      ],
     },
     {
-      id: 'notes',
+      id: 'network-jarvis',
       index: '05',
-      eyebrowKo: 'HONEST DISCLOSURE',
-      eyebrowEn: 'HONEST DISCLOSURE',
-      titleKo: '미공개 항목과 에디션 차이를 투명하게 안내합니다',
-      titleEn: 'Transparent status and edition notes',
+      eyebrowKo: 'PLAYIT & JARVIS OPS',
+      eyebrowEn: 'PLAYIT & JARVIS OPS',
+      titleKo: 'Playit 3-터널 연결 · Jarvis 자동 점검 및 백업',
+      titleEn: 'Playit 3-tunnel & Jarvis automated ops',
       descriptionKo:
-        '신규 서버의 세부 버전, 출시 일정, 실측 성능 수치는 확정 전까지 임의로 작성하지 않습니다. 에디션 간 고유 동작 차이는 자체 프로토콜 계층에서 지속적으로 정합성을 맞춰 나갑니다.',
+        'playit.service 3-터널(TCP 25565 · Voice UDP 24454 · Bedrock 19132)로 호스트 IP를 안전하게 보호합니다. jarvis-mc가 RCON 직렬화(.rcon.lock), playitd.sock 연결 감시, 15초마다 서버 상태 확인 및 자동 완화, 일일 백업을 자동으로 처리합니다.',
       descriptionEn:
-        'Unconfirmed server versions, launch dates, and benchmark figures are never fabricated. Edition-specific gameplay differences continue to be refined within our protocol layer.',
-      pointsKo: ['확정 전 버전·일정·벤치마크 미공개 원칙', '자체 프로토콜 호환성 지속 검증', '문의 사항은 1:1 지원 채널로 접수'],
-      pointsEn: ['Unconfirmed versions, dates, and metrics stay unpublished', 'Ongoing protocol compatibility checks', 'Questions handled via 1:1 support'],
+        'playit.service 3-tunnel routing (TCP 25565, Voice UDP 24454, Bedrock 19132) protects host IP. jarvis-mc handles RCON locking, playitd.sock checks, 15s health monitoring with auto-clamp, and daily backups.',
+      pointsKo: [
+        '저발열 자동 프리젠(run-pregen-safe.py): CPU 150% 제한 · 72°C/60°C 온도 관리 · 여유 80 GB 유지',
+        '매일 자동 백업 로테이션(기준 백업 1 + 최신 2개 보관)',
+        '접속자 증가 시 서울 VPS + WireGuard 프록시 확장 구성 준비 완료',
+      ],
+      pointsEn: [
+        'Thermal-safe pregen runner: 150% CPU cap, 72°C/60°C guard, 80 GB free-space floor',
+        'Daily backup rotation (1 golden + 2 latest)',
+        'Ready Seoul VPS + WireGuard proxy scale-out setup',
+      ],
+    },
+    {
+      id: 'status',
+      index: '06',
+      eyebrowKo: 'TESTING & 26.4 LAUNCH',
+      eyebrowEn: 'TESTING & 26.4 LAUNCH',
+      titleKo: '내부 테스트 20.0 TPS 유지 · 26.4 오픈 준비 중',
+      titleEn: '20.0 TPS testing & 26.4 launch prep',
+      descriptionKo:
+        '2026-12-07 기준 테스트 서버(26.3)는 4.4일(379,610초) 동안 끊김 없이 20.0 TPS, 0.06ms MSPT, 힙 사용률 6.96%를 유지하고 있습니다. 26.4 정식 출시 후 본 월드 생성·사전 로딩과 Playit 터널 연결을 마치는 대로 공개합니다.',
+      descriptionEn:
+        'As of 2026-12-07, our 26.3 test server holds 4.4 days (379,610s) uptime at 20.0 TPS, 0.06ms MSPT, and 6.96% heap. Public launch follows 26.4 release, world pregen, and Playit tunnel setup.',
+      pointsKo: [
+        '테스트 실측: 4.4일 연속 가동 · 20.0 TPS · 0.06ms MSPT · 힙 6.96%',
+        '남은 작업: 26.4 출시 → 본 월드 생성·사전 로딩 → Playit 주소 등록',
+        '오픈 일정과 접속 주소는 준비 완료 시 공지와 접속 안내에 바로 공개',
+      ],
+      pointsEn: [
+        'Test server: 4.4d uptime · 20.0 TPS · 0.06ms MSPT · 6.96% heap',
+        'Next steps: 26.4 release → world pregen → Playit tunnel registration',
+        'Addresses & launch date will post as soon as ready',
+      ],
     },
   ],
 };
 
 export const joinConnectionGuide = {
   javaKo:
-    '• 현재 공개 접속 가능한 서버가 없습니다.\n\nStime Legacy는 비공개 지향 커뮤니티 서버이며, 신규 서버는 운영 전(???) 상태입니다. 추후 공개 서버가 가동되면 확정 버전과 접속 주소가 이 영역에 표시됩니다.',
+    '• 현재 공개 접속 가능한 서버가 없습니다 (26.4 Terralith 야생 서버 오픈 준비 중).\n\n오픈 후에는 별도 모드 없이 바닐라 클라이언트로 바로 접속할 수 있습니다(Distant Horizons·Bobby·Simple Voice Chat 선택 허용). 시야는 기본 8청크에서 자바 PC 기준 최대 32청크까지 조절할 수 있습니다.',
   javaEn:
-    '• No public server is currently open.\n\nStime Legacy is a private-leaning community space, and the New Server is pre-launch (???). Confirmed versions and addresses will be listed here when a public server opens.',
+    '• No public server is currently open (26.4 Terralith survival launch in progress).\n\nOnce live, vanilla Java clients join with zero required mods (Distant Horizons, Bobby, and Simple Voice Chat optionally allowed), with view distance scaling from 8 up to 32 chunks.',
 };
 
 export const serverGroupSlots = [
   {
-    id: 'stime-legacy',
-    index: '01',
-    slug: 'stime-legacy',
-    href: '/stime-legacy',
-    name: 'Stime Legacy',
-    classificationKo: '보존 · 비공개 지향 커뮤니티',
-    classificationEn: 'ARCHIVE · PRIVATE-LEANING',
-    statusKo: '비공개 지향 · 공개 접속 미운영',
-    statusEn: 'Private-leaning · Not open to public',
-    summaryKo: '기존 StimeMC 월드의 맥락과 커뮤니티 기록을 차분히 보존하는 레거시 서버입니다. 공개 참여나 신규 모집을 강조하지 않습니다.',
-    summaryEn: 'A legacy server quietly preserving the continuity and records of earlier StimeMC worlds, operated closer to a private community space.',
-    sections: [
-      { id: 'overview', labelKo: '성격 · 보존', labelEn: 'Nature & Preservation', stateKo: '기존 커뮤니티 중심 · 기록 보존', stateEn: 'Existing community · Record preservation' },
-      { id: 'rules', labelKo: '운영 방향', labelEn: 'Operation Model', stateKo: '비공개 서버에 가까운 절제된 운영', stateEn: 'Restrained, private-leaning operation' },
-      { id: 'connection', labelKo: '공개 접속', labelEn: 'Public Access', stateKo: '상시 공개 모집 미진행', stateEn: 'Not open for public recruitment' },
-    ],
-  },
-  {
     id: 'new-server',
-    index: '02',
+    index: '01',
     slug: 'new-server',
-    href: '/new-server',
-    nameKo: '신규 서버',
-    nameEn: 'New Server',
-    name: 'New Server',
-    classificationKo: '운영 전 · ???',
-    classificationEn: 'PRE-LAUNCH · ???',
-    statusKo: '???',
-    statusEn: '???',
-    summaryKo: '???',
-    summaryEn: '???',
+    href: '/servers',
+    nameKo: '26.4 Terralith 야생',
+    nameEn: '26.4 Terralith Survival',
+    name: '26.4 Terralith Survival',
+    classificationKo: '통합 야생 서버 · JAVA × BEDROCK 크로스플레이',
+    classificationEn: 'UNIFIED SURVIVAL · JAVA × BEDROCK CROSSPLAY',
+    statusKo: '내부 테스트 20.0 TPS · 26.4 오픈 준비 중',
+    statusEn: 'Testing at 20.0 TPS · Preparing for 26.4',
+    summaryKo:
+      'StimeMC의 단일 통합 야생 서버입니다. Terralith 지형 위에서 PC(Java)와 모바일·콘솔(Bedrock)이 별도 모드 없이 함께 플레이하며, 바닐라 레드스톤·공장 유지, 시야 8~32청크, 투명한 규칙과 업데이트로 운영합니다.',
+    summaryEn:
+      'StimeMC’s single unified survival server. Java PC and Bedrock mobile/console players share one Terralith world with zero client mods, intact vanilla redstone and farms, 8–32 chunk view distance, and open rules and updates.',
     sections: [
-      { id: 'overview', labelKo: '소개 · 콘셉트', labelEn: 'Overview & Concept', stateKo: '???', stateEn: '???' },
-      { id: 'rules', labelKo: '운영 규칙', labelEn: 'Rules', stateKo: '???', stateEn: '???' },
-      { id: 'connection', labelKo: '접속 정보 · 일정', labelEn: 'Connection & Schedule', stateKo: '???', stateEn: '???' },
+      {
+        id: 'overview',
+        labelKo: '월드 · 크로스플레이',
+        labelEn: 'World & Crossplay',
+        stateKo: '26.4 Terralith 야생 · Java × Bedrock 모드 없이 함께 접속',
+        stateEn: '26.4 Terralith survival · Mod-free Java × Bedrock crossplay',
+      },
+      {
+        id: 'rules',
+        labelKo: '편의 · 테러 복구',
+        labelEn: 'Gameplay & Safety',
+        stateKo: '레드스톤/공장 바닐라 유지 · 1인 수면 · 시야 8~32청크 · Ledger 복구',
+        stateEn: 'Vanilla redstone/farms · 1-player sleep · 8–32 chunk view · Ledger rollback',
+      },
+      {
+        id: 'connection',
+        labelKo: '오픈 현황',
+        labelEn: 'Launch Status',
+        stateKo: '테스트 서버 20.0 TPS 유지 중 · 26.4 준비 완료 시 주소 공개',
+        stateEn: 'Test server steady at 20.0 TPS · Addresses publish on 26.4 launch',
+      },
     ],
   },
 ];
@@ -195,40 +257,40 @@ export const navigationGroups = [
     labelEn: 'Servers',
     href: '/servers',
     links: [
-      { href: '/servers', labelKo: '서버 그룹 전체', labelEn: 'All Servers' },
-      { href: '/stime-legacy', labelKo: 'Stime Legacy', labelEn: 'Stime Legacy' },
-      { href: '/new-server', labelKo: '신규 서버 · ???', labelEn: 'New Server · ???' },
+      { href: '/servers', labelKo: '26.4 Terralith 야생', labelEn: '26.4 Terralith Survival' },
+      { href: '/map', labelKo: '실시간 월드 맵', labelEn: 'Live World Map' },
+      { href: '/join', labelKo: '접속 안내', labelEn: 'Connection Guide' },
     ],
   },
   {
     id: 'news',
-    labelKo: '뉴스',
+    labelKo: '소식',
     labelEn: 'News',
     href: '/news',
     links: [
-      { href: '/news', labelKo: 'StimeMC 소식', labelEn: 'StimeMC News' },
-      { href: '/updates', labelKo: '홈페이지 업데이트', labelEn: 'Website Updates' },
+      { href: '/news', labelKo: '공지 · 소식', labelEn: 'Announcements' },
+      { href: '/updates', labelKo: '업데이트 기록', labelEn: 'Updates' },
     ],
   },
   {
     id: 'guide',
-    labelKo: '안내',
+    labelKo: '규칙 · 안내',
     labelEn: 'Guide',
     href: '/rules',
     links: [
-      { href: '/rules', labelKo: '서버 규칙', labelEn: 'Rules' },
-      { href: '/recovery-guidelines', labelKo: '복구 가이드', labelEn: 'Recovery Guide' },
+      { href: '/rules', labelKo: '서버 규칙', labelEn: 'Server Rules' },
+      { href: '/recovery-guidelines', labelKo: '복구 기준', labelEn: 'Recovery Guide' },
       { href: '/support', labelKo: '1:1 문의', labelEn: 'Support' },
     ],
   },
   {
     id: 'about',
-    labelKo: '아키텍처',
+    labelKo: '운영 정보',
     labelEn: 'Architecture',
     href: '/server-mechanism',
     links: [
-      { href: '/', labelKo: 'StimeMC', labelEn: 'StimeMC' },
-      { href: '/server-mechanism', labelKo: 'Rust 서버 메커니즘', labelEn: 'Rust Architecture' },
+      { href: '/', labelKo: '홈', labelEn: 'Home' },
+      { href: '/server-mechanism', labelKo: '서버 구조', labelEn: 'Server Setup' },
       { href: '/history', labelKo: '운영 기록', labelEn: 'History' },
     ],
   },
@@ -241,192 +303,3 @@ export const navigationGroups = [
   },
 ];
 
-export const ruleMindMap = {
-  root: {
-    titleKo: 'StimeMC 서버 규칙',
-    titleEn: 'StimeMC Server Rules',
-    descriptionKo: '규칙을 선택하면 자세한 기준과 예시를 확인할 수 있습니다.',
-    descriptionEn: 'Select a rule to see its full guidance and examples.',
-  },
-  nodes: [
-    {
-      id: 'player-interference',
-      index: '01',
-      titleKo: '다른 플레이어의 플레이 방해 금지',
-      titleEn: 'Do Not Disrupt Other Players',
-      descriptionKo:
-        '상대의 동의 없이 플레이에 직접 개입하거나 진행을 방해할 수 없습니다. 그만해 달라는 요청을 받으면 즉시 행동을 멈춰야 합니다.',
-      descriptionEn:
-        'Do not interfere with another player or block their progress without consent. Stop immediately when someone asks you to stop.',
-      examplesKo: [
-        '허락 없는 살인 또는 데미지 입히기',
-        '불토깨기, 길막, 가두기',
-        '이동 수단이나 진행 경로를 고의로 파괴하기',
-      ],
-      examplesEn: [
-        'Killing or damaging another player without permission',
-        'Breaking blocks, blocking paths, or trapping players',
-        'Intentionally destroying transport or progression routes',
-      ],
-    },
-    {
-      id: 'terrorism',
-      index: '02',
-      titleKo: '테러 금지',
-      titleEn: 'No Griefing or Terrorism',
-      descriptionKo:
-        '월드나 다른 플레이어에게 광범위한 피해를 주려는 행위와 위협은 실제 피해 발생 여부와 관계없이 금지됩니다.',
-      descriptionEn:
-        'Actions or threats intended to cause widespread damage to the world or its players are prohibited, even if no damage occurs.',
-      examplesKo: [
-        '용암·불·폭발물을 이용한 대규모 훼손',
-        '핵이나 테러를 예고하며 플레이어를 위협하기',
-        '서버 시설을 의도적으로 마비시키기',
-      ],
-      examplesEn: [
-        'Large-scale damage using lava, fire, or explosives',
-        'Threatening players with hacks or a planned attack',
-        'Intentionally disabling shared server facilities',
-      ],
-    },
-    {
-      id: 'build-damage',
-      index: '03',
-      titleKo: '건축물 파괴 금지',
-      titleEn: 'Do Not Damage Builds',
-      descriptionKo:
-        '허락 없이 다른 플레이어의 건축물과 장식, 공장 구조를 수정하거나 제거할 수 없습니다.',
-      descriptionEn:
-        'Never alter or remove another player’s builds, decoration, or factory structures without permission.',
-      examplesKo: [
-        '벽·바닥·장식 블록을 허락 없이 제거하기',
-        '공장 배선이나 레드스톤 구조를 망가뜨리기',
-        '미완성 건축물도 주인 허락 없이 변경하기',
-      ],
-      examplesEn: [
-        'Removing walls, floors, or decoration without permission',
-        'Breaking factory wiring or redstone mechanisms',
-        'Changing an unfinished build without its owner’s consent',
-      ],
-    },
-    {
-      id: 'property-theft',
-      index: '04',
-      titleKo: '도둑질·소유물 침해 금지',
-      titleEn: 'Respect Player Property',
-      descriptionKo:
-        '상자 속 아이템뿐 아니라 주민, 가축, 엔티티와 생산 시설도 플레이어의 소유물로 보호됩니다. 소유물은 소유자가 본인의 닉네임을 표지판으로 세워서 표시하는 것을 권장합니다. 다른 플레이어는 소유자의 허락 없이 소유 주민과 거래할 수 없습니다. 주민교배기, 주민 등에 대해서는 소유권을 주장할 수 있으나, 주민마을 전체에 대해서는 소유권을 주장할 수 없습니다.',
-      descriptionEn:
-        'Player property includes stored items as well as villagers, animals, entities, and production facilities. Owners are encouraged to mark their property with a sign bearing their nickname. Other players may not trade with owned villagers without the owner’s permission. Ownership may be claimed over villager breeders and individual villagers, but not over an entire villager village.',
-      examplesKo: [
-        '상자·배럴·셜커 상자에서 물건 가져가기',
-        '주민이나 가축을 허락 없이 이동·처치하기',
-        '농장과 공장의 생산물을 무단으로 가져가기',
-        '소유자의 허락 없이 소유 주민과 거래하기',
-        '주민교배기·주민과 주민마을 전체의 소유권을 혼동하기',
-      ],
-      examplesEn: [
-        'Taking items from chests, barrels, or shulker boxes',
-        'Moving or killing villagers and animals without permission',
-        'Taking farm or factory output without consent',
-        'Trading with an owned villager without the owner’s permission',
-        'Claiming ownership over an entire villager village instead of specific breeders or villagers',
-      ],
-    },
-    {
-      id: 'cheating',
-      index: '05',
-      titleKo: '핵·엑스레이 사용 금지',
-      titleEn: 'No Hacks or X-Ray',
-      descriptionKo:
-        '다른 플레이어보다 부당한 이점을 얻는 외부 프로그램, 변조 클라이언트와 리소스팩은 사용할 수 없습니다.',
-      descriptionEn:
-        'External tools, modified clients, and resource packs that provide an unfair advantage are not allowed.',
-      examplesKo: [
-        '비행·자동 공격·이동 속도 핵 사용',
-        '광물 위치를 보여주는 엑스레이 사용',
-        '핵 클라이언트 설치·공유·사용 권유',
-      ],
-      examplesEn: [
-        'Using flight, combat, or movement hacks',
-        'Using X-ray to reveal ore locations',
-        'Installing, sharing, or promoting hacked clients',
-      ],
-    },
-    {
-      id: 'exploitation',
-      index: '06',
-      titleKo: '버그·복제 악용 금지',
-      titleEn: 'Do Not Exploit Bugs',
-      descriptionKo:
-        '의도하지 않은 작동을 반복해서 자원이나 이득을 얻지 말고, 발견한 문제는 1:1 문의로 알려주세요.',
-      descriptionEn:
-        'Do not repeat unintended behavior to gain resources or an advantage. Report discoveries through private support.',
-      examplesKo: [
-        '아이템·화폐·엔티티 복제',
-        '알려진 버그를 반복해 자원 얻기',
-        '과도한 엔티티를 소환해 서버에 부담 주기',
-      ],
-      examplesEn: [
-        'Duplicating items, currency, or entities',
-        'Repeatedly using a known bug to gain resources',
-        'Spawning excessive entities that harm server performance',
-      ],
-    },
-    {
-      id: 'communication',
-      index: '07',
-      titleKo: '불쾌한 언행 금지',
-      titleEn: 'Keep Communication Respectful',
-      descriptionKo:
-        '누구나 편하게 대화할 수 있도록 공격적인 언행과 분쟁을 유도하는 주제를 피해야 합니다.',
-      descriptionEn:
-        'Avoid aggressive language and topics intended to provoke conflict so everyone can communicate comfortably.',
-      examplesKo: [
-        '욕설·비방·저격·도배',
-        '정치 이야기나 반복적인 싸움 유도',
-        '동의 없이 다른 사람의 실명 언급',
-      ],
-      examplesEn: [
-        'Profanity, insults, targeting, or spam',
-        'Political arguments or repeatedly provoking fights',
-        'Sharing another person’s real name without consent',
-      ],
-    },
-    {
-      id: 'solicitation',
-      index: '08',
-      titleKo: '타게임·타서버 권유 금지',
-      titleEn: 'No External Solicitation',
-      descriptionKo:
-        'StimeMC 커뮤니티에서 다른 게임이나 서버로 사람을 모집하거나 반복적으로 이동을 권유할 수 없습니다.',
-      descriptionEn:
-        'Do not recruit StimeMC members for other games or servers, or repeatedly pressure them to leave.',
-      examplesKo: [
-        '다른 서버 주소나 초대 링크 반복 공유',
-        '플레이 중인 사람에게 다른 서버 이동 권유',
-        '커뮤니티 채팅을 외부 모집에 사용하기',
-      ],
-      examplesEn: [
-        'Repeatedly sharing another server address or invite link',
-        'Pressuring active players to move to another server',
-        'Using community chat for outside recruitment',
-      ],
-    },
-  ],
-};
-
-export function getRuleDetail(ruleId, language = 'ko') {
-  const node =
-    ruleMindMap.nodes.find((rule) => rule.id === ruleId) ??
-    ruleMindMap.nodes[0];
-  const isKorean = language === 'ko';
-
-  return {
-    id: node.id,
-    index: node.index,
-    title: isKorean ? node.titleKo : node.titleEn,
-    description: isKorean ? node.descriptionKo : node.descriptionEn,
-    examples: isKorean ? node.examplesKo : node.examplesEn,
-  };
-}

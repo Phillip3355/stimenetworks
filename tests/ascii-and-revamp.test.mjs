@@ -70,34 +70,31 @@ test('ASCII morph schedule starts on blocks, prioritizes MC shapes, and avoids s
     readFile(new URL('../app/components/ascii/asciiShaders.mjs', import.meta.url), 'utf8'),
     readFile(new URL('../app/components/ascii/asciiCanvas2D.mjs', import.meta.url), 'utf8'),
   ]);
+  assert.match(shaderSource, /ASCII_FIELD_FRAGMENT_SHADER/);
+  assert.match(shaderSource, /ASCII_COMPOSITE_FRAGMENT_SHADER/);
   assert.match(shaderSource, /sdfHeroPersistentBlocks/);
   assert.match(shaderSource, /u_heroBlocks/);
   assert.match(canvas2dSource, /hasHeroBlocks/);
 });
 
-test('homepage Servers section defines exactly two slots (Legacy + New Server ???) with dedicated routes', async () => {
-  assert.equal(serverGroupSlots.length, 2);
+test('homepage Servers section defines one unified 26.4 Terralith crossplay survival server', async () => {
+  assert.equal(serverGroupSlots.length, 1);
   assert.deepEqual(
     serverGroupSlots.map((slot) => ({ id: slot.id, href: slot.href })),
-    [
-      { id: 'stime-legacy', href: '/stime-legacy' },
-      { id: 'new-server', href: '/new-server' },
-    ],
+    [{ id: 'new-server', href: '/servers' }],
   );
-  const newServerSlot = serverGroupSlots.find((slot) => slot.id === 'new-server');
-  assert.equal(newServerSlot.summaryKo, '???');
-  assert.equal(newServerSlot.summaryEn, '???');
-  for (const section of newServerSlot.sections) {
-    assert.equal(section.stateKo, '???');
-    assert.equal(section.stateEn, '???');
+  const unifiedSlot = serverGroupSlots[0];
+  assert.match(unifiedSlot.summaryKo, /Terralith/);
+  assert.match(unifiedSlot.summaryEn, /Terralith/);
+  for (const section of unifiedSlot.sections) {
+    assert.ok(section.stateKo.length > 0 && section.stateKo !== '???');
+    assert.ok(section.stateEn.length > 0 && section.stateEn !== '???');
   }
-  for (const slot of serverGroupSlots) {
-    assert.deepEqual(
-      slot.sections.map((section) => section.id),
-      ['overview', 'rules', 'connection'],
-    );
-    assert.equal(normalizeReportSlug(slot.slug), null, `${slot.slug} must be reserved against report slug collisions`);
-  }
+  assert.deepEqual(
+    unifiedSlot.sections.map((section) => section.id),
+    ['overview', 'rules', 'connection'],
+  );
+  assert.equal(normalizeReportSlug(unifiedSlot.slug), null, `${unifiedSlot.slug} must be reserved against report slug collisions`);
 
   const homeSource = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(homeSource, /<Hero \/>/);

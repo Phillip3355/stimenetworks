@@ -1,72 +1,76 @@
 :root {
-  /* ─── Mercury 2 Era Authoritative Palette ─── */
-  --m2-light-canvas: #faf8f0;
-  --m2-light-surface: #f5f3eb;
-  --m2-light-surface-cool: #eff9f9;
-  --m2-light-ink: #000000;
-  --m2-light-ink-secondary: #2b2a29;
-  --m2-light-muted: #575551;
-  --m2-light-hairline: rgba(0, 0, 0, 0.1);
-  --m2-light-hairline-soft: rgba(0, 0, 0, 0.06);
-  --m2-light-hairline-strong: rgba(0, 0, 0, 0.2);
+  /* ─── Pure #000000 Editorial Palette + StimeMC S (Cyan) & Restrained C (Orange) Point Accents ─── */
+  --m2-light-canvas: #000000;
+  --m2-light-surface: #0a0a0a;
+  --m2-light-surface-cool: #111111;
+  --m2-light-ink: #ffffff;
+  --m2-light-ink-secondary: rgba(255, 255, 255, 0.86);
+  --m2-light-muted: rgba(255, 255, 255, 0.58);
+  --m2-light-hairline: rgba(255, 255, 255, 0.12);
+  --m2-light-hairline-soft: rgba(255, 255, 255, 0.07);
+  --m2-light-hairline-strong: rgba(255, 255, 255, 0.24);
 
   --m2-dark-canvas: #000000;
-  --m2-dark-surface: #041414;
-  --m2-dark-surface-elevated: #081e1e;
-  --m2-dark-warm: #1a1918;
-  --m2-dark-ink: #faf8f0;
+  --m2-dark-surface: #000000;
+  --m2-dark-surface-elevated: #0d0d0d;
+  --m2-dark-warm: #000000;
+  --m2-dark-ink: #ffffff;
   --m2-dark-white: #ffffff;
-  --m2-dark-muted: rgba(250, 248, 240, 0.68);
-  --m2-dark-subtle: rgba(250, 248, 240, 0.48);
-  --m2-dark-hairline: rgba(255, 255, 255, 0.1);
-  --m2-dark-hairline-soft: rgba(255, 255, 255, 0.06);
-  --m2-dark-hairline-strong: rgba(255, 255, 255, 0.22);
+  --m2-dark-muted: rgba(255, 255, 255, 0.66);
+  --m2-dark-subtle: rgba(255, 255, 255, 0.44);
+  --m2-dark-hairline: rgba(255, 255, 255, 0.12);
+  --m2-dark-hairline-soft: rgba(255, 255, 255, 0.07);
+  --m2-dark-hairline-strong: rgba(255, 255, 255, 0.24);
 
-  /* ─── Mercury 2 Accents ─── */
+  /* ─── StimeMC Solid S (Emerald·Cyan) + Restrained C (Orange·Gold) Point Accents ─── */
+  --m2-emerald: #4ade80;
   --m2-cyan: #18c4c3;
-  --m2-cyan-muted: #159999;
-  --m2-teal-alt: #17c4c4;
-  --m2-teal-deep: #127575;
-  --m2-indigo: #7674ff;
+  --m2-cyan-muted: #18c4c3;
+  --m2-teal-alt: #18c4c3;
+  --m2-teal-deep: #18c4c3;
+  --m2-indigo: #4ade80;
   --m2-orange: #f0783d;
+  --m2-orange-deep: #f0783d;
   --m2-gold: #f3c719;
+  /* Preserved exclusively for the invite page STIMEMC ASCII reveal */
+  --stime-gradient: linear-gradient(90deg, #4ade80 0%, #18c4c3 34%, #faf8f0 64%, #f3c719 86%, #f0783d 100%);
 
-  /* ─── Semantic Defaults (Warm Paper Light Editorial) ─── */
-  --color-canvas: var(--m2-light-canvas);
-  --color-canvas-dark: var(--m2-dark-canvas);
-  --color-surface: var(--m2-light-surface);
-  --color-surface-soft: #f0eee5;
-  --color-surface-raised: var(--m2-light-surface-cool);
-  --color-surface-code: var(--m2-dark-surface);
-  --color-ink: var(--m2-light-ink);
-  --color-charcoal: var(--m2-light-ink-secondary);
-  --color-text-soft: var(--m2-light-muted);
-  --color-body: var(--m2-light-ink-secondary);
-  --color-steel: var(--m2-light-muted);
-  --color-mute: var(--m2-light-muted);
-  --color-muted: #76736d;
-  --color-hairline: var(--m2-light-hairline);
-  --color-hairline-soft: var(--m2-light-hairline-soft);
-  --color-hairline-strong: var(--m2-light-hairline-strong);
+  /* ─── Semantic Defaults (Pure Black Editorial) ─── */
+  --color-canvas: #000000;
+  --color-canvas-dark: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-soft: #141414;
+  --color-surface-raised: #101010;
+  --color-surface-code: #080808;
+  --color-ink: #ffffff;
+  --color-charcoal: rgba(255, 255, 255, 0.86);
+  --color-text-soft: rgba(255, 255, 255, 0.6);
+  --color-body: rgba(255, 255, 255, 0.8);
+  --color-steel: rgba(255, 255, 255, 0.58);
+  --color-mute: rgba(255, 255, 255, 0.54);
+  --color-muted: rgba(255, 255, 255, 0.48);
+  --color-hairline: rgba(255, 255, 255, 0.12);
+  --color-hairline-soft: rgba(255, 255, 255, 0.07);
+  --color-hairline-strong: rgba(255, 255, 255, 0.24);
   --color-brand-green: var(--m2-cyan);
-  --color-brand-green-deep: var(--m2-teal-deep);
-  --color-brand-green-soft: var(--m2-light-surface-cool);
-  --color-accent: var(--m2-teal-deep);
-  --color-accent-blue: var(--m2-indigo);
-  --color-war: var(--m2-light-muted);
-  --color-success: var(--m2-teal-deep);
-  --color-warning: #b35a1d;
-  --color-danger: #c63547;
-  --color-primary: var(--m2-light-ink);
-  --color-primary-dark: #2b2a29;
-  --color-on-primary: #ffffff;
-  --color-on-dark: var(--m2-dark-ink);
-  --color-on-dark-muted: var(--m2-dark-muted);
+  --color-brand-green-deep: var(--m2-cyan);
+  --color-brand-green-soft: rgba(24, 196, 195, 0.12);
+  --color-accent: var(--m2-cyan);
+  --color-accent-blue: var(--m2-cyan);
+  --color-war: rgba(255, 255, 255, 0.6);
+  --color-success: var(--m2-emerald);
+  --color-warning: var(--m2-gold);
+  --color-danger: #f87171;
+  --color-primary: #ffffff;
+  --color-primary-dark: #e4e4e4;
+  --color-on-primary: #000000;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.66);
   --color-testimonial-orange: var(--m2-orange);
-  --color-hero-sky-from: var(--m2-light-canvas);
-  --color-hero-sky-to: var(--m2-light-surface);
-  --color-hero-dark-from: var(--m2-dark-surface);
-  --color-hero-dark-to: var(--m2-dark-canvas);
+  --color-hero-sky-from: #000000;
+  --color-hero-sky-to: #000000;
+  --color-hero-dark-from: #000000;
+  --color-hero-dark-to: #000000;
 
   /* ─── 2px Base Spacing & Layout Tokens ─── */
   --space-unit: 2px;
@@ -88,9 +92,9 @@
   --gutter-mobile: 20px;
   --gutter: var(--gutter-desktop);
 
-  --section-py-desktop: 160px;
-  --section-py-tablet: 96px;
-  --section-py-mobile: 64px;
+  --section-py-desktop: 104px;
+  --section-py-tablet: 68px;
+  --section-py-mobile: 48px;
 
   --container-max: 1440px;
   --container-wide: 1328px;
@@ -120,9 +124,9 @@
 }
 
 html {
-  background: var(--m2-light-canvas);
+  background: #000000;
   scroll-behavior: smooth;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 [id] {
@@ -192,11 +196,11 @@ select {
   left: 16px;
   z-index: 1200;
   padding: 12px 20px;
-  background: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
   border-radius: var(--radius-pill);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
   transform: translateY(-220%);
@@ -248,25 +252,28 @@ select {
 }
 
 .homeActionPrimary {
-  background: var(--m2-light-ink);
-  border-color: var(--m2-light-ink);
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+  font-weight: 500;
 }
 
 .homeActionPrimary:hover {
-  background: var(--m2-light-ink-secondary);
-  border-color: var(--m2-light-ink-secondary);
+  background: var(--m2-cyan);
+  border-color: var(--m2-cyan);
+  color: #000000;
 }
 
 .homeActionSecondary {
-  background: var(--m2-light-surface);
-  border-color: var(--m2-light-hairline-strong);
-  color: var(--m2-light-ink);
+  background: transparent;
+  border-color: var(--m2-dark-hairline-strong);
+  color: #ffffff;
 }
 
 .homeActionSecondary:hover {
-  background: #ebe8dc;
-  border-color: rgba(0, 0, 0, 0.32);
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
 }
 
 /* ─── Mercury 2 Dark Technical Footer ─── */
@@ -383,12 +390,12 @@ select {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--m2-light-canvas);
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(43, 42, 41, 0.25);
-  border: 2px solid var(--m2-light-canvas);
+  background: rgba(255, 255, 255, 0.22);
+  border: 2px solid #000000;
   border-radius: 999px;
 }
 
