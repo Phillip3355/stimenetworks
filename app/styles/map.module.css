@@ -3,7 +3,7 @@
 .loadingShell {
   margin-top: var(--nav-height);
   height: calc(100dvh - var(--nav-height));
-  min-height: 520px;
+  min-height: min(520px, calc(100dvh - var(--nav-height)));
   display: grid;
   place-items: center;
   background: #04070a;
@@ -40,7 +40,7 @@
   width: 100%;
   margin-top: var(--nav-height);
   height: calc(100dvh - var(--nav-height));
-  min-height: 540px;
+  min-height: min(540px, calc(100dvh - var(--nav-height)));
   display: flex;
   overflow: hidden;
   background: #04070a;
@@ -1448,5 +1448,69 @@
 
   .hudBtn {
     padding: 0 8px;
+  }
+}
+
+/* ─── Compact Landscape / Short Viewports (e.g. 844x390 phone landscape) ─── */
+@media (max-height: 520px) {
+  .topHud {
+    top: 6px;
+    left: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+
+  .dimBtn,
+  .jumpInput,
+  .jumpSubmit,
+  .hudBtn,
+  .statusPill {
+    min-height: 32px;
+    font-size: 11px;
+  }
+
+  .hudBtn,
+  .dimBtn {
+    padding: 0 8px;
+  }
+
+  .coordHud {
+    bottom: 52px;
+  }
+
+  .coordBox {
+    padding: 5px 8px;
+    gap: 6px;
+    font-size: 10.5px;
+  }
+
+  .mapStage :global(.leaflet-control-zoom) {
+    margin: 0 8px 52px 0 !important;
+  }
+
+  .mapStage :global(.leaflet-control-zoom a) {
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 30px !important;
+    font-size: 15px !important;
+  }
+
+  .sheetHandleRow {
+    min-height: 44px;
+    flex: 0 0 44px;
+    padding: 0 12px;
+  }
+
+  .sheetHandleBtn {
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  .sheetCycleBtn {
+    min-height: 30px;
+  }
+
+  .sheetCollapsed {
+    transform: translateY(calc(100% - 44px));
   }
 }
