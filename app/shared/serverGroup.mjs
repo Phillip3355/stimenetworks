@@ -3,8 +3,8 @@ export const brandProfile = {
   label: '26.4 TERRALITH SURVIVAL',
   headingEn: '26.4 Terralith Crossplay Survival',
   headingKo: '26.4 Terralith 크로스플레이 야생',
-  descriptionKo: '별도 모드 없이 Java PC와 Bedrock 모바일·콘솔이 함께 즐기는 마인크래프트 26.4 Terralith 야생 서버입니다.',
-  descriptionEn: 'A Minecraft 26.4 Terralith survival server where Java PC and Bedrock mobile/console players play together—no client mods required.',
+  descriptionKo: '모드 없이 Java PC와 Bedrock(모바일·Windows)이 함께하는 26.4 Terralith 야생 서버입니다.',
+  descriptionEn: 'Mod-free 26.4 Terralith survival for Java PC and Bedrock (mobile & Windows).',
   crossplayKo: 'Java × Bedrock 크로스플레이 · Terralith 26.4 야생 · 바닐라 레드스톤/공장 유지 · 자동 백업 & 테러 복구.',
   crossplayEn: 'Java × Bedrock crossplay · 26.4 Terralith survival · vanilla redstone & farms intact · daily backups & Ledger rollback.',
 };
@@ -19,8 +19,8 @@ export const servers = [
     lifecycle: 'planned',
     status: 'planned',
     type: '26.4 Terralith · Java × Bedrock',
-    descriptionKo: '별도 모드 없이 Java PC와 Bedrock 모바일·콘솔이 한 월드에서 즐기는 마인크래프트 26.4 Terralith 야생 서버입니다. 레드스톤·공장은 바닐라 그대로 유지하며, 투명한 규칙과 업데이트로 운영합니다.',
-    descriptionEn: 'A Minecraft 26.4 Terralith survival server for Java PC and Bedrock mobile/console crossplay with zero client mods. Vanilla redstone and farms stay intact, backed by open rules and updates.',
+    descriptionKo: '모드 없이 Java PC와 Bedrock(모바일·Windows)이 함께하는 26.4 Terralith 야생 서버입니다. 레드스톤·공장은 바닐라 그대로 유지합니다.',
+    descriptionEn: 'Mod-free 26.4 Terralith survival for Java PC and Bedrock (mobile & Windows), keeping vanilla redstone and farms intact.',
     directionKo: [
       'Terralith 26.4 야생 월드 · 레드스톤/공장 바닐라 그대로 유지',
       '별도 모드 없이 Java × Bedrock 크로스플레이 · 시야 8~32청크 · 1인 수면 · Ledger 테러 복구',

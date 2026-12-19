@@ -60,9 +60,9 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
           <p className={styles.lead}>
             {t(
               slot.summaryKo ??
-                'StimeMC의 단일 통합 26.4 Terralith 크로스플레이 야생 서버입니다. PC(Java)와 모바일·콘솔(Bedrock)이 모드 없이 함께 플레이하며, 투명한 규칙과 업데이트로 운영합니다.',
+                'Java PC와 Bedrock(모바일·Windows)이 모드 없이 함께하는 26.4 Terralith 야생 서버입니다.',
               slot.summaryEn ??
-                'StimeMC’s unified 26.4 Terralith crossplay survival server for Java PC and Bedrock mobile/console players—no client mods required, backed by open rules and updates.',
+                'Mod-free 26.4 Terralith crossplay survival for Java PC and Bedrock (mobile & Windows).',
             )}
           </p>
           <p className={styles.badge}>JAVA × BEDROCK · TERRALITH 26.4 · FABRIC</p>

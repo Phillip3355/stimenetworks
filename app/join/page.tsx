@@ -39,8 +39,8 @@ export default function JoinServerPage() {
 
           <p className={styles.sectionLead}>
             {t(
-              'StimeMC 26.4 Terralith 크로스플레이 야생 서버 기준 안내입니다. 오픈이 완료되면 Java와 Bedrock 접속 주소가 상단에 바로 표시됩니다.',
-              'Guide for StimeMC 26.4 Terralith crossplay survival. Java and Bedrock addresses will appear above once launch finishes.',
+              '오픈 시 Java와 Bedrock(모바일·Windows) 접속 주소가 상단에 공개됩니다.',
+              'Java and Bedrock (mobile & Windows) addresses will appear above at launch.',
             )}
           </p>
           <div className={styles.timelineGrid}>
@@ -53,12 +53,12 @@ export default function JoinServerPage() {
 
             <article className={styles.timelineCard}>
               <span className={styles.cornerSquare} />
-              <p className={styles.timelineDate}>Bedrock Edition (PE / Win10 / Consoles)</p>
+              <p className={styles.timelineDate}>Bedrock Edition (Mobile / Windows)</p>
               <h3 className={styles.timelineTitle}>{t('베드락 에디션 접속 방법', 'Bedrock Connection')}</h3>
               <p className={styles.timelineText}>
                 {t(
-                  '• 현재 공개 접속 가능한 서버가 없습니다.\n\n자바 계정이 없어도 모바일·Windows·콘솔에서 Geyser/Floodgate를 통해 바로 접속할 수 있습니다(오버월드 높이 정상 지원, 시야 최대 12청크, 네더 지붕 건축 지원). 26.4 오픈 시 주소와 포트가 위 에디션 탭에 공개됩니다.',
-                  '• No public server is currently open.\n\nBedrock mobile, Windows, and console players can join via Geyser/Floodgate without a Java account (standard overworld height, up to 12-chunk view distance, nether-roof building supported). Address and port will publish above at 26.4 launch.',
+                  '• 현재 공개 접속 가능한 서버가 없습니다.\n\n모바일(Android·iOS)과 Windows에서 자바 계정 없이 바로 접속 가능합니다(최대 12청크, 네더 지붕 건축 지원).\n※ 콘솔(Switch·PS·Xbox)은 멀티플레이 서버 수동 입력이 불가해 지원하지 않습니다.',
+                  '• No public server is currently open.\n\nJoin from mobile (Android/iOS) or Windows without a Java account (up to 12 chunks, nether-roof building supported).\nNote: Consoles (Switch/PS/Xbox) are not supported because manual server entry is unavailable.',
                 )}
               </p>
             </article>
@@ -69,8 +69,8 @@ export default function JoinServerPage() {
               <h3 className={styles.timelineTitle}>{t('시야 · 보이스 · 테러 복구', 'View Distance, Voice & Safety')}</h3>
               <p className={styles.timelineText}>
                 {t(
-                  '• 화이트리스트 없음(정품 계정 접속), 1인 수면 밤 스킵, 스폰 보호 해제가 적용됩니다.\n\n자바 PC는 Simple Voice Chat(선택)과 Distant Horizons·Bobby를 자유롭게 쓸 수 있고, 시야를 기본 8청크에서 최대 32청크까지 넓힐 수 있습니다. 모든 블록과 상자 변경 내역은 Ledger로 기록해 테러 시 복구합니다.',
-                  '• Open access (online-mode=true), 1-player sleep, and open spawn apply by default.\n\nJava PC players may freely use optional Simple Voice Chat, Distant Horizons, or Bobby, and expand view distance from 8 up to 32 chunks. All block and chest activity is logged by Ledger for fast rollback.',
+                  '• 정품 계정 자유 접속(화이트리스트 없음) · 1인 수면 · 스폰 보호 해제\n\nJava PC는 시야 8~32청크 조절과 선택 보이스(Simple Voice Chat)를 지원하며, Ledger 기록으로 테러 시 빠르게 복구합니다.',
+                  '• Open access (online-mode=true) · 1-player sleep · open spawn\n\nJava PC supports 8–32 chunk view distance and optional Simple Voice Chat, with Ledger rollback for grief recovery.',
                 )}
               </p>
             </article>

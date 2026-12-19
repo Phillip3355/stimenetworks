@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: 'StimeMC — 26.4 Terralith 크로스플레이 야생 서버',
   description: group.hasActive
     ? group.descriptionKo
-    : 'Java PC와 Bedrock 모바일·콘솔이 별도 모드 없이 함께 즐기는 26.4 Terralith 크로스플레이 야생 서버. 투명한 커뮤니티, 업데이트 기록, 명확한 규칙으로 운영합니다.',
+    : 'Java PC와 Bedrock(모바일·Windows)이 모드 없이 함께하는 26.4 Terralith 야생 서버.',
 };
 
 export default async function Home() {

@@ -10,12 +10,10 @@ const serverStrengths = [
     tag: 'COMMUNITY',
     labelKo: '투명한 커뮤니티',
     labelEn: 'Open Community',
-    titleKo: '숨기지 않고 솔직하게 소통합니다',
-    titleEn: 'Honest updates, direct communication',
-    descriptionKo:
-      '확정되지 않은 일정이나 주소를 미리 부풀려 홍보하지 않습니다. 서버 공지와 진행 상황을 그대로 공유하고, 1:1 문의로 의견을 직접 받습니다.',
-    descriptionEn:
-      'We never advertise unconfirmed dates or addresses. Server notices and progress are shared openly, with direct 1:1 support for questions and feedback.',
+    titleKo: '진행 상황을 그대로 공유합니다',
+    titleEn: 'Honest updates, direct support',
+    descriptionKo: '공지와 준비 현황을 투명하게 공개하고, 1:1 문의로 직접 소통합니다.',
+    descriptionEn: 'Server progress is shared openly, with direct 1:1 support.',
     href: '/news',
     linkKo: '공지·소식 보기',
     linkEn: 'View news',
@@ -23,14 +21,12 @@ const serverStrengths = [
   {
     id: 'open-updates',
     tag: 'UPDATES',
-    labelKo: '투명한 업데이트 기록',
+    labelKo: '업데이트 기록',
     labelEn: 'Public Changelog',
-    titleKo: '바뀐 내용을 날짜별로 모두 공개합니다',
+    titleKo: '변경 내역을 날짜별로 공개합니다',
     titleEn: 'Every change logged by date',
-    descriptionKo:
-      '서버 작업 내역과 홈페이지 변경 사항을 날짜순으로 기록합니다. 무엇이 왜 바뀌었는지 누구나 언제든 확인할 수 있습니다.',
-    descriptionEn:
-      'Server preparation and website updates are recorded chronologically so anyone can check what changed and why.',
+    descriptionKo: '서버와 웹사이트의 변경 내역을 날짜순으로 투명하게 기록합니다.',
+    descriptionEn: 'Server and site changes are logged chronologically.',
     href: '/updates',
     linkKo: '업데이트 기록',
     linkEn: 'View updates',
@@ -38,14 +34,12 @@ const serverStrengths = [
   {
     id: 'clear-rules',
     tag: 'RULES & SAFETY',
-    labelKo: '명확한 규칙과 복구 기준',
-    labelEn: 'Clear Rules & Recovery',
-    titleKo: '누구나 쉽게 이해하는 규칙과 테러 복구',
-    titleEn: 'Fair rules backed by Ledger rollback',
-    descriptionKo:
-      '건축물·상자·주민 소유권 기준과 금지 행위를 구체적인 예시와 함께 정리해 두었습니다. 테러 피해가 생기면 Ledger 기록으로 빠르게 복구합니다.',
-    descriptionEn:
-      'Ownership, villager trading, and fair-play guidelines are clearly explained with examples—backed by Ledger logs for quick grief rollback.',
+    labelKo: '규칙 · 테러 복구',
+    labelEn: 'Rules & Recovery',
+    titleKo: '명확한 규칙과 Ledger 복구',
+    titleEn: 'Fair rules & Ledger rollback',
+    descriptionKo: '소유권·금지 기준을 명확히 정리하고, 테러 시 Ledger로 빠르게 복구합니다.',
+    descriptionEn: 'Clear ownership rules backed by fast Ledger grief rollback.',
     href: '/rules',
     linkKo: '서버 규칙 보기',
     linkEn: 'Read rules',
@@ -67,8 +61,8 @@ export default function HomeAbout() {
             </h2>
             <p className={styles.aboutCopy}>
               {t(
-                '편하게 오래 즐길 수 있는 야생 서버가 되도록 운영 과정, 업데이트 내역, 규칙과 복구 기준을 투명하게 공개합니다.',
-                'We keep operations, changelogs, rules, and recovery guidelines open so everyone can play comfortably for the long term.',
+                '운영 현황, 업데이트, 규칙과 복구 기준을 모두 공개합니다.',
+                'Operations, updates, rules, and recovery guidelines—all open.',
               )}
             </p>
             <div className={styles.aboutActions}>

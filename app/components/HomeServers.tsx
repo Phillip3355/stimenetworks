@@ -21,8 +21,8 @@ export default function HomeServers() {
           </h2>
           <p className={styles.lightLead}>
             {t(
-              'StimeMC는 하나의 26.4 Terralith 크로스플레이 야생 서버로 통합 운영합니다. PC(Java)와 모바일·콘솔(Bedrock) 유저가 같은 월드에서 함께 건축하고 탐험할 수 있습니다.',
-              'StimeMC runs as one unified 26.4 Terralith crossplay survival server so Java PC and Bedrock mobile/console players share the same world.',
+              'Java PC와 Bedrock(모바일·Windows)이 하나의 26.4 Terralith 야생 월드에서 함께 플레이합니다.',
+              'Java PC and Bedrock (mobile & Windows) share one unified 26.4 Terralith survival world.',
             )}
           </p>
         </header>

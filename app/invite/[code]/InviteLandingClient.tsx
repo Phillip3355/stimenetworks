@@ -277,8 +277,8 @@ export default function InviteLandingClient({
 
                       <p className={styles.lead}>
                         {t(
-                          'PC(Java)와 모바일·콘솔(Bedrock)이 함께 즐기는 마인크래프트 26.4 Terralith 크로스플레이 야생 서버입니다. 아래 규칙에 동의하시면 커뮤니티 입장 안내가 열립니다.',
-                          'Welcome to StimeMC, a 26.4 Terralith crossplay survival server for Java and Bedrock players. Review and agree to the core rules to unlock community access.',
+                          'Java PC와 Bedrock(모바일·Windows)이 함께하는 26.4 Terralith 야생 서버입니다. 아래 규칙에 동의하면 입장 안내가 열립니다.',
+                          'Welcome to StimeMC, a 26.4 Terralith survival server for Java PC and Bedrock (mobile & Windows). Agree to the rules below to unlock access.',
                         )}
                       </p>
 

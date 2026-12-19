@@ -21,8 +21,8 @@ export default function HomeGuide() {
           {group.hasActive
             ? t(group.joinDescriptionKo, group.joinDescriptionEn)
             : t(
-                'Java PC와 Bedrock 모바일·콘솔이 모드 없이 함께 즐기는 26.4 Terralith 크로스플레이 야생 서버입니다.',
-                'A mod-free 26.4 Terralith crossplay survival server for Java PC and Bedrock mobile/console players.',
+                'Java PC와 Bedrock(모바일·Windows)이 모드 없이 함께하는 26.4 Terralith 야생 서버입니다.',
+                'Mod-free 26.4 Terralith crossplay survival for Java PC and Bedrock (mobile & Windows).',
               )}
         </p>
         <div className={styles.actions}>

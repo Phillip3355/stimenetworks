@@ -30,8 +30,8 @@ export default function Hero() {
             </h1>
             <p className={styles.subtitle}>
               {t(
-                '별도 모드 없이 PC(Java)와 모바일·콘솔(Bedrock)이 함께 즐기는 26.4 Terralith 크로스플레이 야생 서버입니다. 바닐라 레드스톤과 공장은 그대로 두고, 투명한 규칙과 업데이트로 운영합니다.',
-                'A Minecraft 26.4 Terralith crossplay survival server where Java PC and Bedrock mobile/console players play together—no mods required. Vanilla redstone and farms stay intact, backed by open rules and updates.',
+                '모드 없이 Java PC와 Bedrock(모바일·Windows)이 함께하는 26.4 Terralith 야생 서버. 바닐라 레드스톤과 공장을 그대로 유지합니다.',
+                'Mod-free 26.4 Terralith survival for Java PC and Bedrock (mobile & Windows), keeping vanilla redstone and farms intact.',
               )}
             </p>
             <div className={styles.actions}>

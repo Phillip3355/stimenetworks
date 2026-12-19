@@ -48,9 +48,9 @@ export const serverProfile = {
   kickerKo: '26.4 Terralith 야생 · Java × Bedrock 크로스플레이',
   kickerEn: '26.4 Terralith Survival · Java × Bedrock Crossplay',
   playerPromiseKo:
-    '별도 모드 설치 없이 Java PC와 Bedrock 모바일·콘솔이 함께 즐기는 마인크래프트 26.4 Terralith 야생 서버입니다. 레드스톤과 공장은 바닐라 그대로 유지됩니다.',
+    '별도 모드 설치 없이 Java PC와 Bedrock(모바일·Windows)이 함께하는 26.4 Terralith 야생 서버입니다.',
   playerPromiseEn:
-    'A Minecraft 26.4 Terralith survival server for Java PC and Bedrock mobile/console crossplay—without installing client mods, keeping vanilla redstone and farms intact.',
+    'A 26.4 Terralith survival server for Java PC and Bedrock (mobile & Windows)—without installing client mods.',
 };
 
 export const serverMechanismFlow = {
@@ -117,9 +117,9 @@ export const serverMechanismFlow = {
       titleKo: '26.4 Terralith 야생 · Java × Bedrock 크로스플레이',
       titleEn: '26.4 Terralith survival & Geyser/Floodgate crossplay',
       descriptionKo:
-        'Geyser-Fabric + Floodgate-Fabric으로 베드락 모바일·콘솔 유저도 자바 계정 없이 바로 들어올 수 있습니다. Terralith 오버월드는 기본 높이(Y: -64 ~ 320)를 유지해 베드락에서도 깨짐 없이 보이고, 네더 지붕 건축(nether-roof-workaround: true)도 지원합니다.',
+        'Geyser-Fabric + Floodgate-Fabric으로 Bedrock(모바일·Windows) 유저도 자바 계정 없이 바로 접속합니다. 기본 높이(Y: -64~320)와 네더 지붕 건축을 지원합니다. (콘솔은 수동 서버 입력 불가로 미지원)',
       descriptionEn:
-        'Geyser-Fabric + Floodgate-Fabric let Bedrock mobile and console players join without a Java account. Terralith keeps standard Y: -64 to 320 overworld height and supports Bedrock nether-roof building.',
+        'Geyser-Fabric + Floodgate-Fabric let Bedrock (mobile & Windows) players join without a Java account, supporting Y: -64 to 320 and nether-roof building. (Consoles unsupported.)',
       pointsKo: [
         'Java PC·Bedrock 모두 추가 모드 설치 없이 바로 접속',
         'Terralith 오버월드(Y: -64 ~ 320) + 26.4 지하 바이옴',
@@ -202,9 +202,9 @@ export const serverMechanismFlow = {
 
 export const joinConnectionGuide = {
   javaKo:
-    '• 현재 공개 접속 가능한 서버가 없습니다 (26.4 Terralith 야생 서버 오픈 준비 중).\n\n오픈 후에는 별도 모드 없이 바닐라 클라이언트로 바로 접속할 수 있습니다(Distant Horizons·Bobby·Simple Voice Chat 선택 허용). 시야는 기본 8청크에서 자바 PC 기준 최대 32청크까지 조절할 수 있습니다.',
+    '• 현재 공개 접속 가능한 서버가 없습니다 (26.4 Terralith 오픈 준비 중).\n\n오픈 후 바닐라 클라이언트로 바로 접속 가능하며, 시야 8~32청크 조절 및 보이스(선택)를 지원합니다.',
   javaEn:
-    '• No public server is currently open (26.4 Terralith survival launch in progress).\n\nOnce live, vanilla Java clients join with zero required mods (Distant Horizons, Bobby, and Simple Voice Chat optionally allowed), with view distance scaling from 8 up to 32 chunks.',
+    '• No public server is currently open (26.4 Terralith launch in progress).\n\nJoin with vanilla Java once live—8–32 chunk view distance and optional voice chat supported.',
 };
 
 export const serverGroupSlots = [
@@ -221,9 +221,9 @@ export const serverGroupSlots = [
     statusKo: '내부 테스트 20.0 TPS · 26.4 오픈 준비 중',
     statusEn: 'Testing at 20.0 TPS · Preparing for 26.4',
     summaryKo:
-      'StimeMC의 단일 통합 야생 서버입니다. Terralith 지형 위에서 PC(Java)와 모바일·콘솔(Bedrock)이 별도 모드 없이 함께 플레이하며, 바닐라 레드스톤·공장 유지, 시야 8~32청크, 투명한 규칙과 업데이트로 운영합니다.',
+      'Java PC와 Bedrock(모바일·Windows)이 모드 없이 함께하는 26.4 Terralith 야생 서버입니다. 레드스톤·공장 바닐라 유지, 시야 8~32청크를 지원합니다.',
     summaryEn:
-      'StimeMC’s single unified survival server. Java PC and Bedrock mobile/console players share one Terralith world with zero client mods, intact vanilla redstone and farms, 8–32 chunk view distance, and open rules and updates.',
+      'Mod-free 26.4 Terralith survival for Java PC and Bedrock (mobile & Windows) with vanilla redstone/farms and 8–32 chunk view.',
     sections: [
       {
         id: 'overview',

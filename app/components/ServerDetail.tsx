@@ -60,8 +60,8 @@ export default function ServerDetail({ server }: { server: Server }) {
               <h2 id="server-crossplay-title">Java × Bedrock 크로스플레이</h2>
               <p>
                 {t(
-                  '별도 모드 설치 없이 PC(Java)와 모바일·콘솔(Bedrock)이 한 월드에서 플레이합니다. 바닐라 레드스톤과 공장은 그대로 유지되며, 시야 조절(8~32청크), 자동 백업, Ledger 테러 복구를 지원합니다.',
-                  'Java PC and Bedrock mobile/console players share one world with no client mods. Vanilla redstone and farms stay intact alongside 8–32 chunk view distance, daily backups, and Ledger rollback.',
+                  '모드 없이 Java PC와 Bedrock(모바일·Windows)이 한 월드에서 플레이합니다. 바닐라 레드스톤·공장 유지, 시야 8~32청크, 자동 백업, Ledger 복구를 지원합니다. (콘솔 미지원)',
+                  'Java PC and Bedrock (mobile & Windows) share one world with no client mods—vanilla redstone/farms intact, 8–32 chunk view, daily backups, and Ledger rollback. (Consoles unsupported.)',
                 )}
               </p>
               {planned && (

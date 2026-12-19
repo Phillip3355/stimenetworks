@@ -25,8 +25,8 @@ export default function CrossplayBridge({ compact = false }: { compact?: boolean
           <p className={styles.promise}>{t('26.4 Terralith 크로스플레이 야생 서버.', '26.4 Terralith crossplay survival server.')}</p>
           <p className={styles.description}>
             {t(
-              '별도 모드 없이 PC(Java)와 모바일·콘솔(Bedrock)이 Playit 터널과 Geyser/Floodgate를 통해 같은 야생 월드에서 만납니다.',
-              'Java PC and Bedrock mobile/console players meet in the same survival world via Playit tunnels and Geyser/Floodgate—no client mods needed.',
+              '모드 없이 Java PC와 Bedrock(모바일·Windows)이 Geyser/Floodgate로 같은 월드에서 만납니다. (콘솔 미지원)',
+              'Java PC and Bedrock (mobile & Windows) share one world via Geyser/Floodgate—no mods needed. (Consoles unsupported.)',
             )}
           </p>
         </header>
@@ -38,8 +38,8 @@ export default function CrossplayBridge({ compact = false }: { compact?: boolean
                 <h3>{edition}</h3>
                 <p>
                   {index
-                    ? t('Geyser + Floodgate · 네더 지붕 건축 · 최대 12청크', 'Geyser + Floodgate · nether roof · up to 12 chunks')
-                    : t('바닐라 클라이언트 · TCP 25565 · 8~32청크 · 보이스 선택', 'Vanilla client · TCP 25565 · 8–32 chunks · optional voice')}
+                    ? t('모바일·Windows · Geyser/Floodgate · 최대 12청크 (콘솔 미지원)', 'Mobile & Windows · Geyser/Floodgate · up to 12 chunks (no consoles)')
+                    : t('PC 바닐라 · 8~32청크 · 보이스 선택', 'Vanilla PC · 8–32 chunks · optional voice')}
                 </p>
               </motion.div>
             ))}
