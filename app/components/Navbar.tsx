@@ -20,7 +20,6 @@ const LINK_DESCRIPTIONS: Record<string, { ko: string; en: string }> = {
   '/recovery-guidelines': { ko: '테러 피해 복구 기준 안내', en: 'Ledger rollback criteria' },
   '/support': { ko: '운영진 1:1 문의 및 제보', en: 'Private 1:1 support' },
   '/server-mechanism': { ko: 'Fabric · ZGC · 크로스플레이 구성', en: 'Fabric, ZGC & crossplay stack' },
-  '/history': { ko: '서버 운영 변천 기록', en: 'Operational history' },
 };
 
 export default function Navbar() {

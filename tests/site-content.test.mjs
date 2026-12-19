@@ -63,7 +63,6 @@ test('navigation preserves every documented public and operational route', () =>
     '/recovery-guidelines',
     '/updates',
     '/news',
-    '/history',
   ]);
 
   const renderedPaths = navigationGroups.flatMap((group) =>
@@ -74,7 +73,7 @@ test('navigation preserves every documented public and operational route', () =>
     assert.ok(renderedPaths.includes(path), `navigation is missing ${path}`);
   }
   assert.ok(navigationGroups.find(({ id }) => id === 'guide').links.some(({ href }) => href === '/support'));
-  assert.ok(navigationGroups.find(({ id }) => id === 'about').links.some(({ href }) => href === '/history'));
+  assert.equal(renderedPaths.includes('/history'), false);
 });
 
 test('core summary rules publish the 6 user-facing principles and legal notice verbatim', () => {

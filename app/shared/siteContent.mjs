@@ -8,7 +8,6 @@ export const requiredNavigationPaths = [
   '/recovery-guidelines',
   '/updates',
   '/news',
-  '/history',
 ];
 
 export const historyEntries = [
@@ -291,7 +290,6 @@ export const navigationGroups = [
     links: [
       { href: '/', labelKo: '홈', labelEn: 'Home' },
       { href: '/server-mechanism', labelKo: '서버 구조', labelEn: 'Server Setup' },
-      { href: '/history', labelKo: '운영 기록', labelEn: 'History' },
     ],
   },
   {
