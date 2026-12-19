@@ -49,4 +49,3 @@ next-env.d.ts
 # local Tailscale preview media (keep live locally without pushing to Git/Vercel)
 /public/1000days.html
 /public/videos/
-/public/textures/
