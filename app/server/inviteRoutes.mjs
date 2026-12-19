@@ -18,6 +18,8 @@ import {
 } from './inviteSecurity.mjs';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const DEFAULT_KAKAO_URL = 'https://open.kakao.com/o/giIdh0mi';
+const DEFAULT_DISCORD_URL = 'https://discord.gg/SMBzV6BzeE';
 
 export function jsonNoStore(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -254,9 +256,9 @@ export async function handleAcceptInvite(
       expiresAt: accepted.expires_at,
       acceptCount: accepted.accept_count,
       community: {
-        kakaoUrl: accepted.kakao_url || '',
+        kakaoUrl: accepted.kakao_url || DEFAULT_KAKAO_URL,
         kakaoCode: accepted.kakao_code || '',
-        discordUrl: accepted.discord_url || '',
+        discordUrl: accepted.discord_url || DEFAULT_DISCORD_URL,
       },
     },
     200,
@@ -299,9 +301,9 @@ export async function handleAdminGetInvites(
         hasEntryKey: Boolean(config?.entry_key_hash),
         entryKeyHint: config?.entry_key_hint ?? '',
         entryKeyVersion: config?.entry_key_version ?? 1,
-        kakaoUrl: config?.kakao_url ?? '',
+        kakaoUrl: config?.kakao_url || DEFAULT_KAKAO_URL,
         kakaoCode: config?.kakao_code ?? '',
-        discordUrl: config?.discord_url ?? '',
+        discordUrl: config?.discord_url || DEFAULT_DISCORD_URL,
         updatedAt: config?.updated_at ?? null,
       },
       invites: invites.map((row) => ({

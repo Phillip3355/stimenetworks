@@ -15,9 +15,21 @@ CREATE TABLE IF NOT EXISTS private.invite_gate_config (
   updated_by text
 );
 
-INSERT INTO private.invite_gate_config (id)
-VALUES (1)
-ON CONFLICT (id) DO NOTHING;
+INSERT INTO private.invite_gate_config (id, kakao_url, discord_url)
+VALUES (
+  1,
+  'https://open.kakao.com/o/giIdh0mi',
+  'https://discord.gg/SMBzV6BzeE'
+)
+ON CONFLICT (id) DO UPDATE SET
+  kakao_url = CASE
+    WHEN btrim(private.invite_gate_config.kakao_url) = '' THEN EXCLUDED.kakao_url
+    ELSE private.invite_gate_config.kakao_url
+  END,
+  discord_url = CASE
+    WHEN btrim(private.invite_gate_config.discord_url) = '' THEN EXCLUDED.discord_url
+    ELSE private.invite_gate_config.discord_url
+  END;
 
 REVOKE ALL ON TABLE private.invite_gate_config FROM PUBLIC, anon, authenticated;
 GRANT ALL ON TABLE private.invite_gate_config TO service_role;
