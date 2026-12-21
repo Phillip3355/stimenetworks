@@ -18,13 +18,13 @@ const pillars = [
   },
   {
     tag: 'TERRALITH · CROSSPLAY',
-    metric: '8–32 Chunks',
+    metric: '8 Chunks',
     titleKo: '모드 없는 크로스플레이 · 넓은 시야',
     titleEn: 'Mod-free crossplay & flexible view',
     descriptionKo:
-      'Java PC와 Bedrock(모바일·Windows)이 모드 없이 함께하며, 시야 8~32청크와 선택 보이스를 지원합니다. (콘솔 미지원)',
+      'Java PC와 Bedrock(모바일·Windows)이 모드 없이 함께하며, 시야 8청크와 선택 보이스를 지원합니다. (콘솔 미지원)',
     descriptionEn:
-      'Mod-free crossplay for Java PC and Bedrock (mobile & Windows) with 8–32 chunk view and optional voice. (No console support.)',
+      'Mod-free crossplay for Java PC and Bedrock (mobile & Windows) with 8 chunk view and optional voice. (No console support.)',
   },
   {
     tag: 'SAFETY · BACKUP',
@@ -93,7 +93,7 @@ export default function HomeTechnology() {
                 <span className={styles.tokenActive}>{t('Terralith 26.4 지형', 'Terralith 26.4 World')}</span>
                 <span className={styles.tokenActive}>{t('레드스톤·공장 그대로', 'Vanilla Redstone & Farms')}</span>
                 <span className={styles.tokenActive}>{t('ZGC 렉 최소화', 'Low-Pause ZGC')}</span>
-                <span className={styles.tokenActive}>{t('시야 8~32청크', '8–32 Chunk View')}</span>
+                <span className={styles.tokenActive}>{t('시야 8청크', '8 Chunk View')}</span>
                 <span className={styles.tokenActive}>{t('자동 백업 · 테러 복구', 'Auto Backup & Rollback')}</span>
               </div>
               <div className={styles.trackBarActive} aria-hidden="true" />

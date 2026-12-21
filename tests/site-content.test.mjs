@@ -29,7 +29,7 @@ test('server profile exposes the player-facing crossplay mod experience', () => 
   assert.ok(serverProfile.playerPromiseEn.includes('without installing client mods'));
 });
 
-test('server mechanism flow explains Fabric 0.20.1, Java 25 ZGC, Geyser/Floodgate, PVD, and Jarvis', () => {
+test('server mechanism flow explains Fabric 0.20.1, Java 25 ZGC, Geyser/Floodgate, uniform view distance, and Jarvis', () => {
   assert.deepEqual(
     serverMechanismFlow.nodes.map(({ id }) => id),
     ['runtime', 'engine', 'crossplay', 'view-voice', 'network-jarvis', 'status'],
@@ -40,7 +40,8 @@ test('server mechanism flow explains Fabric 0.20.1, Java 25 ZGC, Geyser/Floodgat
   assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'engine').descriptionKo, /Moonrise/);
   assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'engine').descriptionKo, /C2ME/);
   assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'crossplay').descriptionKo, /Geyser-Fabric/);
-  assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'view-voice').descriptionKo, /PlayerViewDistance/);
+  assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'view-voice').descriptionKo, /8청크/);
+  assert.doesNotMatch(JSON.stringify(serverMechanismFlow), /PlayerViewDistance|PVD/);
   assert.match(serverMechanismFlow.nodes.find(({ id }) => id === 'network-jarvis').descriptionKo, /playit\.service/);
 });
 

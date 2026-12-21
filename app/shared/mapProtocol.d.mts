@@ -59,9 +59,10 @@ export interface MapLivePayload {
   visibility: MapPlayerVisibility;
   updatedAt: string;
   maxPlayers: number;
-  totalOnline: number;
-  playerCount: number;
-  dimensionCounts: Record<MapDimensionId, number>;
+  serviceState?: string;
+  totalOnline: number | null;
+  playerCount: number | null;
+  dimensionCounts: Partial<Record<MapDimensionId, number>>;
   spawn: { x: number; z: number };
   zoom: MapWorldZoom;
   players: MapPlayer[];

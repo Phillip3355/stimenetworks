@@ -38,8 +38,8 @@ export default function CrossplayBridge({ compact = false }: { compact?: boolean
                 <h3>{edition}</h3>
                 <p>
                   {index
-                    ? t('모바일·Windows · Geyser/Floodgate · 최대 12청크 (콘솔 미지원)', 'Mobile & Windows · Geyser/Floodgate · up to 12 chunks (no consoles)')
-                    : t('PC 바닐라 · 8~32청크 · 보이스 선택', 'Vanilla PC · 8–32 chunks · optional voice')}
+                    ? t('모바일·Windows · Geyser/Floodgate · 8청크 (콘솔 미지원)', 'Mobile & Windows · Geyser/Floodgate · 8 chunks (no consoles)')
+                    : t('PC 바닐라 · 8청크 · 보이스 선택', 'Vanilla PC · 8 chunks · optional voice')}
                 </p>
               </motion.div>
             ))}

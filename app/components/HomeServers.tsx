@@ -1,5 +1,7 @@
 'use client';
 
+import ServiceStatus from './ServiceStatus';
+
 import Link from 'next/link';
 import AsciiBackground from './ascii/AsciiBackground';
 import { serverGroupSlots } from '../shared/siteContent.mjs';
@@ -36,7 +38,7 @@ export default function HomeServers() {
                 </p>
                 <h3>{title}</h3>
               </div>
-              <span className={styles.slotCardRoute}>{t(slot.statusKo, slot.statusEn)}</span>
+              <span className={styles.slotCardRoute}><ServiceStatus /></span>
             </div>
 
             <p className={styles.slotCardSummary}>

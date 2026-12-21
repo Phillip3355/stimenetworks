@@ -285,7 +285,7 @@ export default function InviteLandingClient({
                       <div className={styles.badgeRow}>
                         <span className={styles.badgeChip}>{t('투명한 커뮤니티 · 업데이트', 'Open Community & Updates')}</span>
                         <span className={styles.badgeChip}>{t('명확한 규칙 · Ledger 복구', 'Clear Rules & Rollback')}</span>
-                        <span className={styles.badgeChip}>{t('바닐라 그대로 · 시야 8~32청크', 'Vanilla Logic · 8–32 Chunks')}</span>
+                        <span className={styles.badgeChip}>{t('바닐라 그대로 · 시야 8청크', 'Vanilla Logic · 8 Chunks')}</span>
                       </div>
 
                       <div className={styles.actions}>

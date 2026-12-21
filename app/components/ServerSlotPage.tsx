@@ -1,5 +1,7 @@
 'use client';
 
+import ServiceStatus from './ServiceStatus';
+
 import Link from 'next/link';
 import AsciiBackground from './ascii/AsciiBackground';
 import { useLanguage } from './LanguageProvider';
@@ -56,7 +58,7 @@ export default function ServerSlotPage({ slot }: { slot: ServerSlotConfig }) {
             {t(slot.classificationKo, slot.classificationEn)}
           </p>
           <h1>{displayName}</h1>
-          <p className={styles.state}>{t(slot.statusKo, slot.statusEn)}</p>
+          <p className={styles.state}><ServiceStatus /></p>
           <p className={styles.lead}>
             {t(
               slot.summaryKo ??

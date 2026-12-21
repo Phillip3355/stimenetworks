@@ -1308,6 +1308,8 @@ export default function MapViewerClient() {
   const region = blockToRegion(cursorCoords.x, cursorCoords.z);
   const isOnline = liveData?.online ?? false;
   const totalOnline = liveData?.totalOnline ?? 0;
+  const mapLabel = liveData?.serviceState === 'preparing' ? t('테스트 지도 · 26.4 준비 중', 'Test map · Preparing 26.4')
+    : liveData?.serviceState === 'maintenance' ? t('점검 중', 'Maintenance') : t('지도 미리보기', 'Map preview');
 
   const cycleSheet = () => {
     setSheetState((curr) =>
@@ -1343,7 +1345,7 @@ export default function MapViewerClient() {
               />
               <span>
                 {isOnline
-                  ? `LIVE · ${totalOnline}/${liveData?.maxPlayers ?? 20}`
+                  ? liveData?.serviceState ? mapLabel : `LIVE · ${totalOnline}/${liveData?.maxPlayers ?? 20}`
                   : t('OFFLINE', 'OFFLINE')}
               </span>
             </div>
@@ -1823,7 +1825,7 @@ export default function MapViewerClient() {
             <span>
               {language === 'ko' ? dimMeta.labelKo : dimMeta.labelEn} ·{' '}
               {t(`구조물 ${dimStructures.length}`, `${dimStructures.length} structs`)} ·{' '}
-              {t(`접속 ${totalOnline}명`, `${totalOnline} online`)}
+              {liveData?.serviceState ? mapLabel : t(`접속 ${totalOnline}명`, `${totalOnline} online`)}
             </span>
           </button>
           <button
@@ -1879,7 +1881,7 @@ export default function MapViewerClient() {
             onClick={() => setActiveTab('players')}
           >
             <span>{t('플레이어', 'Players')}</span>
-            <span className={styles.tabBadge}>{liveData?.playerCount ?? 0}</span>
+            {!liveData?.serviceState && <span className={styles.tabBadge}>{liveData?.playerCount ?? 0}</span>}
           </button>
           <button
             type="button"
@@ -2048,7 +2050,8 @@ export default function MapViewerClient() {
                 </div>
               )}
 
-              {isOnline && liveData?.visibility === 'hidden' && (
+              {isOnline && liveData?.serviceState && <div className={styles.noticeCard}>{mapLabel}</div>}
+              {isOnline && !liveData?.serviceState && liveData?.visibility === 'hidden' && (
                 <div className={styles.noticeCard}>
                   <strong>{t('기지 위치 보호 모드 활성', 'Coordinate privacy mode enabled')}</strong>
                   <br />

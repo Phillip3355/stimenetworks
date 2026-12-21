@@ -23,11 +23,11 @@ export const servers = [
     descriptionEn: 'Mod-free 26.4 Terralith survival for Java PC and Bedrock (mobile & Windows), keeping vanilla redstone and farms intact.',
     directionKo: [
       'Terralith 26.4 야생 월드 · 레드스톤/공장 바닐라 그대로 유지',
-      '별도 모드 없이 Java × Bedrock 크로스플레이 · 시야 8~32청크 · 1인 수면 · Ledger 테러 복구',
+      '별도 모드 없이 Java × Bedrock 크로스플레이 · 시야 8청크 · 1인 수면 · Ledger 테러 복구',
     ],
     directionEn: [
       'Terralith 26.4 survival world with 100% vanilla redstone and farms',
-      'Mod-free Java × Bedrock crossplay · 8–32 chunk view · 1-player sleep · Ledger rollback',
+      'Mod-free Java × Bedrock crossplay · 8 chunk view · 1-player sleep · Ledger rollback',
     ],
     editions: ['Java', 'Bedrock'],
     crossplay: 'Fabric · Geyser + Floodgate',
@@ -188,10 +188,10 @@ export function getServerGroupPresentation(records = servers) {
     joinTitleEn: hasActive ? 'Join StimeMC' : 'Preparing 26.4 Terralith Survival',
     joinDescriptionKo: hasActive
       ? `${summaryKo}. 아래에서 Java와 Bedrock 접속 방법을 확인하세요.`
-      : '현재 내부 테스트(26.3, 20.0 TPS)를 진행 중입니다. 26.4 정식 오픈 시 Java와 Bedrock 접속 주소가 여기에 공개됩니다.',
+      : '26.4 정식 오픈 시 Java와 Bedrock 접속 주소가 여기에 공개됩니다.',
     joinDescriptionEn: hasActive
       ? `${summaryEn}. Check the Java and Bedrock connection steps below.`
-      : 'Internal testing (26.3, 20.0 TPS) is running smoothly. Java and Bedrock addresses will be published here at 26.4 launch.',
+      : 'Java and Bedrock addresses will be published here at 26.4 launch.',
   };
 }
 

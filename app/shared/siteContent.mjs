@@ -59,9 +59,9 @@ export const serverMechanismFlow = {
     titleKo: '바닐라 그대로, 안정적으로 돌아가는 서버 구조',
     titleEn: 'How the 26.4 Terralith server runs',
     descriptionKo:
-      'Fabric 0.20.1 + Java 25 Generational ZGC를 기반으로 Moonrise/프리젠 분리, Terralith + Geyser/Floodgate 크로스플레이, 유저별 시야(8~32청크), Simple Voice Chat, Playit 3-터널, Jarvis 자동 관제를 한 대의 Linux 서버에 구성했습니다.',
+      'Fabric 0.20.1 + Java 25 Generational ZGC를 기반으로 Moonrise/프리젠 분리, Terralith + Geyser/Floodgate 크로스플레이, 공통 시야(8청크), Simple Voice Chat, Playit 3-터널, Jarvis 자동 관제를 한 대의 Linux 서버에 구성했습니다.',
     descriptionEn:
-      'Runs Fabric 0.20.1 + Java 25 Generational ZGC with Moonrise/pregen separation, Terralith + Geyser/Floodgate crossplay, 8–32 chunk view distance, Simple Voice Chat, Playit 3-tunnel, and Jarvis auto-ops on one Linux host.',
+      'Runs Fabric 0.20.1 + Java 25 Generational ZGC with Moonrise/pregen separation, Terralith + Geyser/Floodgate crossplay, 8 chunk view distance, Simple Voice Chat, Playit 3-tunnel, and Jarvis auto-ops on one Linux host.',
   },
   nodes: [
     {
@@ -135,12 +135,12 @@ export const serverMechanismFlow = {
       index: '04',
       eyebrowKo: 'VIEW · VOICE · LEDGER',
       eyebrowEn: 'VIEW · VOICE · LEDGER',
-      titleKo: '시야 조절(8~32청크) · 선택 보이스 · 테러 복구',
-      titleEn: 'View distance (8–32), optional voice & Ledger',
+      titleKo: '공통 시야 8청크 · 선택 보이스 · 테러 복구',
+      titleEn: 'View distance (8), optional voice & Ledger',
       descriptionKo:
-        'LuckPerms + PlayerViewDistance(PVD)로 기본 8청크에서 시작해 자바 PC는 1청크 단위로 최대 32청크까지 넓힐 수 있습니다(베드락/네더 최대 12청크, vd-audit.jsonl 기록). Distant Horizons·Bobby와 Simple Voice Chat(선택)도 자유롭게 쓸 수 있습니다.',
+        '서버 시야 거리는 모든 플레이어에게 8청크로 동일하게 적용됩니다. 근접 음성 채팅은 선택 사항입니다.',
       descriptionEn:
-        'LuckPerms + PlayerViewDistance (PVD) defaults to 8 chunks and scales Java PC in 1-chunk steps up to 32 chunks (12 max Bedrock/Nether, logged in vd-audit.jsonl). Distant Horizons, Bobby, and optional Simple Voice Chat work cleanly.',
+        'The server uses an 8-chunk view distance for everyone. Proximity voice chat is optional.',
       pointsKo: [
         'Simple Voice Chat(선택 설치, 미설치·베드락 유저도 문제없이 접속)',
         'Ledger 블록·상자·엔티티 기록으로 테러 시 빠르게 복구',
@@ -201,9 +201,9 @@ export const serverMechanismFlow = {
 
 export const joinConnectionGuide = {
   javaKo:
-    '• 현재 공개 접속 가능한 서버가 없습니다 (26.4 Terralith 오픈 준비 중).\n\n오픈 후 바닐라 클라이언트로 바로 접속 가능하며, 시야 8~32청크 조절 및 보이스(선택)를 지원합니다.',
+    '• 현재 공개 접속 가능한 서버가 없습니다 (26.4 Terralith 오픈 준비 중).\n\n오픈 후 바닐라 클라이언트로 바로 접속 가능하며, 시야 8청크 및 보이스(선택)를 지원합니다.',
   javaEn:
-    '• No public server is currently open (26.4 Terralith launch in progress).\n\nJoin with vanilla Java once live—8–32 chunk view distance and optional voice chat supported.',
+    '• No public server is currently open (26.4 Terralith launch in progress).\n\nJoin with vanilla Java once live—8 chunk view distance and optional voice chat supported.',
 };
 
 export const serverGroupSlots = [
@@ -217,12 +217,12 @@ export const serverGroupSlots = [
     name: '26.4 Terralith Survival',
     classificationKo: '통합 야생 서버 · JAVA × BEDROCK 크로스플레이',
     classificationEn: 'UNIFIED SURVIVAL · JAVA × BEDROCK CROSSPLAY',
-    statusKo: '내부 테스트 20.0 TPS · 26.4 오픈 준비 중',
-    statusEn: 'Testing at 20.0 TPS · Preparing for 26.4',
+    statusKo: '26.4 오픈 준비 중',
+    statusEn: 'Preparing for 26.4',
     summaryKo:
-      'Java PC와 Bedrock(모바일·Windows)이 모드 없이 함께하는 26.4 Terralith 야생 서버입니다. 레드스톤·공장 바닐라 유지, 시야 8~32청크를 지원합니다.',
+      'Java PC와 Bedrock(모바일·Windows)이 모드 없이 함께하는 26.4 Terralith 야생 서버입니다. 레드스톤·공장 바닐라 유지, 시야 8청크를 지원합니다.',
     summaryEn:
-      'Mod-free 26.4 Terralith survival for Java PC and Bedrock (mobile & Windows) with vanilla redstone/farms and 8–32 chunk view.',
+      'Mod-free 26.4 Terralith survival for Java PC and Bedrock (mobile & Windows) with vanilla redstone/farms and 8 chunk view.',
     sections: [
       {
         id: 'overview',
@@ -235,15 +235,15 @@ export const serverGroupSlots = [
         id: 'rules',
         labelKo: '편의 · 테러 복구',
         labelEn: 'Gameplay & Safety',
-        stateKo: '레드스톤/공장 바닐라 유지 · 1인 수면 · 시야 8~32청크 · Ledger 복구',
-        stateEn: 'Vanilla redstone/farms · 1-player sleep · 8–32 chunk view · Ledger rollback',
+        stateKo: '레드스톤/공장 바닐라 유지 · 1인 수면 · 시야 8청크 · Ledger 복구',
+        stateEn: 'Vanilla redstone/farms · 1-player sleep · 8 chunk view · Ledger rollback',
       },
       {
         id: 'connection',
         labelKo: '오픈 현황',
         labelEn: 'Launch Status',
-        stateKo: '테스트 서버 20.0 TPS 유지 중 · 26.4 준비 완료 시 주소 공개',
-        stateEn: 'Test server steady at 20.0 TPS · Addresses publish on 26.4 launch',
+        stateKo: '내부 테스트 중 · 26.4 준비 완료 시 주소 공개',
+        stateEn: 'Internal testing · Addresses publish on 26.4 launch',
       },
     ],
   },

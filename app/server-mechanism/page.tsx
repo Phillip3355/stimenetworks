@@ -24,8 +24,8 @@ export default function ServerMechanism() {
         eyebrow="STIMEMC / SERVER SETUP"
         titleKo="26.4 Terralith 야생 서버 구조"
         titleEn="How the 26.4 Terralith server works"
-        descriptionKo="레드스톤·공장·지형을 바닐라 그대로 유지하는 Fabric 0.20.1 + Java 25 ZGC 서버입니다. Java × Bedrock 크로스플레이, 시야 8~32청크 조절, 근접 보이스, Playit 3-터널, Jarvis 자동 점검 및 백업을 한 대의 Linux 호스트로 운영합니다."
-        descriptionEn="A vanilla-faithful Fabric 0.20.1 + Java 25 ZGC survival server combining Java × Bedrock crossplay, 8–32 chunk view distance, optional proximity voice, Playit 3-tunnel routing, and Jarvis automated backups on one Linux host."
+        descriptionKo="레드스톤·공장·지형을 바닐라 그대로 유지하는 Fabric 0.20.1 + Java 25 ZGC 서버입니다. Java × Bedrock 크로스플레이, 시야 8청크, 근접 보이스, Playit 3-터널, Jarvis 자동 점검 및 백업을 한 대의 Linux 호스트로 운영합니다."
+        descriptionEn="A vanilla-faithful Fabric 0.20.1 + Java 25 ZGC survival server combining Java × Bedrock crossplay, 8 chunk view distance, optional proximity voice, Playit 3-tunnel routing, and Jarvis automated backups on one Linux host."
       />
       <CrossplayBridge compact />
       <section className={styles.technologySection} aria-labelledby="connection-flow-title">

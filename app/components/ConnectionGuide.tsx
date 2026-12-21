@@ -1,5 +1,7 @@
 'use client';
 
+import ServiceStatus from './ServiceStatus';
+
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import useMotionPreference from './useMotionPreference';
@@ -53,6 +55,7 @@ export default function ConnectionGuide() {
       <div className={styles.sectionIntro}>
         <p className={styles.eyebrow}>SERVER STATUS</p>
         <h2>{t(group.hasActive ? '서버 접속 정보' : '서버 접속 현황', 'Server status')}</h2>
+        <ServiceStatus planned={!group.hasActive} />
         <p>
           {t(
             '26.4 Terralith 크로스플레이 야생 서버(Java × Bedrock). 별도 모드 없이 접속할 수 있으며 1인 수면·시야 조절·Ledger 테러 복구를 지원합니다.',
@@ -114,7 +117,7 @@ export default function ConnectionGuide() {
                 ) : (
                   <p className={styles.notice}>
                     {presentation.state === 'planned'
-                      ? t('26.4 Terralith 야생 서버 오픈 준비 중 (테스트 20.0 TPS) — 오픈 시 접속 주소가 표시됩니다.', 'Preparing 26.4 Terralith Survival (testing at 20.0 TPS) — addresses will appear at launch.')
+                      ? t('오픈 시 접속 주소가 표시됩니다.', 'Addresses will appear at launch.')
                       : presentation.state === 'preparing'
                         ? t('운영 준비 중 · 접속 주소와 버전은 아직 공개되지 않았습니다.', 'Preparing to operate · The address and version have not been published.')
                         : t('이 에디션의 접속 정보는 아직 공개되지 않았습니다.', 'Connection details for this edition have not been published.')}
