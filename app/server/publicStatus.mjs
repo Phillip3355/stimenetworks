@@ -6,13 +6,20 @@ export function filterMap(map, status) {
     playerCount: null, dimensionCounts: {}, serviceState: status.state };
 }
 
+export async function publishedStatus(env, fetchImpl = fetch, preview = false) {
+  let result = await getStatus(env, fetchImpl);
+  if (result.state === 'unknown') result = await getStatus(env, fetchImpl);
+  if (!preview || ['preparing','maintenance'].includes(result.state)) return result;
+  return result.state === 'unknown' ? {state:'preparing', degraded:true} : {state:'preparing'};
+}
+
 export async function getStatus(env, fetchImpl = fetch) {
   const unknown = { state: 'unknown' };
   const { url } = resolveMapOrigin(env);
   if (!url) return unknown;
   try {
     const response = await fetchImpl(`${url}/tiles/service.json`, {
-      redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(4500),
+      redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(2800),
     });
     if (!response.ok) return unknown;
     const data = await response.json();

@@ -53,7 +53,7 @@ export interface MapWorldZoom {
 
 export interface MapLivePayload {
   online: boolean;
-  source: 'origin' | 'local' | 'offline';
+  source: 'origin' | 'local' | 'offline' | 'preview';
   dimension: MapDimensionId;
   worldKey: string;
   visibility: MapPlayerVisibility;
@@ -129,6 +129,7 @@ export const DEFAULT_WORLD_ZOOM: Readonly<MapWorldZoom>;
 export const DEFAULT_WORLD_SPAWN: Readonly<{ x: number; z: number }>;
 export const SQUAREMAP_TILE_SIZE: number;
 
+export const MAP_PREVIEW: boolean;
 export function normalizeDimension(raw: unknown): MapDimensionId;
 export function getDimensionMeta(dim: unknown): MapDimensionMeta;
 export function getDimensionByWorldKey(worldKey: unknown): MapDimensionMeta | null;

@@ -16,7 +16,7 @@ import { supabase } from '../client/supabase';
 import {
   DEFAULT_WORLD_SPAWN,
   DEFAULT_WORLD_ZOOM,
-  MAP_DIMENSIONS,
+  MAP_DIMENSIONS, MAP_PREVIEW,
   MAP_MARKER_CATEGORIES,
   MAP_STRUCTURE_TYPES,
   SQUAREMAP_TILE_SIZE,
@@ -390,9 +390,9 @@ export default function MapViewerClient() {
 
   const initialQuery = useMemo(() => parseInitialQuery(), []);
   const initialPrefs = useMemo(() => readStoredMapPrefs(), []);
-  const tileBaseUrl = useMemo(() => resolveTileBaseUrl(), []);
+  const tileBaseUrl = useMemo(() => MAP_PREVIEW ? '/preview-263' : resolveTileBaseUrl(), []);
 
-  const [dimension, setDimension] = useState<MapDimensionId>(initialQuery.dim);
+  const [dimension, setDimension] = useState<MapDimensionId>(MAP_PREVIEW ? 'overworld' : initialQuery.dim);
   const [liveData, setLiveData] = useState<MapLivePayload | null>(null);
   const [markers, setMarkers] = useState<MapMarker[]>([]);
   const [markersSchemaReady, setMarkersSchemaReady] = useState(true);
@@ -656,6 +656,12 @@ export default function MapViewerClient() {
       noWrap: true,
       errorTileUrl: TRANSPARENT_TILE_URI,
     });
+    if (MAP_PREVIEW) {
+      const source = layer.getTileUrl.bind(layer);
+      layer.getTileUrl = (coords) =>
+        [-1, 0].includes(coords.x) && [-1, 0].includes(coords.y)
+          ? source(coords) : TRANSPARENT_TILE_URI;
+    }
     layer.addTo(map);
     tileLayerRef.current = layer;
   }, [dimension, tileBaseUrl, worldZoom.extra, worldZoom.max]);
@@ -783,6 +789,7 @@ export default function MapViewerClient() {
     void fetchLive(dimension, true);
     void fetchMarkersList(dimension);
 
+    if (MAP_PREVIEW) return;
     const interval = setInterval(() => {
       if (document.visibilityState === 'visible') {
         void fetchLive(dimension, false);
@@ -1308,7 +1315,7 @@ export default function MapViewerClient() {
   const region = blockToRegion(cursorCoords.x, cursorCoords.z);
   const isOnline = liveData?.online ?? false;
   const totalOnline = liveData?.totalOnline ?? 0;
-  const mapLabel = liveData?.serviceState === 'preparing' ? t('테스트 지도 · 26.4 준비 중', 'Test map · Preparing 26.4')
+  const mapLabel = MAP_PREVIEW ? t('26.3 정적 지도 · 26.4 준비 중', '26.3 snapshot · Preparing 26.4') : liveData?.serviceState === 'preparing' ? t('테스트 지도 · 26.4 준비 중', 'Test map · Preparing 26.4')
     : liveData?.serviceState === 'maintenance' ? t('점검 중', 'Maintenance') : t('지도 미리보기', 'Map preview');
 
   const cycleSheet = () => {
@@ -1344,14 +1351,14 @@ export default function MapViewerClient() {
                 aria-hidden="true"
               />
               <span>
-                {isOnline
+                {MAP_PREVIEW ? t('26.3 미리보기', '26.3 PREVIEW') : isOnline
                   ? liveData?.serviceState ? mapLabel : `LIVE · ${totalOnline}/${liveData?.maxPlayers ?? 20}`
                   : t('OFFLINE', 'OFFLINE')}
               </span>
             </div>
 
             <div className={styles.hudBar} role="tablist" aria-label={t('차원 선택', 'Dimensions')}>
-              {MAP_DIMENSIONS.map((dim) => {
+              {MAP_DIMENSIONS.filter(dim => !MAP_PREVIEW || dim.id === 'overworld').map((dim) => {
                 const active = dim.id === dimension;
                 const count = liveData?.dimensionCounts?.[dim.id] ?? 0;
                 return (
@@ -1854,7 +1861,7 @@ export default function MapViewerClient() {
             </p>
           </div>
           <span className={styles.tabBadge}>
-            {liveData?.source === 'local'
+            {MAP_PREVIEW ? 'PREVIEW' : liveData?.source === 'local'
               ? 'LOCAL'
               : liveData?.source === 'origin'
                 ? 'EDGE'
@@ -2039,7 +2046,7 @@ export default function MapViewerClient() {
                 aria-label={t('플레이어 검색', 'Search players')}
               />
 
-              {!isOnline && (
+              {!MAP_PREVIEW && !isOnline && (
                 <div className={styles.noticeCard}>
                   <strong>{t('실시간 서버 연결 대기 중', 'Waiting for live map origin')}</strong>
                   <br />
@@ -2050,7 +2057,7 @@ export default function MapViewerClient() {
                 </div>
               )}
 
-              {isOnline && liveData?.serviceState && <div className={styles.noticeCard}>{mapLabel}</div>}
+              {(MAP_PREVIEW || (isOnline && liveData?.serviceState)) && <div className={styles.noticeCard}>{mapLabel}</div>}
               {isOnline && !liveData?.serviceState && liveData?.visibility === 'hidden' && (
                 <div className={styles.noticeCard}>
                   <strong>{t('기지 위치 보호 모드 활성', 'Coordinate privacy mode enabled')}</strong>

@@ -401,6 +401,8 @@ const TILE_COORD_RE = /^(-?\d{1,5})_(-?\d{1,5})\.png$/;
 const ZOOM_SEGMENT_RE = /^[0-6]$/;
 const WORLD_BORDER_LIMIT = 30000000;
 
+export const MAP_PREVIEW = true;
+
 export function normalizeDimension(raw) {
   if (typeof raw !== 'string') return 'overworld';
   const cleaned = raw.trim().toLowerCase();

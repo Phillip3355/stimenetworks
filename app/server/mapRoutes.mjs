@@ -115,6 +115,7 @@ export async function handleGetMapLive(
   request,
   environment = process.env,
   {
+    preview = false,
     fetchImpl = fetch,
     createPublicClient = createOptionalPublicSupabaseClient,
   } = {},
@@ -127,6 +128,14 @@ export async function handleGetMapLive(
   const token = typeof environment?.MAP_ORIGIN_TOKEN === 'string' ? environment.MAP_ORIGIN_TOKEN.trim() : '';
 
   const publicClient = createPublicClient(environment);
+  if (preview) {
+    return jsonResponse({
+      online: false, source: 'preview', dimension, worldKey: dimMeta.worldKey,
+      visibility: 'hidden', serviceState: 'preparing', players: [], dimensionCounts: {},
+      totalOnline: null, playerCount: null, maxPlayers: null, markers: [],
+      spawn: { x: -16, z: -16 }, zoom: { def: 2, max: 3, extra: 2 },
+    }, 200, 'no-store');
+  }
   const markersPromise = fetchPublicMarkers(dimension, publicClient);
 
   let online = false;
