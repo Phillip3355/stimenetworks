@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import useMotionPreference from '../components/useMotionPreference';
 import scrollConversation from '../components/scrollConversation';
+import { appendUniqueMessage, hasMessageListChanged, isNearChatBottom } from '../shared/chatScroll.mjs';
 import { useLanguage } from '../components/LanguageProvider';
 import { supabase } from '../client/supabase';
 import { listInquiries, listMessages, sendMessage } from '../client/inquiries';
@@ -46,14 +47,29 @@ interface InquiryChatProps {
   inquiry: Inquiry;
   messages: InquiryMessage[];
   newMessage: string;
+  isSending: boolean;
+  chatError: string;
   onMessageChange: (value: string) => void;
+  onFeedScroll: (event: React.UIEvent<HTMLDivElement>) => void;
   onSubmit: (event: React.FormEvent) => void;
   onBack: () => void;
   messagesEndRef: React.RefObject<HTMLDivElement | null>;
   translate: (ko: string, en: string) => string;
 }
 
-function InquiryChat({ inquiry, messages, newMessage, onMessageChange, onSubmit, onBack, messagesEndRef, translate }: InquiryChatProps) {
+function InquiryChat({
+  inquiry,
+  messages,
+  newMessage,
+  isSending,
+  chatError,
+  onMessageChange,
+  onFeedScroll,
+  onSubmit,
+  onBack,
+  messagesEndRef,
+  translate,
+}: InquiryChatProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div className={styles.conversationHeader}>
@@ -75,7 +91,11 @@ function InquiryChat({ inquiry, messages, newMessage, onMessageChange, onSubmit,
         </div>
       </div>
 
-      <div className={styles.chatFeed} style={{ flexGrow: 1, padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div
+        className={styles.chatFeed}
+        onScroll={onFeedScroll}
+        style={{ flexGrow: 1, padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '16px' }}
+      >
         {messages.map((msg) => {
           const isMsgAdmin = msg.sender === 'admin';
           return (
@@ -98,15 +118,35 @@ function InquiryChat({ inquiry, messages, newMessage, onMessageChange, onSubmit,
         <div ref={messagesEndRef} />
       </div>
 
+      {chatError && (
+        <div role="alert" className={styles.errorNotice} style={{ margin: '0 20px 8px' }}>
+          {chatError}
+        </div>
+      )}
+
       <form className={styles.chatComposer} onSubmit={onSubmit} style={{ padding: '16px 24px', borderTop: '1px solid var(--color-hairline)', display: 'flex', gap: '12px' }}>
         <input
           aria-label={translate('추가 메시지를 입력해 주세요...', 'Type your message...')}
-          type="text" placeholder={translate('추가 메시지를 입력해 주세요...', 'Type your message...')}
-          maxLength={12000} value={newMessage} onChange={(event) => onMessageChange(event.target.value)} required
+          type="text"
+          placeholder={translate('추가 메시지를 입력해 주세요...', 'Type your message...')}
+          maxLength={12000}
+          value={newMessage}
+          onChange={(event) => onMessageChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && event.nativeEvent.isComposing) {
+              event.preventDefault();
+            }
+          }}
+          disabled={isSending}
+          required
           style={{ flexGrow: 1, padding: '12px 18px', border: '1px solid var(--color-hairline)', borderRadius: '30px', fontSize: '0.95rem', outline: 'none' }}
         />
-        <button type="submit" style={{ background: 'var(--color-ink)', border: 'none', color: 'var(--color-canvas)', padding: '0 24px', borderRadius: '30px', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' }}>
-          {translate('전송', 'Send')}
+        <button
+          type="submit"
+          disabled={isSending}
+          style={{ background: 'var(--color-ink)', border: 'none', color: 'var(--color-canvas)', padding: '0 24px', borderRadius: '30px', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' }}
+        >
+          {isSending ? translate('전송중', 'Sending') : translate('전송', 'Send')}
         </button>
       </form>
     </div>
@@ -128,6 +168,8 @@ export default function SupportPage() {
   const [selectedInquiry, setSelectedInquiry] = useState<Inquiry | null>(null);
   const [messages, setMessages] = useState<InquiryMessage[]>([]);
   const [newMessage, setNewMessage] = useState('');
+  const [isSendingMessage, setIsSendingMessage] = useState(false);
+  const [chatError, setChatError] = useState('');
 
   // 새 문의 작성 폼 상태
   const [isCreatingNew, setIsCreatingNew] = useState(false);
@@ -141,6 +183,8 @@ export default function SupportPage() {
   const [guestCodeNotice, setGuestCodeNotice] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const isNearBottomRef = useRef(true);
+  const scrollIntentRef = useRef<'initial' | 'send' | 'append' | null>(null);
   const guestDialogRef = useRef<HTMLDialogElement>(null);
   const guestNoticeRef = useRef<HTMLDialogElement>(null);
   const supportMainRef = useRef<HTMLElement>(null);
@@ -212,9 +256,30 @@ export default function SupportPage() {
     }
   };
 
-  // 채팅방 자동 스크롤
+  const handleChatFeedScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const el = event.currentTarget;
+    isNearBottomRef.current = isNearChatBottom(el.scrollTop, el.scrollHeight, el.clientHeight);
+  };
+
+  // 채팅방 스마트 자동 스크롤 (과거 내용을 올려 보는 중에는 강제 스크롤하지 않음)
   useEffect(() => {
-    scrollConversation(messagesEndRef.current, reduceMotion);
+    if (messages.length === 0) return;
+    const intent = scrollIntentRef.current;
+    scrollIntentRef.current = null;
+    if (intent === 'initial') {
+      scrollConversation(messagesEndRef.current, reduceMotion, { force: true, instant: true });
+      isNearBottomRef.current = true;
+      return;
+    }
+    if (intent === 'send') {
+      scrollConversation(messagesEndRef.current, reduceMotion, { force: true, instant: false });
+      isNearBottomRef.current = true;
+      return;
+    }
+    scrollConversation(messagesEndRef.current, reduceMotion, {
+      force: false,
+      stickToBottom: isNearBottomRef.current,
+    });
   }, [messages, reduceMotion]);
 
   useEffect(() => {
@@ -269,45 +334,56 @@ export default function SupportPage() {
   }, [user, isAdmin, t]);
 
   // 3. 선택한 문의방의 메시지 로드 & 실시간 구독 설정
-  useEffect(() => {
-    if (!selectedInquiry) return;
-    const inquiryId = selectedInquiry.id;
-    const inquiryCode = selectedInquiry.inquiry_code;
-    const isGuestInquiry = selectedInquiry.user_id === null;
-    let cancelled = false;
-    setMessages([]);
+  const selectedInquiryId = selectedInquiry?.id ?? null;
+  const selectedInquiryCode = selectedInquiry?.inquiry_code ?? '';
+  const selectedIsGuest = selectedInquiry ? selectedInquiry.user_id === null : false;
 
-    // 초기 메시지 로드
+  useEffect(() => {
+    if (!selectedInquiryId) return;
+    let cancelled = false;
+    let isInitialLoad = true;
+    isNearBottomRef.current = true;
+    scrollIntentRef.current = 'initial';
+    setMessages([]);
+    setChatError('');
+
+    // 초기 메시지 로드 (폴링 시 변경이 없으면 상태 참조를 유지해 스크롤 유지)
     async function loadMessages() {
-      const { data, error } = await listMessages(inquiryId, isGuestInquiry ? inquiryCode : undefined);
+      const { data, error } = await listMessages(
+        selectedInquiryId as string,
+        selectedIsGuest ? selectedInquiryCode : undefined,
+      );
       if (!cancelled && !error && data) {
-        setMessages(data);
+        if (isInitialLoad) {
+          isInitialLoad = false;
+          scrollIntentRef.current = 'initial';
+          setMessages(data);
+        } else {
+          setMessages((prev) => (hasMessageListChanged(prev, data) ? data : prev));
+        }
       }
     }
     loadMessages();
 
-    if (isGuestInquiry) {
+    if (selectedIsGuest) {
       const poll = window.setInterval(loadMessages, 5000);
       return () => { cancelled = true; window.clearInterval(poll); };
     }
 
     // 실시간 구독 설정
     const channel = supabase
-      .channel(`user_chat_${inquiryId}`)
+      .channel(`user_chat_${selectedInquiryId}`)
       .on(
         'postgres_changes',
         {
           event: 'INSERT',
           schema: 'public',
           table: 'inquiry_messages',
-          filter: `inquiry_id=eq.${inquiryId}`,
+          filter: `inquiry_id=eq.${selectedInquiryId}`,
         },
         (payload) => {
           if (cancelled) return;
-          setMessages((prev) => {
-            if (prev.find(m => m.id === payload.new.id)) return prev;
-            return [...prev, payload.new as InquiryMessage];
-          });
+          setMessages((prev) => appendUniqueMessage(prev, payload.new as InquiryMessage));
         }
       )
       .subscribe();
@@ -316,7 +392,7 @@ export default function SupportPage() {
       cancelled = true;
       supabase.removeChannel(channel);
     };
-  }, [selectedInquiry]);
+  }, [selectedInquiryId, selectedInquiryCode, selectedIsGuest]);
 
   // 구글 로그인 트리거
   const handleGoogleSignIn = async () => {
@@ -468,30 +544,40 @@ export default function SupportPage() {
   // 사용자 일반 메시지 전송
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newMessage.trim() || newMessage.trim().length > INPUT_LIMITS.message || !selectedInquiry) return;
-
     const msgContent = newMessage.trim();
-    setNewMessage(''); // 즉시 청소
+    if (isSendingMessage || !msgContent || msgContent.length > INPUT_LIMITS.message || !selectedInquiry) return;
+
+    setIsSendingMessage(true);
+    setChatError('');
+    setNewMessage('');
 
     try {
-      const { data: newInquiryMessage, error } = await sendMessage(selectedInquiry.id, msgContent, 'user', selectedInquiry.user_id === null ? selectedInquiry.inquiry_code : undefined);
+      const isGuest = selectedInquiry.user_id === null;
+      const { data: newInquiryMessage, error } = await sendMessage(
+        selectedInquiry.id,
+        msgContent,
+        'user',
+        isGuest ? selectedInquiry.inquiry_code : undefined,
+      );
 
       if (error) throw error;
 
       if (newInquiryMessage?.id) {
+        scrollIntentRef.current = 'send';
+        setMessages((prev) => appendUniqueMessage(prev, newInquiryMessage as InquiryMessage));
         void notifyInquiryMessageCreated({
           messageId: newInquiryMessage.id,
-          ...(selectedInquiry.user_id === null
+          ...(isGuest
             ? { guestCode: selectedInquiry.inquiry_code }
             : { accessToken: (await supabase.auth.getSession()).data.session?.access_token }),
         });
       }
-
-
-
     } catch (err: unknown) {
       console.error(err);
-      setErrorText(t('메시지 전송 실패', 'Failed to send message'));
+      setNewMessage(msgContent);
+      setChatError(t('메시지 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.', 'Failed to send message. Please try again.'));
+    } finally {
+      setIsSendingMessage(false);
     }
   };
 
@@ -524,9 +610,12 @@ export default function SupportPage() {
                   inquiry={selectedInquiry}
                   messages={messages}
                   newMessage={newMessage}
+                  isSending={isSendingMessage}
+                  chatError={chatError}
                   onMessageChange={setNewMessage}
+                  onFeedScroll={handleChatFeedScroll}
                   onSubmit={handleSendMessage}
-                  onBack={() => { setSelectedInquiry(null); setMessages([]); setGuestDialog('menu'); }}
+                  onBack={() => { setSelectedInquiry(null); setMessages([]); setChatError(''); setGuestDialog('menu'); }}
                   messagesEndRef={messagesEndRef}
                   translate={t}
                 />
@@ -805,9 +894,12 @@ export default function SupportPage() {
                     inquiry={selectedInquiry}
                     messages={messages}
                     newMessage={newMessage}
+                    isSending={isSendingMessage}
+                    chatError={chatError}
                     onMessageChange={setNewMessage}
+                    onFeedScroll={handleChatFeedScroll}
                     onSubmit={handleSendMessage}
-                    onBack={() => setSelectedInquiry(null)}
+                    onBack={() => { setSelectedInquiry(null); setChatError(''); }}
                     messagesEndRef={messagesEndRef}
                     translate={t}
                   />

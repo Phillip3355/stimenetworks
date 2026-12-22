@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../components/LanguageProvider';
 import useMotionPreference from '../components/useMotionPreference';
 import scrollConversation from '../components/scrollConversation';
+import { appendUniqueMessage, isNearChatBottom } from '../shared/chatScroll.mjs';
 import { supabase } from '../client/supabase';
 import { listInquiries, listMessages, sendMessage, deleteInquiry } from '../client/inquiries';
 import { listReports, publishReport, getReport, updateReport, deleteReport } from '../client/reports';
@@ -68,6 +69,7 @@ function TaskboardContent() {
   const [selectedInquiry, setSelectedInquiry] = useState<Inquiry | null>(null);
   const [messages, setMessages] = useState<InquiryMessage[]>([]);
   const [replyText, setReplyText] = useState('');
+  const [replyError, setReplyError] = useState('');
   const [isSubmittingReply, setIsSubmittingReply] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -87,13 +89,39 @@ function TaskboardContent() {
   const reportSlugRef = useRef<HTMLInputElement>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const isNearBottomRef = useRef(true);
+  const scrollIntentRef = useRef<'initial' | 'send' | 'append' | null>(null);
   const appliedInquiryRef = useRef<string | null>(null);
 
-  useEffect(() => { setReplyText(''); }, [selectedInquiry?.id]);
-
-  // 자동 스크롤
   useEffect(() => {
-    scrollConversation(messagesEndRef.current, reduceMotion);
+    setReplyText('');
+    setReplyError('');
+  }, [selectedInquiry?.id]);
+
+  const handleChatFeedScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const el = event.currentTarget;
+    isNearBottomRef.current = isNearChatBottom(el.scrollTop, el.scrollHeight, el.clientHeight);
+  };
+
+  // 스마트 자동 스크롤 (과거 내용을 올려 보는 중에는 강제 스크롤하지 않음)
+  useEffect(() => {
+    if (messages.length === 0) return;
+    const intent = scrollIntentRef.current;
+    scrollIntentRef.current = null;
+    if (intent === 'initial') {
+      scrollConversation(messagesEndRef.current, reduceMotion, { force: true, instant: true });
+      isNearBottomRef.current = true;
+      return;
+    }
+    if (intent === 'send') {
+      scrollConversation(messagesEndRef.current, reduceMotion, { force: true, instant: false });
+      isNearBottomRef.current = true;
+      return;
+    }
+    scrollConversation(messagesEndRef.current, reduceMotion, {
+      force: false,
+      stickToBottom: isNearBottomRef.current,
+    });
   }, [messages, reduceMotion]);
 
   // 2. 어드민 인증이 완료되었을 때 모든 문의 목록 실시간 동기화
@@ -166,16 +194,20 @@ function TaskboardContent() {
   }, [user, isAdmin]);
 
   // 3. 선택한 특정 문의의 대화 내역 실시간 동기화
+  const selectedInquiryId = selectedInquiry?.id ?? null;
+
   useEffect(() => {
-    if (!selectedInquiry) return;
-    const inquiryId = selectedInquiry.id;
+    if (!selectedInquiryId) return;
     let cancelled = false;
+    isNearBottomRef.current = true;
+    scrollIntentRef.current = 'initial';
     setMessages([]);
 
     // 초기 메시지 로드
     async function loadMessages() {
-      const { data, error } = await listMessages(inquiryId);
+      const { data, error } = await listMessages(selectedInquiryId as string);
       if (!cancelled && !error && data) {
+        scrollIntentRef.current = 'initial';
         setMessages(data);
       }
     }
@@ -183,21 +215,18 @@ function TaskboardContent() {
 
     // 실시간 메시지 유입 감지
     const messagesChannel = supabase
-      .channel(`admin_chat_${inquiryId}`)
+      .channel(`admin_chat_${selectedInquiryId}`)
       .on(
         'postgres_changes',
         {
           event: 'INSERT',
           schema: 'public',
           table: 'inquiry_messages',
-          filter: `inquiry_id=eq.${inquiryId}`,
+          filter: `inquiry_id=eq.${selectedInquiryId}`,
         },
         (payload) => {
           if (cancelled) return;
-          setMessages((prev) => {
-            if (prev.find(m => m.id === payload.new.id)) return prev;
-            return [...prev, payload.new as InquiryMessage];
-          });
+          setMessages((prev) => appendUniqueMessage(prev, payload.new as InquiryMessage));
         }
       )
       .subscribe();
@@ -206,7 +235,7 @@ function TaskboardContent() {
       cancelled = true;
       supabase.removeChannel(messagesChannel);
     };
-  }, [selectedInquiry]);
+  }, [selectedInquiryId]);
 
   // 구글 로그인 트리거
   const handleGoogleSignIn = async () => {
@@ -244,20 +273,26 @@ function TaskboardContent() {
   // 관리자 답장 전송 (복수의 어드민이 작성해도 'admin' 단일 아이덴티티로 전송)
   const handleSendReply = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!replyText.trim() || replyText.trim().length > INPUT_LIMITS.message || !selectedInquiry || !isAdmin) return;
-
     const currentText = replyText.trim();
-    setReplyText(''); // 즉시 청소
+    if (isSubmittingReply || !currentText || currentText.length > INPUT_LIMITS.message || !selectedInquiry || !isAdmin) return;
+
+    setReplyText('');
+    setReplyError('');
     setIsSubmittingReply(true);
 
     try {
-      const { error: msgError } = await sendMessage(selectedInquiry.id, currentText, 'admin');
-      
+      const { data: sentMsg, error: msgError } = await sendMessage(selectedInquiry.id, currentText, 'admin');
+
       if (msgError) throw msgError;
 
-
+      if (sentMsg?.id) {
+        scrollIntentRef.current = 'send';
+        setMessages((prev) => appendUniqueMessage(prev, sentMsg as InquiryMessage));
+      }
     } catch (err) {
       console.error(err);
+      setReplyText(currentText);
+      setReplyError(t('답장 전송에 실패했습니다. 다시 시도해 주세요.', 'Failed to send reply. Please try again.'));
     } finally {
       setIsSubmittingReply(false);
     }
@@ -724,7 +759,7 @@ function TaskboardContent() {
                   {selectedInquiry ? (
                     <>
                       {/* 상세 창 헤더 */}
-                      <div className={`${styles.chatFeed} ${styles.adminChatHeader}`} style={{
+                      <div className={styles.adminChatHeader} style={{
                         padding: '20px 24px',
                         borderBottom: '1px solid var(--color-hairline)',
                         background: 'var(--color-canvas)',
@@ -765,7 +800,7 @@ function TaskboardContent() {
                       </div>
 
                       {/* 대화 피드 */}
-                      <div className={styles.chatMessages} style={{
+                      <div className={styles.chatMessages} onScroll={handleChatFeedScroll} style={{
                         flexGrow: 1,
                         padding: '24px',
                         overflowY: 'auto',
@@ -813,6 +848,12 @@ function TaskboardContent() {
                         <div ref={messagesEndRef} />
                       </div>
 
+                      {replyError && (
+                        <div role="alert" className={styles.errorNotice} style={{ margin: '0 20px 8px' }}>
+                          {replyError}
+                        </div>
+                      )}
+
                       {/* 관리자 답장 입력란 */}
                       <form
                         className={styles.chatComposer}
@@ -830,6 +871,12 @@ function TaskboardContent() {
                           placeholder={t('답장을 작성해 주세요...', 'Type your reply...')}
                           value={replyText}
                           onChange={(e) => setReplyText(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' && e.nativeEvent.isComposing) {
+                              e.preventDefault();
+                            }
+                          }}
+                          disabled={isSubmittingReply}
                           required
                           style={{
                             flexGrow: 1,
