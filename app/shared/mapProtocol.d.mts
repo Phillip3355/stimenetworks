@@ -119,6 +119,7 @@ export interface StoredMapPrefs {
   showRegionGrid?: boolean;
   showSlimeChunks?: boolean;
   showStructures?: boolean;
+  showWaypoints?: boolean;
   disabledStructTypes?: string[];
 }
 

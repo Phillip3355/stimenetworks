@@ -279,6 +279,7 @@ export function parseStoredMapPrefs(rawJson) {
     if (typeof parsed.showChunkGrid === 'boolean') out.showChunkGrid = parsed.showChunkGrid;
     if (typeof parsed.showRegionGrid === 'boolean') out.showRegionGrid = parsed.showRegionGrid;
     if (typeof parsed.showSlimeChunks === 'boolean') out.showSlimeChunks = parsed.showSlimeChunks;
+    if (typeof parsed.showWaypoints === 'boolean') out.showWaypoints = parsed.showWaypoints;
     if (typeof parsed.showStructures === 'boolean') out.showStructures = parsed.showStructures;
     if (Array.isArray(parsed.disabledStructTypes)) {
       out.disabledStructTypes = parsed.disabledStructTypes
@@ -296,6 +297,7 @@ export function serializeMapPrefs(prefs) {
     showChunkGrid: Boolean(prefs?.showChunkGrid),
     showRegionGrid: Boolean(prefs?.showRegionGrid),
     showSlimeChunks: Boolean(prefs?.showSlimeChunks),
+    showWaypoints: prefs?.showWaypoints !== false,
     showStructures: Boolean(prefs?.showStructures),
     disabledStructTypes: Array.isArray(prefs?.disabledStructTypes)
       ? prefs.disabledStructTypes.filter((v) => typeof v === 'string').slice(0, 80)
@@ -643,9 +645,8 @@ export function validateMapMarkerInput(raw) {
     return { ok: false, error: '차원은 overworld, nether, the_end 중 하나여야 합니다.' };
   }
 
-  const category = typeof raw.category === 'string' ? raw.category.trim().toLowerCase() : '';
-  if (!VALID_CATEGORIES.has(category)) {
-    return { ok: false, error: '유효하지 않은 마커 카테고리입니다.' };
+  if ((raw.category !== undefined && raw.category !== 'landmark') || raw.builderName || raw.description || raw.y !== undefined) {
+    return { ok: false, error: '공식 웨이포인트에는 이름과 지도 위치만 지정할 수 있습니다.' };
   }
 
   const title = typeof raw.title === 'string' ? raw.title.trim() : '';
@@ -653,46 +654,31 @@ export function validateMapMarkerInput(raw) {
     return { ok: false, error: '마커 제목은 1~60자 이내여야 합니다.' };
   }
 
-  const description = raw.description == null ? '' : typeof raw.description === 'string' ? raw.description.trim() : null;
-  if (description === null || description.length > 400) {
-    return { ok: false, error: '설명은 400자 이내여야 합니다.' };
-  }
-
-  const builderName =
-    raw.builderName == null ? '' : typeof raw.builderName === 'string' ? raw.builderName.trim() : null;
-  if (builderName === null || builderName.length > 40) {
-    return { ok: false, error: '제작자 이름은 40자 이내여야 합니다.' };
-  }
-
   const x = Number(raw.x);
   const z = Number(raw.z);
-  const y = raw.y == null || raw.y === '' ? 64 : Number(raw.y);
   if (
-    !Number.isInteger(x) ||
-    !Number.isInteger(z) ||
-    !Number.isInteger(y) ||
-    Math.abs(x) > WORLD_BORDER_LIMIT ||
-    Math.abs(z) > WORLD_BORDER_LIMIT ||
-    y < -64 ||
-    y > 320
+    !Number.isInteger(raw.x) || !Number.isInteger(raw.z) ||
+    Math.abs(x) > WORLD_BORDER_LIMIT || Math.abs(z) > WORLD_BORDER_LIMIT
   ) {
-    return { ok: false, error: '좌표(X, Y, Z)는 올바른 정수 범위여야 합니다.' };
+    return { ok: false, error: '좌표(X, Z)는 올바른 정수 범위여야 합니다.' };
   }
 
-  const isPublic = raw.isPublic === undefined ? true : Boolean(raw.isPublic);
+    if (raw.isPublic !== undefined && raw.isPublic !== true) {
+    return { ok: false, error: '공개 공식 웨이포인트만 등록할 수 있습니다.' };
+  }
 
   return {
     ok: true,
     value: {
       dimension,
-      category,
+      category: 'landmark',
       title,
-      description,
-      builderName,
+      description: '',
+      builderName: '',
       x,
-      y,
+      y: 64, // Legacy storage column; the map selects X/Z only.
       z,
-      isPublic,
+      isPublic: true,
     },
   };
 }

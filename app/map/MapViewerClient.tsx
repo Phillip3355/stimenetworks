@@ -17,7 +17,6 @@ import {
   DEFAULT_WORLD_SPAWN,
   DEFAULT_WORLD_ZOOM,
   MAP_DIMENSIONS, MAP_PREVIEW,
-  MAP_MARKER_CATEGORIES,
   MAP_STRUCTURE_TYPES,
   SQUAREMAP_TILE_SIZE,
   blockToChunk,
@@ -29,7 +28,6 @@ import {
   formatStructureVariant,
   getDimensionMeta,
   getJavaAvatarUrl,
-  getMarkerCategoryMeta,
   getStructureTypeMeta,
   isSlimeChunk,
   latLngToBlockCoords,
@@ -41,7 +39,6 @@ import {
   type MapDimensionId,
   type MapLivePayload,
   type MapMarker,
-  type MapMarkerCategoryId,
   type MapPlayer,
   type MapStructure,
   type MapWorldZoom,
@@ -132,8 +129,9 @@ function createPlayerDivIcon(player: MapPlayer, isFollowed: boolean): L.DivIcon 
   });
 }
 
+const flagSvg = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges"><path fill="#18100a" d="M4 1h4v1h8v2h7v12h-9v-2H8v9H4z"/><path fill="#ffce54" d="M7 3h8v2h6v9h-6v-2H7z"/><path fill="#ffedaa" d="M5 2h2v20H5zM7 3h8v2H7z"/><path fill="#d38516" d="M15 11h6v3h-6z"/></svg>';
+
 function createMarkerDivIcon(marker: MapMarker): L.DivIcon {
-  const cat = getMarkerCategoryMeta(marker.category);
   const safeTitle = escapeHtml(marker.title);
   return L.divIcon({
     className: 'stime-marker-icon',
@@ -141,8 +139,8 @@ function createMarkerDivIcon(marker: MapMarker): L.DivIcon {
     iconAnchor: [0, 0],
     html: `
       <div class="stime-marker-pin">
-        <span class="stime-marker-tag" style="border-color: ${cat.color}66;">${safeTitle}</span>
-        <span class="stime-marker-dot" style="background: ${cat.color};"></span>
+        <span class="stime-marker-tag" style="border-color: #ffce5488;">${safeTitle}</span>
+        ${flagSvg}
       </div>
     `,
   });
@@ -403,6 +401,10 @@ export default function MapViewerClient() {
   const [showRegionGrid, setShowRegionGrid] = useState(() => initialPrefs?.showRegionGrid ?? true);
   const [showSlimeChunks, setShowSlimeChunks] = useState(() => initialPrefs?.showSlimeChunks ?? false);
   const [showStructures, setShowStructures] = useState(() => initialPrefs?.showStructures ?? true);
+  const [showWaypoints, setShowWaypoints] = useState(() => initialPrefs?.showWaypoints ?? true);
+  // Solo mode overrides the saved layer choices without rewriting them.
+  const [focus, setFocus] = useState('');
+  const waypointsVisible = focus ? focus === 'waypoints' : showWaypoints;
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [sheetState, setSheetState] = useState<SheetState>('collapsed');
   const [activeTab, setActiveTab] = useState<SidebarTab>('structures');
@@ -435,22 +437,15 @@ export default function MapViewerClient() {
 
   const [playerSearch, setPlayerSearch] = useState('');
   const [markerSearch, setMarkerSearch] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState<'all' | MapMarkerCategoryId>('all');
 
   const [toast, setToast] = useState<{ message: string; manualValue?: string } | null>(null);
 
   // Admin marker composer state
   const [showAdminForm, setShowAdminForm] = useState(false);
   const [newTitle, setNewTitle] = useState('');
-  const [newCategory, setNewCategory] = useState<MapMarkerCategoryId>('town');
-  const [newBuilder, setNewBuilder] = useState('');
-  const [newDesc, setNewDesc] = useState('');
-  const [newX, setNewX] = useState('0');
-  const [newY, setNewY] = useState('64');
-  const [newZ, setNewZ] = useState('0');
-  const [newPublic, setNewPublic] = useState(true);
   const [submittingMarker, setSubmittingMarker] = useState(false);
   const [adminError, setAdminError] = useState<string | null>(null);
+
 
   // Imperative Leaflet refs
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -593,8 +588,6 @@ export default function MapViewerClient() {
       setSelectedMarker(null);
       setSelectedStructure(null);
       setClickedPin(blk);
-      setNewX(String(blk.x));
-      setNewZ(String(blk.z));
     };
 
     map.on('mousemove', onMouseMove);
@@ -676,6 +669,7 @@ export default function MapViewerClient() {
       gridLayerRef.current = null;
     }
 
+    if (focus) return;
     const activeSlime = dimension === 'overworld' && showSlimeChunks && slimeData !== null;
     if (!showChunkGrid && !showRegionGrid && !activeSlime) return;
 
@@ -688,7 +682,7 @@ export default function MapViewerClient() {
     });
     grid.addTo(map);
     gridLayerRef.current = grid;
-  }, [dimension, showChunkGrid, showRegionGrid, showSlimeChunks, slimeData, worldZoom.max]);
+  }, [focus, dimension, showChunkGrid, showRegionGrid, showSlimeChunks, slimeData, worldZoom.max]);
 
   // ─── 4. Spawn Marker & Clicked Pin Sync ───
   useEffect(() => {
@@ -698,13 +692,14 @@ export default function MapViewerClient() {
       map.removeLayer(spawnMarkerRef.current);
       spawnMarkerRef.current = null;
     }
+    if (focus) return;
     const { lat, lng } = blockToLatLngCoords(worldSpawn.x, worldSpawn.z, worldZoom.max);
     spawnMarkerRef.current = L.marker(L.latLng(lat, lng), {
       icon: createSpawnDivIcon(worldSpawn),
       interactive: false,
       zIndexOffset: 100,
     }).addTo(map);
-  }, [worldSpawn, worldZoom.max]);
+  }, [focus, worldSpawn, worldZoom.max]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -813,7 +808,7 @@ export default function MapViewerClient() {
     const layer = playerLayerRef.current;
     if (!layer) return;
 
-    const players = liveData?.players ?? [];
+    const players = focus && focus !== 'players' ? [] : liveData?.players ?? [];
     const tracks = playerTracksRef.current;
     const activeUuids = new Set<string>();
     const now = performance.now();
@@ -882,7 +877,7 @@ export default function MapViewerClient() {
     if (followUuid && !activeUuids.has(followUuid)) {
       setFollowUuid(null);
     }
-  }, [liveData?.players, followUuid, worldZoom.max, flyToBlock]);
+  }, [focus, liveData?.players, followUuid, worldZoom.max, flyToBlock]);
 
   // Animation frame loop for smooth player Lerp + Follow tracking
   useEffect(() => {
@@ -915,21 +910,14 @@ export default function MapViewerClient() {
   // ─── 7. Render Showcase Markers (`public.map_markers`) ───
   const visibleMarkers = useMemo(() => {
     const q = markerSearch.trim().toLowerCase();
-    return markers.filter((m) => {
-      if (categoryFilter !== 'all' && m.category !== categoryFilter) return false;
-      if (!q) return true;
-      return (
-        m.title.toLowerCase().includes(q) ||
-        m.builderName.toLowerCase().includes(q) ||
-        m.description.toLowerCase().includes(q)
-      );
-    });
-  }, [markers, categoryFilter, markerSearch]);
+    return markers.filter((m) => m.isPublic && m.dimension === dimension && m.title.toLowerCase().includes(q));
+  }, [markers, dimension, markerSearch]);
 
   useEffect(() => {
     const layer = staticMarkersLayerRef.current;
     if (!layer) return;
     layer.clearLayers();
+    if (!waypointsVisible) return;
 
     for (const m of visibleMarkers) {
       const { lat, lng } = blockToLatLngCoords(m.x, m.z, worldZoom.max);
@@ -946,7 +934,7 @@ export default function MapViewerClient() {
       });
       leafletMarker.addTo(layer);
     }
-  }, [visibleMarkers, worldZoom.max, flyToBlock]);
+  }, [waypointsVisible, visibleMarkers, worldZoom.max, flyToBlock]);
 
   // ─── 7b. Persist Filter Preferences & Fetch World Structures / Slime Chunks ───
   useEffect(() => {
@@ -957,6 +945,7 @@ export default function MapViewerClient() {
           showChunkGrid,
           showRegionGrid,
           showSlimeChunks,
+          showWaypoints,
           showStructures,
           disabledStructTypes: Array.from(disabledStructTypes),
         }),
@@ -964,7 +953,7 @@ export default function MapViewerClient() {
     } catch {
       // Ignore storage quota or private-browsing failures
     }
-  }, [showChunkGrid, showRegionGrid, showSlimeChunks, showStructures, disabledStructTypes]);
+  }, [showChunkGrid, showRegionGrid, showSlimeChunks, showStructures, showWaypoints, disabledStructTypes]);
 
   const loadWorldFeatures = useCallback(
     async (forceReload = false) => {
@@ -1055,9 +1044,10 @@ export default function MapViewerClient() {
   }, [availableStructureTypes, discoveredStructureTypes, showEmptyStructTypes]);
 
   const enabledStructures = useMemo(() => {
+    if (focus) return dimStructures.filter((st) => `type:${st.type}` === focus);
     if (!showStructures) return [];
     return dimStructures.filter((st) => !disabledStructTypes.has(st.type));
-  }, [dimStructures, disabledStructTypes, showStructures]);
+  }, [focus, dimStructures, disabledStructTypes, showStructures]);
 
   // Nearest-first searchable list inside the Structures sidebar tab
   const nearestStructures = useMemo(() => {
@@ -1090,7 +1080,7 @@ export default function MapViewerClient() {
     if (!map || !layer) return;
     layer.clearLayers();
 
-    if (!showStructures || enabledStructures.length === 0) return;
+    if (enabledStructures.length === 0) return;
 
     const bounds = map.getBounds().pad(0.28);
     const zoom = map.getZoom();
@@ -1130,7 +1120,6 @@ export default function MapViewerClient() {
     }
   }, [
     enabledStructures,
-    showStructures,
     worldZoom.max,
     language,
     selectedStructure,
@@ -1138,7 +1127,25 @@ export default function MapViewerClient() {
     flyToBlock,
   ]);
 
+  const changeFocus = (next: string) => {
+    setFocus(next);
+    setSelectedMarker(null);
+    setSelectedStructure(null);
+    setFollowUuid(null);
+    if (next) {
+      setClickedPin(null);
+      setMarkerSearch('');
+      setStructureSearch('');
+      setActiveTab(next === 'waypoints' ? 'markers' : next === 'players' ? 'players' : 'structures');
+    }
+  };
+
   const toggleStructureType = (typeId: string) => {
+    if (focus || !showStructures) {
+      changeFocus(focus === `type:${typeId}` ? '' : `type:${typeId}`);
+      return;
+    }
+    setSelectedStructure(null);
     setShowStructures(true);
     setDisabledStructTypes((prev) => {
       const next = new Set(prev);
@@ -1149,6 +1156,7 @@ export default function MapViewerClient() {
   };
 
   const applyStructurePreset = (preset: 'all' | 'major' | 'none') => {
+    changeFocus('');
     if (preset === 'all') {
       setShowStructures(true);
       setDisabledStructTypes(new Set());
@@ -1167,6 +1175,7 @@ export default function MapViewerClient() {
   // ─── 8. Handlers ───
   const handleSwitchDimension = (nextDim: MapDimensionId) => {
     if (nextDim === dimension) return;
+    setFocus('');
     setDimension(nextDim);
     setFollowUuid(null);
     setClickedPin(null);
@@ -1177,6 +1186,7 @@ export default function MapViewerClient() {
 
   const handlePortalJump = (targetDim: 'overworld' | 'nether', px: number, pz: number) => {
     didInitialCenterRef.current = true;
+    setFocus('');
     setDimension(targetDim);
     setFollowUuid(null);
     setSelectedMarker(null);
@@ -1227,6 +1237,7 @@ export default function MapViewerClient() {
 
   const handleCreateMarker = async (event: FormEvent) => {
     event.preventDefault();
+    if (!clickedPin || !isAdmin || submittingMarker) return;
     setAdminError(null);
     setSubmittingMarker(true);
     try {
@@ -1245,29 +1256,28 @@ export default function MapViewerClient() {
         },
         body: JSON.stringify({
           dimension,
-          category: newCategory,
-          title: newTitle,
-          builderName: newBuilder,
-          description: newDesc,
-          x: Number(newX),
-          y: Number(newY || 64),
-          z: Number(newZ),
-          isPublic: newPublic,
+          title: newTitle.trim(),
+          x: clickedPin.x,
+          z: clickedPin.z,
+          isPublic: true,
         }),
       });
       const payload = (await res.json()) as { marker?: MapMarker; error?: string };
       if (!res.ok || !payload.marker) {
-        setAdminError(payload.error ?? t('마커 저장에 실패했습니다.', 'Failed to create marker.'));
+        setAdminError(payload.error ?? t('웨이포인트 저장에 실패했습니다.', 'Failed to create marker.'));
         return;
       }
 
       setMarkers((prev) => [payload.marker!, ...prev]);
       setNewTitle('');
-      setNewDesc('');
+      setShowWaypoints(true);
+      setFocus('');
+      setMarkerSearch('');
+      setClickedPin(null);
       setShowAdminForm(false);
       setSelectedMarker(payload.marker);
       flyToBlock(payload.marker.x, payload.marker.z);
-      showToast(t('새 마커를 등록했습니다.', 'Marker created.'));
+      showToast(t('새 웨이포인트를 등록했습니다.', 'Marker created.'));
     } catch {
       setAdminError(t('네트워크 오류가 발생했습니다.', 'Network error while creating marker.'));
     } finally {
@@ -1285,14 +1295,14 @@ export default function MapViewerClient() {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) {
-        showToast(t('마커 삭제에 실패했습니다.', 'Failed to delete marker.'));
+        showToast(t('웨이포인트 삭제에 실패했습니다.', 'Failed to delete marker.'));
         return;
       }
       setMarkers((prev) => prev.filter((item) => item.id !== markerId));
       if (selectedMarker?.id === markerId) setSelectedMarker(null);
-      showToast(t('마커를 삭제했습니다.', 'Marker deleted.'));
+      showToast(t('웨이포인트를 삭제했습니다.', 'Marker deleted.'));
     } catch {
-      showToast(t('마커 삭제 중 오류가 발생했습니다.', 'Error deleting marker.'));
+      showToast(t('웨이포인트 삭제 중 오류가 발생했습니다.', 'Error deleting marker.'));
     }
   };
 
@@ -1409,6 +1419,11 @@ export default function MapViewerClient() {
               </button>
             </form>
 
+            {focus ? (
+              <button type="button" className={`${styles.hudBtn} ${styles.hudBtnActive}`} onClick={() => changeFocus('')}>
+                {t('단독 보기 해제', 'Exit solo')} ×
+              </button>
+            ) : <>
             <button
               type="button"
               className={`${styles.hudBtn} ${showChunkGrid ? styles.hudBtnActive : ''}`}
@@ -1442,10 +1457,17 @@ export default function MapViewerClient() {
               type="button"
               className={`${styles.hudBtn} ${showStructures ? styles.hudBtnActive : ''}`}
               aria-pressed={showStructures}
-              onClick={() => setShowStructures((v) => !v)}
+              onClick={() => { setSelectedStructure(null); setShowStructures((v) => !v); }}
             >
               {t('구조물', 'STRUCT')} {enabledStructures.length}
             </button>
+            <button type="button" aria-pressed={showWaypoints}
+              className={`${styles.hudBtn} ${showWaypoints ? styles.flagActive : ''}`}
+              onClick={() => { setSelectedMarker(null); setShowWaypoints((v) => !v); }}>
+              <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: flagSvg }} />
+              {t('웨이포인트', 'Waypoints')}
+            </button>
+            </>}
 
             <button
               type="button"
@@ -1496,10 +1518,7 @@ export default function MapViewerClient() {
               <div className={styles.pinCardHead}>
                 <div>
                   <p className={styles.pinCardEyebrow}>
-                    {language === 'ko'
-                      ? getMarkerCategoryMeta(selectedMarker.category).labelKo
-                      : getMarkerCategoryMeta(selectedMarker.category).labelEn}
-                    {selectedMarker.builderName ? ` · ${selectedMarker.builderName}` : ''}
+                    {t('공식 웨이포인트', 'Official waypoint')}
                   </p>
                   <h2 className={styles.pinCardTitle}>{selectedMarker.title}</h2>
                 </div>
@@ -1512,11 +1531,8 @@ export default function MapViewerClient() {
                   ×
                 </button>
               </div>
-              {selectedMarker.description && (
-                <p className={styles.pinCardDesc}>{selectedMarker.description}</p>
-              )}
               <p className={styles.pinCardMeta}>
-                Block ({selectedMarker.x}, {selectedMarker.y}, {selectedMarker.z}) ·{' '}
+                Block ({selectedMarker.x}, {selectedMarker.z}) ·{' '}
                 {blockToRegion(selectedMarker.x, selectedMarker.z).file}
               </p>
               {(() => {
@@ -1544,8 +1560,8 @@ export default function MapViewerClient() {
                   className={styles.coordActionBtn}
                   onClick={() =>
                     void copyWithFallback(
-                      `${selectedMarker.x} ${selectedMarker.y} ${selectedMarker.z}`,
-                      t('마커 좌표를 복사했습니다.', 'Copied marker coordinates.'),
+                      `${selectedMarker.x}, ${selectedMarker.z}`,
+                      t('웨이포인트 좌표를 복사했습니다.', 'Copied marker coordinates.'),
                     )
                   }
                 >
@@ -1671,10 +1687,10 @@ export default function MapViewerClient() {
           )}
 
           {!selectedMarker && !selectedStructure && clickedPin && (
-            <article className={styles.pinCard} aria-label={t('선택 좌표', 'Pinned coordinate')}>
+            <article className={styles.pinCard} aria-label={t('선택 좌표', 'Selected coordinate')}>
               <div className={styles.pinCardHead}>
                 <div>
-                  <p className={styles.pinCardEyebrow}>PINNED BLOCK</p>
+                  <p className={styles.pinCardEyebrow}>{t('선택한 좌표', 'Selected coordinates')}</p>
                   <h2 className={styles.pinCardTitle}>
                     X {clickedPin.x}, Z {clickedPin.z}
                   </h2>
@@ -1756,11 +1772,9 @@ export default function MapViewerClient() {
                       setShowAdminForm(true);
                       setSidebarOpen(true);
                       setSheetState('expanded');
-                      setNewX(String(clickedPin.x));
-                      setNewZ(String(clickedPin.z));
                     }}
                   >
-                    + {t('마커 추가', 'Add Marker')}
+                    + {t('공식 웨이포인트 등록', 'Add Official Waypoint')}
                   </button>
                 )}
               </div>
@@ -1897,12 +1911,30 @@ export default function MapViewerClient() {
             className={`${styles.tabBtn} ${activeTab === 'markers' ? styles.tabBtnActive : ''}`}
             onClick={() => setActiveTab('markers')}
           >
-            <span>{t('마커', 'Markers')}</span>
-            <span className={styles.tabBadge}>{markers.length}</span>
+            <span>{t('웨이포인트', 'Waypoints')}</span>
+            <span className={styles.tabBadge}>{visibleMarkers.length}</span>
           </button>
         </div>
 
         <div className={styles.sidebarBody}>
+          <div className={styles.focusRow}>
+            <select className={styles.formSelect} aria-label={t('단독 보기', 'Show only')}
+              value={focus} onChange={(e) => changeFocus(e.target.value)}>
+              <option value="">{t('단독 보기 · 선택 안 함', 'Show only · Off')}</option>
+              <option value="waypoints">{t('공식 웨이포인트만', 'Waypoints only')}</option>
+              {!MAP_PREVIEW && <option value="players">{t('플레이어만', 'Players only')}</option>}
+              <optgroup label={t('구조물 종류', 'Structure type')}>
+                {displayedStructureTypes.map((meta) => (
+                  <option key={meta.id} value={`type:${meta.id}`}>
+                    {language === 'ko' ? `${meta.labelKo}만` : `${meta.labelEn} only`} · {structureCountsByType.get(meta.id) ?? 0}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+            {focus && <button type="button" className={styles.structPresetBtn} onClick={() => changeFocus('')}>
+              {t('해제', 'Reset')}
+            </button>}
+          </div>
           {activeTab === 'structures' ? (
             <>
               <div className={styles.structPresetRow}>
@@ -1932,7 +1964,7 @@ export default function MapViewerClient() {
               <div className={styles.structGrid} role="group" aria-label={t('구조물 필터', 'Structure filters')}>
                 {displayedStructureTypes.map((meta) => {
                   const count = structureCountsByType.get(meta.id) ?? 0;
-                  const on = showStructures && !disabledStructTypes.has(meta.id);
+                  const on = focus ? focus === `type:${meta.id}` : showStructures && !disabledStructTypes.has(meta.id);
                   return (
                     <button
                       key={meta.id}
@@ -2051,8 +2083,8 @@ export default function MapViewerClient() {
                   <strong>{t('실시간 서버 연결 대기 중', 'Waiting for live map origin')}</strong>
                   <br />
                   {t(
-                    '현재 실시간 플레이어 응답이 오프라인 상태입니다. 좌표 탐색과 공개 마커는 계속 이용할 수 있습니다.',
-                    'Live player telemetry is currently offline. Coordinate exploration and public markers remain available.',
+                    '현재 실시간 플레이어 응답이 오프라인 상태입니다. 좌표 탐색과 공식 웨이포인트는 계속 이용할 수 있습니다.',
+                    'Live player telemetry is currently offline. Coordinate exploration and official waypoints remain available.',
                   )}
                 </div>
               )}
@@ -2127,6 +2159,7 @@ export default function MapViewerClient() {
                           if (isFollowed) {
                             setFollowUuid(null);
                           } else {
+                            if (focus) setFocus('players');
                             setFollowUuid(player.uuid);
                             flyToBlock(player.x, player.z);
                           }
@@ -2144,124 +2177,39 @@ export default function MapViewerClient() {
               <input
                 type="search"
                 className={styles.searchInput}
-                placeholder={t('건축물·마을·제작자 검색...', 'Filter builds, towns, builders...')}
+                placeholder={t('공식 웨이포인트 검색', 'Search official waypoints')}
                 value={markerSearch}
                 onChange={(e) => setMarkerSearch(e.target.value)}
-                aria-label={t('마커 검색', 'Search markers')}
+                aria-label={t('웨이포인트 검색', 'Search waypoints')}
               />
 
-              <div className={styles.chipRow}>
-                <button
-                  type="button"
-                  className={`${styles.chip} ${categoryFilter === 'all' ? styles.chipActive : ''}`}
-                  onClick={() => setCategoryFilter('all')}
-                >
-                  {t('전체', 'All')}
-                </button>
-                {MAP_MARKER_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    className={`${styles.chip} ${categoryFilter === cat.id ? styles.chipActive : ''}`}
-                    onClick={() => setCategoryFilter(cat.id)}
-                  >
-                    {language === 'ko' ? cat.labelKo : cat.labelEn}
-                  </button>
-                ))}
-              </div>
-
-              {isAdmin && (
-                <div>
-                  <button
-                    type="button"
-                    className={styles.formSubmit}
-                    style={{ width: '100%' }}
-                    onClick={() => setShowAdminForm((v) => !v)}
-                  >
-                    {showAdminForm
-                      ? t('마커 입력 닫기', 'Close Marker Form')
-                      : t('+ 새 거점/건축물 마커 등록', '+ Add Showcase Marker')}
-                  </button>
-                </div>
+              {isAdmin && !clickedPin && (
+                <p className={styles.noticeCard}>{t('지도에서 등록할 위치를 먼저 선택하세요.', 'Select a location on the map to add a waypoint.')}</p>
               )}
-
-              {isAdmin && showAdminForm && (
+              {isAdmin && clickedPin && (
+                <button type="button" className={styles.formSubmit} onClick={() => setShowAdminForm((v) => !v)}>
+                  {showAdminForm ? t('닫기', 'Close') : t('+ 공식 웨이포인트 등록', '+ Add Official Waypoint')}
+                </button>
+              )}
+              {isAdmin && clickedPin && showAdminForm && (
                 <form className={styles.adminForm} onSubmit={handleCreateMarker}>
                   <p className={styles.adminFormTitle}>
-                    ADMIN MARKER · {language === 'ko' ? dimMeta.labelKo : dimMeta.labelEn}
+                    X {clickedPin.x} · Z {clickedPin.z} · {language === 'ko' ? dimMeta.labelKo : dimMeta.labelEn}
                   </p>
                   <input
                     className={styles.formField}
                     type="text"
                     required
                     maxLength={60}
-                    placeholder={t('제목 (예: 중앙 스폰 광장)', 'Title (e.g. Spawn Plaza)')}
+                    aria-label={t('웨이포인트 이름', 'Waypoint name')}
+                    placeholder={t('이름 (예: 중앙 스폰 광장)', 'Name (e.g. Spawn Plaza)')}
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                   />
-                  <select
-                    className={styles.formSelect}
-                    value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value as MapMarkerCategoryId)}
-                  >
-                    {MAP_MARKER_CATEGORIES.map((cat) => (
-                      <option key={cat.id} value={cat.id}>
-                        {language === 'ko' ? cat.labelKo : cat.labelEn}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    className={styles.formField}
-                    type="text"
-                    maxLength={40}
-                    placeholder={t('제작자 (선택)', 'Builder name (optional)')}
-                    value={newBuilder}
-                    onChange={(e) => setNewBuilder(e.target.value)}
-                  />
-                  <div className={styles.coordGrid3}>
-                    <input
-                      className={styles.formField}
-                      type="number"
-                      required
-                      placeholder="X"
-                      value={newX}
-                      onChange={(e) => setNewX(e.target.value)}
-                    />
-                    <input
-                      className={styles.formField}
-                      type="number"
-                      placeholder="Y"
-                      value={newY}
-                      onChange={(e) => setNewY(e.target.value)}
-                    />
-                    <input
-                      className={styles.formField}
-                      type="number"
-                      required
-                      placeholder="Z"
-                      value={newZ}
-                      onChange={(e) => setNewZ(e.target.value)}
-                    />
-                  </div>
-                  <textarea
-                    className={styles.formTextarea}
-                    rows={2}
-                    maxLength={400}
-                    placeholder={t('간단한 설명 (선택)', 'Short description (optional)')}
-                    value={newDesc}
-                    onChange={(e) => setNewDesc(e.target.value)}
-                  />
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12 }}>
-                    <input
-                      type="checkbox"
-                      checked={newPublic}
-                      onChange={(e) => setNewPublic(e.target.checked)}
-                    />
-                    <span>{t('공개 마커로 표시', 'Publicly visible')}</span>
-                  </label>
+                  <p className={styles.noticeCard}>{t('등록 즉시 모든 사용자에게 공개됩니다.', 'Visible to everyone immediately after posting.')}</p>
                   {adminError && <p className={styles.formError}>{adminError}</p>}
-                  <button type="submit" className={styles.formSubmit} disabled={submittingMarker}>
-                    {submittingMarker ? t('저장 중...', 'Saving...') : t('마커 저장', 'Save Marker')}
+                  <button type="submit" className={styles.formSubmit} disabled={submittingMarker || !newTitle.trim()}>
+                    {submittingMarker ? t('저장 중...', 'Saving...') : t('웨이포인트 공개 등록', 'Publish Waypoint')}
                   </button>
                 </form>
               )}
@@ -2269,7 +2217,7 @@ export default function MapViewerClient() {
               {!markersSchemaReady && isAdmin && (
                 <div className={styles.noticeCard}>
                   {t(
-                    'Supabase에 20261209_map_markers.sql 마이그레이션을 적용하면 마커 저장이 활성화됩니다.',
+                    'Supabase에 20261209_map_markers.sql 마이그레이션을 적용하면 웨이포인트 저장이 활성화됩니다.',
                     'Apply database/migrations/20261209_map_markers.sql on Supabase to enable marker persistence.',
                   )}
                 </div>
@@ -2278,15 +2226,14 @@ export default function MapViewerClient() {
               {visibleMarkers.length === 0 && (
                 <div className={styles.noticeCard}>
                   {t(
-                    '아직 이 차원에 등록된 주요 거점·건축물 마커가 없습니다. 지도를 클릭하면 원하는 좌표의 청크·리전을 확인하고 링크를 공유할 수 있습니다.',
-                    'No showcase markers registered in this dimension yet. Click anywhere on the map to inspect chunk/region coordinates and copy a share link.',
+                    markerSearch.trim() ? '검색 결과가 없습니다.' : '아직 이 차원에 등록된 공식 웨이포인트가 없습니다. 지도를 클릭하면 원하는 좌표의 청크·리전을 확인하고 링크를 공유할 수 있습니다.',
+                    markerSearch.trim() ? 'No matches.' : 'No official waypoints registered in this dimension yet. Click anywhere on the map to inspect chunk/region coordinates and copy a share link.',
                   )}
                 </div>
               )}
 
               <div className={styles.list}>
                 {visibleMarkers.map((m) => {
-                  const cat = getMarkerCategoryMeta(m.category);
                   return (
                     <div key={m.id} className={styles.itemCard}>
                       <button
@@ -2294,22 +2241,19 @@ export default function MapViewerClient() {
                         className={styles.itemMainBtn}
                         onClick={() => {
                           setClickedPin(null);
+                          if (!waypointsVisible) { setFocus(''); setShowWaypoints(true); }
+                          setSelectedStructure(null);
                           setSelectedMarker(m);
                           flyToBlock(m.x, m.z);
                         }}
                       >
-                        <span
-                          className={styles.markerSwatch}
-                          style={{ background: cat.color }}
-                          aria-hidden="true"
-                        />
+                        <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: flagSvg }} />
                         <span className={styles.itemText}>
                           <span className={styles.itemTitle}>
                             <span>{m.title}</span>
-                            {!m.isPublic && <span className={styles.editionTag}>HIDDEN</span>}
                           </span>
                           <span className={styles.itemSub}>
-                            {language === 'ko' ? cat.labelKo : cat.labelEn} · X {m.x}, Z {m.z}
+                            X {m.x}, Z {m.z}
                           </span>
                         </span>
                       </button>
@@ -2335,7 +2279,7 @@ export default function MapViewerClient() {
           <span>
             {structuresData?.generatedAt
               ? `${t('구조물 갱신', 'Sync')} · ${formatRelativeSyncTime(structuresData.generatedAt, language)}`
-              : t('좌표 클릭으로 핀 고정', 'Click map to drop pin')}
+              : t('지도를 클릭해 좌표 확인', 'Click map to inspect coordinates')}
           </span>
           <span className={styles.footerActions}>
             <button

@@ -217,12 +217,10 @@
   cursor: pointer;
 }
 
-.mapStage :global(.stime-marker-dot) {
-  width: 14px;
-  height: 14px;
-  border: 2px solid #04070a;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(0, 0, 0, 0.8);
-  transform: rotate(45deg);
+.mapStage :global(.stime-marker-pin svg) {
+  flex-shrink: 0;
+  transform: translateX(6px);
+  filter: drop-shadow(0 2px 2px #000);
 }
 
 .mapStage :global(.stime-marker-tag) {
@@ -307,8 +305,8 @@
 }
 
 .mapStage :global(.stime-struct-pin[data-tier="minor"] svg) {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
 }
 
 .mapStage :global(.stime-struct-tip) {
@@ -1073,6 +1071,17 @@
 }
 
 /* ─── Chunkbase Structure Filter Grid & Distance List ─── */
+.focusRow {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.focusRow select { min-width: 0; flex: 1; color-scheme: dark; }
+.focusRow button { flex: none; padding-inline: 12px; }
+.hudBtn.flagActive { color: #ffe4a1; border-color: #ffce5488; background: #362a12; }
+.hudBtn svg { width: 16px; height: 16px; vertical-align: middle; }
+
 .structPresetRow {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

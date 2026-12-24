@@ -238,10 +238,27 @@ test('handleGetMapTile blocks players.json and validates upstream PNG content-ty
   assert.equal(wrongMime.status, 502);
 });
 
+test('official waypoints take only a name and selected map position', () => {
+  const point = { dimension: 'overworld', title: '  Plaza ', x: 0, z: -72 };
+  const result = validateMapMarkerInput(point);
+  assert.equal(result.ok, true);
+  assert.equal(result.value.category, 'landmark');
+  assert.equal(result.value.title, 'Plaza');
+  assert.equal(validateMapMarkerInput({ ...point, builderName: 'custom' }).ok, false);
+  assert.equal(validateMapMarkerInput({ ...point, description: 'custom' }).ok, false);
+  assert.equal(validateMapMarkerInput({ ...point, category: 'farm' }).ok, false);
+});
+
+test('official waypoints reject private submissions instead of publishing them', () => {
+  const waypoint = { dimension: 'overworld', title: 'Spawn', x: 0, z: 0 };
+  assert.equal(validateMapMarkerInput({ ...waypoint, isPublic: false }).ok, false);
+  assert.equal(validateMapMarkerInput({ ...waypoint, isPublic: true }).ok, true);
+});
+
 test('marker create/delete routes require same-origin admin auth and validate marker schema', async () => {
   assert.equal(validateMapMarkerInput({ dimension: 'overworld', category: 'town', title: '', x: 0, z: 0 }).ok, false);
   assert.equal(
-    validateMapMarkerInput({ dimension: 'overworld', category: 'town', title: 'Spawn', x: 0, y: 70, z: 0 }).ok,
+    validateMapMarkerInput({ dimension: 'overworld', category: 'landmark', title: 'Spawn', x: 0, z: 0 }).ok,
     true,
   );
 
@@ -249,7 +266,7 @@ test('marker create/delete routes require same-origin admin auth and validate ma
     new Request('https://stimemc.xyz/api/map/markers', {
       method: 'POST',
       headers: { origin: 'https://evil.example', 'content-type': 'application/json' },
-      body: JSON.stringify({ dimension: 'overworld', category: 'town', title: 'Spawn', x: 0, z: 0 }),
+      body: JSON.stringify({ dimension: 'overworld', title: 'Spawn', x: 0, z: 0 }),
     }),
     {},
     { createServiceClient: () => ({}), authorizeAdmin: async () => ({ ok: true, email: 'a@b.c' }) },
@@ -260,7 +277,7 @@ test('marker create/delete routes require same-origin admin auth and validate ma
     new Request('https://stimemc.xyz/api/map/markers', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ dimension: 'overworld', category: 'town', title: 'Spawn', x: 0, z: 0 }),
+      body: JSON.stringify({ dimension: 'overworld', title: 'Spawn', x: 0, z: 0 }),
     }),
     {},
     { createServiceClient: () => ({}), authorizeAdmin: async () => ({ ok: false, email: null }) },
@@ -396,6 +413,7 @@ test('portal 1:8 conversion, relative sync timestamps, and stored map prefs work
     showRegionGrid: true,
     showSlimeChunks: true,
     showStructures: true,
+    showWaypoints: false,
     disabledStructTypes: ['mineshaft', 'spawner'],
   });
   assert.deepEqual(parseStoredMapPrefs(serialized), {
@@ -403,6 +421,7 @@ test('portal 1:8 conversion, relative sync timestamps, and stored map prefs work
     showRegionGrid: true,
     showSlimeChunks: true,
     showStructures: true,
+    showWaypoints: false,
     disabledStructTypes: ['mineshaft', 'spawner'],
   });
   assert.equal(parseStoredMapPrefs('not-json'), null);
