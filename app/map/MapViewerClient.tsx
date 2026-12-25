@@ -1325,8 +1325,11 @@ export default function MapViewerClient() {
   const region = blockToRegion(cursorCoords.x, cursorCoords.z);
   const isOnline = liveData?.online ?? false;
   const totalOnline = liveData?.totalOnline ?? 0;
-  const mapLabel = MAP_PREVIEW ? t('26.3 정적 지도 · 26.4 준비 중', '26.3 snapshot · Preparing 26.4') : liveData?.serviceState === 'preparing' ? t('테스트 지도 · 26.4 준비 중', 'Test map · Preparing 26.4')
-    : liveData?.serviceState === 'maintenance' ? t('점검 중', 'Maintenance') : t('지도 미리보기', 'Map preview');
+  const mapLabel = MAP_PREVIEW
+    ? t('26.4.1 실시간 지도 준비 중 (Squaremap 26.4.1 미지원)', '26.4.1 live map preparing (Squaremap 26.4.1 unsupported)')
+    : liveData?.serviceState === 'preparing'
+      ? t('26.4.1 실시간 지도 준비 중 (Squaremap 26.4.1 미지원)', '26.4.1 live map preparing (Squaremap 26.4.1 unsupported)')
+      : liveData?.serviceState === 'maintenance' ? t('점검 중', 'Maintenance') : t('지도 미리보기', 'Map preview');
 
   const cycleSheet = () => {
     setSheetState((curr) =>
@@ -1361,7 +1364,7 @@ export default function MapViewerClient() {
                 aria-hidden="true"
               />
               <span>
-                {MAP_PREVIEW ? t('26.3 미리보기', '26.3 PREVIEW') : isOnline
+                {MAP_PREVIEW ? t('26.4.1 지도 준비 중', '26.4.1 MAP PREPARING') : isOnline
                   ? liveData?.serviceState ? mapLabel : `LIVE · ${totalOnline}/${liveData?.maxPlayers ?? 20}`
                   : t('OFFLINE', 'OFFLINE')}
               </span>
